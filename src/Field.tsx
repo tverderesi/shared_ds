@@ -9,6 +9,7 @@ export type FieldControlProps = {
 export type FieldProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
   /** Omit only when the rendered control already has an accessible name. */
   label?: ReactNode;
+  labelClassName?: string;
   controlId?: string;
   description?: ReactNode;
   error?: ReactNode;
@@ -21,7 +22,7 @@ export type FieldProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
 
 /** A single-control field. The consumer owns its control and all visual styling. */
 export function Field({
-  label, controlId, description, error, invalid, descriptionClassName,
+  label, labelClassName, controlId, description, error, invalid, descriptionClassName,
   errorClassName, describedBy, renderControl, ...rootProps
 }: FieldProps) {
   const uid = useId();
@@ -34,7 +35,7 @@ export function Field({
 
   return (
     <div {...rootProps}>
-      {label != null && <label htmlFor={id}>{label}</label>}
+      {label != null && <label htmlFor={id} className={labelClassName}>{label}</label>}
       {renderControl({ id, 'aria-invalid': invalid || hasError || undefined, 'aria-describedby': ids })}
       {hasDescription && <div id={descriptionId} className={descriptionClassName}>{description}</div>}
       {hasError && <div id={errorId} className={errorClassName}>{error}</div>}
