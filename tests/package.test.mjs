@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Button } from '@tverderesi/trellis/button';
-import { Tooltip, TooltipProvider } from '@tverderesi/trellis/tooltip';
+import { Button } from '@tverderesi/tessellate/button';
+import { Tooltip, TooltipProvider } from '@tverderesi/tessellate/tooltip';
 
 test('SSR preserves the original trigger and does not add an extra interactive element', () => {
   const html = renderToStaticMarkup(createElement(TooltipProvider, null,
@@ -27,7 +27,7 @@ test('exports one neutral foundation and two opt-in theme recipes', () => {
   assert.match(daisy, /var\(--color-neutral,/);
   assert.doesNotMatch(daisy, /var\(--primary/);
   for (const file of ['tooltip.css', 'button.css', 'shadcn.css', 'daisyui.css']) {
-    assert.match(import.meta.resolve('@tverderesi/trellis/styles/' + file), /\.css$/);
+    assert.match(import.meta.resolve('@tverderesi/tessellate/styles/' + file), /\.css$/);
   }
 });
 
@@ -41,7 +41,7 @@ test('the Button subpath keeps native props and defaults away from form submissi
 });
 
 test('KeyboardGrid subpath preserves native list markup and consumer attributes', async () => {
-  const { KeyboardGrid, gridColumnCount } = await import('@tverderesi/trellis/keyboard-grid');
+  const { KeyboardGrid, gridColumnCount } = await import('@tverderesi/tessellate/keyboard-grid');
   const html = renderToStaticMarkup(createElement(KeyboardGrid, { className: 'app-grid', 'aria-label': 'Media' },
     createElement('li', null, createElement('button', { 'data-grid-keyboard': '' }, 'Example'))));
   assert.match(html, /<ul class="app-grid" aria-label="Media"><li><button data-grid-keyboard="">Example<\/button><\/li><\/ul>/);

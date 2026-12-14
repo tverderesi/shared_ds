@@ -1,6 +1,6 @@
 {
-  "name": "@tverderesi/trellis",
-  "version": "0.3.0",
+  "name": "@tverderesi/tessellate",
+  "version": "0.4.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -86,7 +86,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tverderesi/trellis.git"
+    "url": "git+https://github.com/tverderesi/tessellate.git"
   },
   "homepage": "https://shared-ds-storybook.vercel.app/"
 }

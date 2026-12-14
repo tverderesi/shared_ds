@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Select } from '@tverderesi/trellis/select';
-import { Disclosure } from '@tverderesi/trellis/disclosure';
+import { Select } from '@tverderesi/tessellate/select';
+import { Disclosure } from '@tverderesi/tessellate/disclosure';
 
 test('Select keeps native name, selection, disabled and consumer classes', () => {
   const html = renderToStaticMarkup(createElement(Select, {
