@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -28,15 +28,6 @@
       "import": "./dist/Tooltip.js"
     },
     "./styles/button.css": "./styles/button.css",
-    "./mgmt": {
-      "types": "./dist/mgmt.d.ts",
-      "import": "./dist/mgmt.js"
-    },
-    "./styles/mgmt.css": "./styles/mgmt.css",
-    "./hiworld/layout": {
-      "types": "./dist/hiworld/layout/index.d.ts",
-      "import": "./dist/hiworld/layout/index.js"
-    },
     "./keyboard-grid": {
       "types": "./dist/KeyboardGrid.d.ts",
       "import": "./dist/KeyboardGrid.js"
@@ -48,10 +39,6 @@
     "./select": {
       "types": "./dist/Select.d.ts",
       "import": "./dist/Select.js"
-    },
-    "./hiworld/controls": {
-      "types": "./dist/hiworld/controls/index.d.ts",
-      "import": "./dist/hiworld/controls/index.js"
     },
     "./field": {
       "types": "./dist/Field.d.ts",
