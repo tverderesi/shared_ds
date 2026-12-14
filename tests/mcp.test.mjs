@@ -60,10 +60,10 @@ test('official MCP client initializes over HTTP and reads only known component d
     assert.deepEqual(listing.structuredContent.components.map(({ name }) => name), Object.keys(expectedPaths));
     for (const [name, path] of Object.entries(expectedPaths)) {
       const reply = await client.callTool({ name: 'get_component', arguments: { name } });
-      assert.equal(reply.structuredContent.importPath, '@tverderesi/shared-ds/' + path);
+      assert.equal(reply.structuredContent.importPath, '@tverderesi/trellis/' + path);
       assert.ok(reply.structuredContent.example.includes('/' + path));
       if (name === 'button' || name === 'tooltip') {
-        assert.equal(reply.structuredContent.styles.daisyui, '@tverderesi/shared-ds/styles/daisyui.css');
+        assert.equal(reply.structuredContent.styles.daisyui, '@tverderesi/trellis/styles/daisyui.css');
       }
     }
     const invalid = await client.callTool({ name: 'get_component', arguments: { name: '../unknown' } });
