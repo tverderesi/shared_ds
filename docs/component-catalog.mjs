@@ -10,16 +10,18 @@ const shared = {
 export const components = {
   button: {
     name: 'button',
-    summary: 'Native React button with primary and secondary intents.',
+    summary: 'Native button or single existing control with optional shared styling.',
     importPath: '@tverderesi/tessellate/button',
     cssPath: '@tverderesi/tessellate/styles/button.css',
     props: [
+      { name: 'asChild', type: 'boolean', default: false },
+      { name: 'unstyled', type: 'boolean', default: false },
       { name: 'intent', type: '"primary" | "secondary"', default: 'primary' },
       { name: 'type', type: '"button" | "submit" | "reset"', default: 'button' },
       { name: 'native button props', type: 'React.ComponentPropsWithRef<"button">', default: null },
     ],
     example: 'import { Button } from "@tverderesi/tessellate/button";\nimport "@tverderesi/tessellate/styles/button.css";\n\n<Button type="submit">Save</Button>',
-    accessibility: 'Supply text or an accessible name. Use type="submit" only for actual form submission.',
+    accessibility: 'Supply text or an accessible name. Use type="submit" only for actual form submission. With asChild, use a single link or button that forwards its props and ref and owns its native behavior.',
     ...shared,
   },
   tooltip: {

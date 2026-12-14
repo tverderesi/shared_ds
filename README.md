@@ -17,6 +17,9 @@ import '@tverderesi/tessellate/styles/button.css';
 
 Button defaults to native `type="button"` to avoid unintended form submits.
 It forwards native button attributes and supports primary and secondary intents.
+Use `unstyled` to keep only your own classes, or `asChild` to render one existing
+link or button without nesting another interactive element. The child owns its
+semantic attributes such as `href`, `type`, and `disabled`.
 
 ## Tooltip
 
@@ -57,7 +60,7 @@ interaction come from Radix in all cases.
 npm ci
 npm test
 npm pack
-# In a consumer: npm install ./path/to/tverderesi-tessellate-0.8.0.tgz
+# In a consumer: npm install ./path/to/tverderesi-tessellate-0.9.0.tgz
 ```
 
 CI builds and checks the npm tarball. It does not publish to a registry.
