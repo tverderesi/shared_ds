@@ -66,6 +66,9 @@ test('official MCP client initializes over HTTP and reads only known component d
       tabs: 'tabs',
       pagination: 'pagination',
       stepper: 'stepper',
+      'pane-resize-handle': 'pane-resize-handle',
+      command: 'command',
+      'command-palette': 'use-command-palette',
     };
     assert.deepEqual(listing.structuredContent.components.map(({ name }) => name), Object.keys(expectedPaths));
     for (const [name, path] of Object.entries(expectedPaths)) {

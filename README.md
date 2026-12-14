@@ -60,7 +60,7 @@ interaction come from Radix in all cases.
 npm ci
 npm test
 npm pack
-# In a consumer: npm install ./path/to/tverderesi-tessellate-0.11.0.tgz
+# In a consumer: npm install ./path/to/tverderesi-tessellate-0.13.0.tgz
 ```
 
 CI builds and checks the npm tarball. It does not publish to a registry.
@@ -105,6 +105,17 @@ read-only progress, with app-owned labels and styles. The `/dialog`,
 `/dropdown-menu`, and `/tabs` subpaths expose style-neutral Radix parts for
 focus management and keyboard interaction. Apply layout, icons, and classes in
 the consumer. Use a menu for actions, not form selection.
+
+### Workspace controls
+
+Use `/command` for keyboard-searchable actions. The separate
+`/use-command-palette` hook connects a shortcut to Dialog, focuses a caller-owned
+input, and restores focus before invoking a selected action. The app decides
+which actions to offer, how to search them and which shortcut to advertise.
+
+Use `/pane-resize-handle` for a controlled, keyboard- and pointer-operable
+separator. Pass accessible labels, a pane ID, bounds, and your change handler.
+The app owns the dock, pane layout and appearance.
 
 ## Read-only MCP documentation
 
