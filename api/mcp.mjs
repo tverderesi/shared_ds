@@ -22,7 +22,7 @@ function createServer() {
   }));
   server.registerTool('get_component', {
     description: 'Read one component’s import path, props, style choices, example, and accessibility notes.',
-    inputSchema: z.object({ name: z.enum(['button', 'tooltip']) }).strict(), annotations,
+    inputSchema: z.object({ name: z.enum(Object.keys(components)) }).strict(), annotations,
   }, ({ name }) => result(components[name]));
   return server;
 }

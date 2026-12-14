@@ -48,12 +48,23 @@ test('official MCP client initializes over HTTP and reads only known component d
     assert.deepEqual(tools.map(({ name }) => name).sort(), ['get_component', 'list_components']);
     assert.ok(tools.every(({ annotations }) => annotations.readOnlyHint && !annotations.openWorldHint && !annotations.destructiveHint));
     const listing = await client.callTool({ name: 'list_components', arguments: {} });
-    assert.deepEqual(listing.structuredContent.components.map(({ name }) => name), ['button', 'tooltip']);
-    for (const name of ['button', 'tooltip']) {
+    const expectedPaths = {
+      button: 'button',
+      tooltip: 'tooltip',
+      select: 'select',
+      disclosure: 'disclosure',
+      'keyboard-grid': 'keyboard-grid',
+      'hiworld-layout': 'hiworld/layout',
+      mgmt: 'mgmt',
+    };
+    assert.deepEqual(listing.structuredContent.components.map(({ name }) => name), Object.keys(expectedPaths));
+    for (const [name, path] of Object.entries(expectedPaths)) {
       const reply = await client.callTool({ name: 'get_component', arguments: { name } });
-      assert.equal(reply.structuredContent.importPath, '@tverderesi/shared-ds/' + name);
-      assert.match(reply.structuredContent.example, new RegExp('/' + name));
-      assert.equal(reply.structuredContent.styles.daisyui, '@tverderesi/shared-ds/styles/daisyui.css');
+      assert.equal(reply.structuredContent.importPath, '@tverderesi/shared-ds/' + path);
+      assert.ok(reply.structuredContent.example.includes('/' + path));
+      if (name === 'button' || name === 'tooltip') {
+        assert.equal(reply.structuredContent.styles.daisyui, '@tverderesi/shared-ds/styles/daisyui.css');
+      }
     }
     const invalid = await client.callTool({ name: 'get_component', arguments: { name: '../unknown' } });
     assert.equal(invalid.isError, true);
