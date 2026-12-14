@@ -39,3 +39,12 @@ test('the Button subpath keeps native props and defaults away from form submissi
   assert.match(html, /disabled=""/);
   assert.match(renderToStaticMarkup(createElement(Button, { type: 'submit' }, 'Save')), /type="submit"/);
 });
+
+test('KeyboardGrid subpath preserves native list markup and consumer attributes', async () => {
+  const { KeyboardGrid, gridColumnCount } = await import('@tverderesi/shared-ds/keyboard-grid');
+  const html = renderToStaticMarkup(createElement(KeyboardGrid, { className: 'app-grid', 'aria-label': 'Media' },
+    createElement('li', null, createElement('button', { 'data-grid-keyboard': '' }, 'Example'))));
+  assert.match(html, /<ul class="app-grid" aria-label="Media"><li><button data-grid-keyboard="">Example<\/button><\/li><\/ul>/);
+  assert.doesNotMatch(html, /role="grid"/);
+  assert.equal(typeof gridColumnCount, 'function');
+});

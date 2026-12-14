@@ -72,14 +72,20 @@ explains what to share and what stays in each app. Each story shows the
 component API and representative states, not any particular product’s data.
 `npm run build-storybook` produces the static site; Vercel builds only `main`.
 
+## App migrations
+
+For the independent component subpaths and layout boundary, see the
+[component migration map](docs/component-migration.md) on GitHub. The shared
+package does not connect to app services or import their theme assets.
+
 ## Read-only MCP documentation
 
 The production Storybook also exposes a Streamable HTTP endpoint at `/mcp`
 (`/api/mcp` is the underlying function). A client can call:
 
 - `list_components` with `{}` for supported components.
-- `get_component` with `{"name":"button"}` or `{"name":"tooltip"}` to get typed
-  props, import paths, examples, style choices, and accessibility guidance.
+- `get_component` with a name from the list (for example, `{"name":"button"}`)
+  to get import paths, examples, style choices, and accessibility guidance.
 
 It serves public package documentation only. There are no write tools,
 credentials, models, product databases, or network lookups. It is a stateless
