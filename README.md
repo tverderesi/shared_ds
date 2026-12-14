@@ -60,7 +60,7 @@ interaction come from Radix in all cases.
 npm ci
 npm test
 npm pack
-# In a consumer: npm install ./path/to/tverderesi-tessellate-0.9.0.tgz
+# In a consumer: npm install ./path/to/tverderesi-tessellate-0.11.0.tgz
 ```
 
 CI builds and checks the npm tarball. It does not publish to a registry.
@@ -97,6 +97,14 @@ import { Field } from '@tverderesi/tessellate/field';
   renderControl={(props) => <input {...props} name="project" />}
 />
 ```
+
+### Navigation and overlays
+
+Use `/pagination` for controlled previous/next navigation and `/stepper` for
+read-only progress, with app-owned labels and styles. The `/dialog`,
+`/dropdown-menu`, and `/tabs` subpaths expose style-neutral Radix parts for
+focus management and keyboard interaction. Apply layout, icons, and classes in
+the consumer. Use a menu for actions, not form selection.
 
 ## Read-only MCP documentation
 

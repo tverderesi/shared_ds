@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -59,6 +59,26 @@
     "./label": {
       "types": "./dist/Label.d.ts",
       "import": "./dist/Label.js"
+    },
+    "./dialog": {
+      "types": "./dist/Dialog.d.ts",
+      "import": "./dist/Dialog.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/DropdownMenu.d.ts",
+      "import": "./dist/DropdownMenu.js"
+    },
+    "./tabs": {
+      "types": "./dist/Tabs.d.ts",
+      "import": "./dist/Tabs.js"
+    },
+    "./pagination": {
+      "types": "./dist/Pagination.d.ts",
+      "import": "./dist/Pagination.js"
+    },
+    "./stepper": {
+      "types": "./dist/Stepper.d.ts",
+      "import": "./dist/Stepper.js"
     }
   },
   "scripts": {
@@ -74,8 +94,11 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "1.1.15",
+    "@radix-ui/react-dropdown-menu": "2.1.16",
     "@radix-ui/react-label": "2.1.7",
     "@radix-ui/react-slot": "1.5.3",
+    "@radix-ui/react-tabs": "1.1.13",
     "@radix-ui/react-tooltip": "^1.2.9"
   },
   "devDependencies": {
