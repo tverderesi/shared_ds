@@ -124,3 +124,16 @@ MCP POST endpoint, not the public Storybook dev server.
 For ChatGPT, use the deployed HTTPS URL in the [MCP app connection
 flow](https://developers.openai.com/plugins/deploy/connect-chatgpt) when available
 in your account. A server deployment does not register an app in ChatGPT.
+
+### Existing UI SDK overlays
+
+Apps already using UI SDK can opt into the shared plain-text `Tooltip` from
+`@tverderesi/tessellate/tooltip/sdk` and `PopupSelect` from
+`@tverderesi/tessellate/popup-select`. These two explicit subpaths require
+`@ui-sdk/react` and `@ui-sdk/core` at `0.1.0-beta.24`. The regular Tooltip,
+native Select, and other imports do not require UI SDK.
+
+Both components supply behavior and accessible markup, not styles. Pass your
+classes and translated labels from your app, and keep selection state in your
+app. Test focus, dismissal, and selection with your own CSS before replacing
+an existing overlay.

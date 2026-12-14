@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -79,6 +79,14 @@
     "./stepper": {
       "types": "./dist/Stepper.d.ts",
       "import": "./dist/Stepper.js"
+    },
+    "./tooltip/sdk": {
+      "types": "./dist/SdkTooltip.d.ts",
+      "import": "./dist/SdkTooltip.js"
+    },
+    "./popup-select": {
+      "types": "./dist/PopupSelect.d.ts",
+      "import": "./dist/PopupSelect.js"
     }
   },
   "scripts": {
@@ -91,7 +99,9 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "@ui-sdk/core": "0.1.0-beta.24"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.15",
@@ -113,7 +123,9 @@
     "storybook": "^11.0.5",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "@ui-sdk/core": "0.1.0-beta.24"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -125,5 +137,13 @@
     "type": "git",
     "url": "git+https://github.com/tverderesi/tessellate.git"
   },
-  "homepage": "https://tessellate-storybook.vercel.app/"
+  "homepage": "https://tessellate-storybook.vercel.app/",
+  "peerDependenciesMeta": {
+    "@ui-sdk/react": {
+      "optional": true
+    },
+    "@ui-sdk/core": {
+      "optional": true
+    }
+  }
 }
