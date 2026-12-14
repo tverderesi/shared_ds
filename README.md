@@ -78,6 +78,22 @@ For the independent component subpaths and layout boundary, see the
 [component migration map](docs/component-migration.md) on GitHub. The shared
 package does not connect to app services or import their theme assets.
 
+### Accessible form fields
+
+`@tverderesi/tessellate/field` connects a single input to its label, help text,
+and validation. Pass the supplied ID and ARIA attributes to the actual input.
+The app controls every class and can wrap the input when its CSS needs it.
+
+```tsx
+import { Field } from '@tverderesi/tessellate/field';
+
+<Field
+  label="Project name"
+  description="Use the name your team recognizes."
+  renderControl={(props) => <input {...props} name="project" />}
+/>
+```
+
 ## Read-only MCP documentation
 
 The [Tessellate homepage](https://tessellate-storybook.vercel.app/) links to

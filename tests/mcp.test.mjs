@@ -51,6 +51,7 @@ test('official MCP client initializes over HTTP and reads only known component d
     const expectedPaths = {
       button: 'button',
       tooltip: 'tooltip',
+      field: 'field',
       select: 'select',
       disclosure: 'disclosure',
       'keyboard-grid': 'keyboard-grid',
