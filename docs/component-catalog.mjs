@@ -292,4 +292,14 @@ export const components = {
     accessibility: 'Mount one palette per global shortcut. Put aria-keyshortcuts on the launcher, label the dialog and input, and connect the focus callbacks to the dialog so Escape can return focus.',
     styles: { custom: 'This hook renders nothing; the app owns appearance and layout.' },
   },
+  textarea: {
+    name: 'textarea',
+    summary: 'Native multiline input for existing forms, labels, and theme recipes.',
+    importPath: '@tverderesi/tessellate/textarea',
+    cssPath: null,
+    props: [{ name: 'native textarea props', type: 'React.ComponentPropsWithRef<"textarea">', default: null }],
+    example: 'import { Textarea } from "@tverderesi/tessellate/textarea";\n\n<label>Notes <Textarea name="notes" rows={3} /></label>',
+    accessibility: 'Supply an associated label and connect instructions or errors with aria-describedby. Keep the focus indicator visible.',
+    styles: { custom: 'Supply consumer classes or retain native textarea styling.' },
+  },
 };

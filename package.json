@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -99,6 +99,10 @@
     "./pane-resize-handle": {
       "types": "./dist/PaneResizeHandle.d.ts",
       "import": "./dist/PaneResizeHandle.js"
+    },
+    "./textarea": {
+      "types": "./dist/Textarea.d.ts",
+      "import": "./dist/Textarea.js"
     }
   },
   "scripts": {

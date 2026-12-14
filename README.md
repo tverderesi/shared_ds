@@ -60,7 +60,7 @@ interaction come from Radix in all cases.
 npm ci
 npm test
 npm pack
-# In a consumer: npm install ./path/to/tverderesi-tessellate-0.13.0.tgz
+# In a consumer: npm install ./path/to/tverderesi-tessellate-0.14.0.tgz
 ```
 
 CI builds and checks the npm tarball. It does not publish to a registry.
@@ -87,6 +87,7 @@ The former HiWorld and mgmt.app layout exports now live in their respective apps
 `@tverderesi/tessellate/field` connects a single input to its label, help text,
 and validation. Pass the supplied ID and ARIA attributes to the actual input.
 The app controls every class and can wrap the input when its CSS needs it.
+Use `/input` or `/textarea` for existing native single- or multiline controls.
 
 ```tsx
 import { Field } from '@tverderesi/tessellate/field';
