@@ -7,8 +7,8 @@ dependencies or release cycle genuinely need to be independent.
 | Boundary | Owns |
 | --- | --- |
 | Shared primitive | Accessible interaction and neutral markup. Expose a component subpath. |
-| Shared product composition | Presentational structure that is genuinely specific to one product. Expose it under a product namespace; compose primitives instead of cloning them. |
-| Consumer | Routes, entities, data adapters, hooks, stores, translations, assets, product rules, and its own theme. Bind shared views through props and callbacks. |
+| Shared product composition | A component assembled from primitives for the same UI pattern in multiple apps. Expose it by UI purpose, not by product name. |
+| Consumer | Screens, product-specific layout and composition, routes, entities, data adapters, hooks, stores, translations, assets, product rules, and theme. |
 
 For each component, record its current importer, intended package export,
 consumer replacement, and parity evidence. A component is migrated only once

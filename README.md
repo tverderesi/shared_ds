@@ -57,7 +57,7 @@ interaction come from Radix in all cases.
 npm ci
 npm test
 npm pack
-# In a consumer: npm install ./path/to/tverderesi-tessellate-0.5.0.tgz
+# In a consumer: npm install ./path/to/tverderesi-tessellate-0.8.0.tgz
 ```
 
 CI builds and checks the npm tarball. It does not publish to a registry.
@@ -76,7 +76,8 @@ component API and representative states, not any particular product’s data.
 
 For the independent component subpaths and layout boundary, see the
 [component migration map](docs/component-migration.md) on GitHub. The shared
-package does not connect to app services or import their theme assets.
+package does not ship app layouts, connect to app services, or import their styles and theme assets.
+The former HiWorld and mgmt.app layout exports now live in their respective apps.
 
 ### Accessible form fields
 
