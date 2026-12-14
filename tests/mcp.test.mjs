@@ -51,6 +51,8 @@ test('official MCP client initializes over HTTP and reads only known component d
     const expectedPaths = {
       button: 'button',
       tooltip: 'tooltip',
+      'tooltip-sdk': 'tooltip/sdk',
+      'popup-select': 'popup-select',
       field: 'field',
       input: 'input',
       label: 'label',
