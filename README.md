@@ -80,7 +80,9 @@ package does not connect to app services or import their theme assets.
 
 ## Read-only MCP documentation
 
-The production Storybook also exposes a Streamable HTTP endpoint at `/mcp`
+The [Tessellate homepage](https://tessellate-storybook.vercel.app/) links to
+[Storybook](https://tessellate-storybook.vercel.app/storybook/) and explains MCP setup.
+The deployment exposes a Streamable HTTP endpoint at `/mcp`
 (`/api/mcp` is the underlying function). A client can call:
 
 - `list_components` with `{}` for supported components.
