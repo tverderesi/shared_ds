@@ -4,7 +4,8 @@ import { create } from 'storybook/theming/create';
 addons.setConfig({
   theme: create({
     base: 'light',
-    brandTitle: 'Trellis',
+    brandTitle: 'Tessellate',
+    brandImage: './tessellate-wordmark.svg',
     brandUrl: './?path=/docs/overview--docs',
     brandTarget: '_self',
   }),

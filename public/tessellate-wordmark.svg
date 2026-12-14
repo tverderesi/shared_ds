@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 32" role="img" aria-label="Tessellate">
+  <rect width="32" height="32" rx="7" fill="#201944"/>
+  <g fill="#c7b7ff" stroke="#201944" stroke-width="1.45" stroke-linejoin="round">
+    <path id="tile" d="M4 4h12l4 4-4 4v4h-4l-4-4-4 4z"/>
+    <use href="#tile" transform="rotate(90 16 16)"/>
+    <use href="#tile" transform="rotate(180 16 16)"/>
+    <use href="#tile" transform="rotate(270 16 16)"/>
+  </g>
+  <text x="42" y="23" font-family="system-ui,sans-serif" font-weight="700" font-size="23" letter-spacing="-0.7" fill="#201944">Tessellate</text>
+</svg>
