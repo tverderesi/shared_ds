@@ -68,3 +68,20 @@ Run `npm run storybook`. The style toolbar switches between shadcn, DaisyUI,
 and a custom app theme over the same component examples. Each story shows the
 component API and representative states, not any particular product’s data.
 `npm run build-storybook` produces the static site; Vercel builds only `main`.
+
+## Read-only MCP documentation
+
+The production Storybook also exposes a Streamable HTTP endpoint at `/mcp`
+(`/api/mcp` is the underlying function). A client can call:
+
+- `list_components` with `{}` for supported components.
+- `get_component` with `{"name":"button"}` or `{"name":"tooltip"}` to get typed
+  props, import paths, examples, style choices, and accessibility guidance.
+
+It serves public package documentation only. There are no write tools,
+credentials, models, product databases, or network lookups. It is a stateless
+MCP POST endpoint, not the public Storybook dev server.
+
+For ChatGPT, use the deployed HTTPS URL in the [MCP app connection
+flow](https://developers.openai.com/plugins/deploy/connect-chatgpt) when available
+in your account. A server deployment does not register an app in ChatGPT.
