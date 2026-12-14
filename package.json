@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -87,6 +87,18 @@
     "./popup-select": {
       "types": "./dist/PopupSelect.d.ts",
       "import": "./dist/PopupSelect.js"
+    },
+    "./command": {
+      "types": "./dist/Command.d.ts",
+      "import": "./dist/Command.js"
+    },
+    "./use-command-palette": {
+      "types": "./dist/useCommandPalette.d.ts",
+      "import": "./dist/useCommandPalette.js"
+    },
+    "./pane-resize-handle": {
+      "types": "./dist/PaneResizeHandle.d.ts",
+      "import": "./dist/PaneResizeHandle.js"
     }
   },
   "scripts": {
@@ -109,7 +121,8 @@
     "@radix-ui/react-label": "2.1.7",
     "@radix-ui/react-slot": "1.5.3",
     "@radix-ui/react-tabs": "1.1.13",
-    "@radix-ui/react-tooltip": "^1.2.9"
+    "@radix-ui/react-tooltip": "^1.2.9",
+    "cmdk": "1.1.1"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
