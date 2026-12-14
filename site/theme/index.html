@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make an app-owned Tessellate theme, preview component variants, and export CSS.">
+  <title>Theme builder · Tessellate</title>
+  <link rel="icon" href="../tessellate-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="./styles/button.css">
+  <link rel="stylesheet" href="./styles/tooltip.css">
+  <link rel="stylesheet" href="./styles/shadcn.css" id="recipe">
+  <link rel="stylesheet" href="./theme.css">
+  <script type="module" src="./theme.mjs"></script>
+</head>
+<body>
+  <div class="frame theme-frame">
+    <header>
+      <a class="brand" href="../"><img src="../tessellate-mark.svg" width="32" height="32" alt=""> Tessellate</a>
+      <nav aria-label="Main"><a href="../storybook/">Storybook</a><a href="../#mcp">MCP docs</a></nav>
+    </header>
+    <main>
+      <section class="theme-intro" aria-labelledby="title">
+        <p class="eyebrow">Tessellate / Theme builder</p>
+        <h1 id="title">Make it yours<span>.</span></h1>
+        <p class="lede">Choose a recipe, tune the details, and take the CSS back to your app. Nothing is published or saved to a server.</p>
+      </section>
+      <noscript><p>This editor needs JavaScript. You can still find theming instructions in <a href="../storybook/">Storybook</a>.</p></noscript>
+      <div class="workbench">
+        <form id="editor" class="workbench-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">01 / Edit</p><h2>Theme tokens</h2></div>
+            <button type="button" class="quiet-button" id="reset">Reset recipe</button>
+          </div>
+          <label class="stack-control">Style recipe
+            <select id="style" name="style">
+              <option value="shadcn">shadcn</option>
+              <option value="daisyui">DaisyUI</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <p class="field-note">Switch recipes without losing your edits to the other presets.</p>
+          <fieldset>
+            <legend>Colors</legend>
+            <div class="swatches">
+              <label>Primary <input type="color" name="primary" value="#5b3f9e"></label>
+              <label>On primary <input type="color" name="onPrimary" value="#ffffff"></label>
+              <label>Secondary <input type="color" name="secondary" value="#eae3fa"></label>
+              <label>On secondary <input type="color" name="onSecondary" value="#262039"></label>
+              <label>Tooltip <input type="color" name="tooltip" value="#302347"></label>
+              <label>On tooltip <input type="color" name="onTooltip" value="#fcf9ff"></label>
+              <label>Focus ring <input type="color" name="focus" value="#5836a1"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Shape &amp; type</legend>
+            <label class="stack-control">Font family
+              <select name="font">
+                <option value="system">System sans</option>
+                <option value="humanist">Humanist sans</option>
+                <option value="serif">Editorial serif</option>
+                <option value="mono">Monospace</option>
+              </select>
+            </label>
+            <div class="range-controls">
+              <label><span id="radius-label">Corner radius</span> <output for="radius" id="radius-value">8px</output><input id="radius" aria-labelledby="radius-label" type="range" name="radius" min="0" max="28" value="8"></label>
+              <label><span id="text-size-label">Body size</span> <output for="text-size" id="text-value">16px</output><input id="text-size" aria-labelledby="text-size-label" type="range" name="textSize" min="14" max="22" value="16"></label>
+              <label><span id="leading-label">Line height</span> <output for="leading" id="leading-value">1.55</output><input id="leading" aria-labelledby="leading-label" type="range" name="leading" min="1.25" max="1.85" step=".05" value="1.55"></label>
+              <label><span id="weight-label">Heading weight</span> <output for="weight" id="weight-value">650</output><input id="weight" aria-labelledby="weight-label" type="range" name="weight" min="400" max="800" step="50" value="650"></label>
+            </div>
+          </fieldset>
+        </form>
+        <section class="workbench-panel preview-panel" aria-labelledby="preview-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">02 / Preview</p><h2 id="preview-title">See it in use</h2></div>
+            <label class="preview-mode">Preview surface
+              <select id="surface"><option value="light">Light</option><option value="dark">Dark</option></select>
+            </label>
+          </div>
+          <div id="preview" class="preview" data-surface="light">
+            <article class="specimen tessellate-prose">
+              <span class="preview-kicker">Collection / 01</span>
+              <p class="specimen-title" role="heading" aria-level="3">The field notes</p>
+              <p class="specimen-subtitle" role="heading" aria-level="4">Small details, big difference.</p>
+              <p>Use the same accessible components in an interface that feels unmistakably yours.</p>
+              <p><code>font-family: app-owned;</code></p>
+              <div class="variant-row" aria-label="Button variants">
+                <button class="ds-button" data-intent="primary" type="button">Primary</button>
+                <button class="ds-button" data-intent="secondary" type="button">Secondary</button>
+                <button class="ds-button" type="button" disabled>Disabled</button>
+              </div>
+              <div class="tooltip-specimen">
+                <button class="ds-button" data-intent="secondary" type="button" aria-describedby="sample-tooltip">Focus or hover</button>
+                <div class="ds-tooltip specimen-tooltip" id="sample-tooltip" role="tooltip">A tooltip with your tokens</div>
+              </div>
+            </article>
+          </div>
+          <section class="contrast" aria-labelledby="contrast-title">
+            <h3 id="contrast-title">Text contrast</h3>
+            <p class="field-note">4.5:1 minimum for normal text. Check your final app as well.</p>
+            <ul id="contrast-list"></ul>
+          </section>
+        </section>
+      </div>
+      <section class="workbench-panel export-panel" aria-labelledby="export-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">03 / Export</p><h2 id="export-title">Take the CSS</h2></div>
+          <div class="export-actions">
+            <button type="button" class="quiet-button" id="download">Download CSS</button>
+            <button type="button" class="accent-button" id="copy">Copy CSS</button>
+          </div>
+        </div>
+        <p>Save as <code>tessellate.css</code> (or replace the generated template), then import it once from your app entry point. The sample typography is opt-in via <code>.tessellate-prose</code>.</p>
+        <label id="shadcn-option" class="export-option"><input type="checkbox" id="include-shadcn"> Also export shadcn semantic tokens</label>
+        <label class="stack-control" for="css-output">Generated CSS</label>
+        <textarea id="css-output" rows="11" readonly spellcheck="false"></textarea>
+        <p class="status" id="status" role="status"></p>
+      </section>
+    </main>
+    <footer><a href="../">Back to Tessellate</a> <span aria-hidden="true">·</span> <a href="https://github.com/tverderesi/tessellate">GitHub</a></footer>
+  </div>
+</body>
+</html>
