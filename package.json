@@ -59,7 +59,8 @@
     "test": "npm run build && node --test tests/*.test.mjs",
     "prepack": "npm run build",
     "storybook": "storybook dev --port 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build-site": "npm run build-storybook && node scripts/build-site.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -92,5 +93,5 @@
     "type": "git",
     "url": "git+https://github.com/tverderesi/tessellate.git"
   },
-  "homepage": "https://shared-ds-storybook.vercel.app/"
+  "homepage": "https://tessellate-storybook.vercel.app/"
 }

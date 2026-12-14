@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tessellate is a shared React component library. Browse the Storybook or connect an MCP client to its read-only component documentation.">
+  <title>Tessellate — Shared React components</title>
+  <link rel="icon" href="./tessellate-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./home.css">
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <a class="brand" href="./"><img src="./tessellate-mark.svg" width="32" height="32" alt=""> Tessellate</a>
+      <nav aria-label="Main"><a href="#mcp">MCP docs</a><a href="https://github.com/tverderesi/tessellate">GitHub</a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div>
+          <p class="eyebrow">A shared React design system</p>
+          <h1 id="headline">Shared components.<br> <span>Your app’s look.</span></h1>
+          <p class="lede">Build accessible UI once. Reuse it across your apps without giving up their own themes or layouts.</p>
+          <div class="actions">
+            <a class="primary" href="./storybook/?path=/docs/overview--docs">Open Storybook <span aria-hidden="true">↗</span></a>
+            <a class="secondary" href="#mcp">Connect an MCP client</a>
+          </div>
+        </div>
+        <img class="mark" src="./tessellate-mark.svg" width="208" height="208" alt="">
+      </section>
+      <section id="mcp" aria-labelledby="mcp-title">
+        <p class="eyebrow">For tools and assistants</p>
+        <h2 id="mcp-title">MCP documentation</h2>
+        <p>Give a compatible MCP client read-only access to component imports, props, examples, and accessibility notes.</p>
+        <ol>
+          <li>Add a remote server named <strong>Tessellate</strong> and select <strong>Streamable HTTP</strong> if your client asks for a transport.</li>
+          <li>Paste this server URL. No API key is required.</li>
+        </ol>
+        <pre aria-label="Tessellate MCP server URL"><code>https://tessellate-storybook.vercel.app/mcp</code></pre>
+        <p>Try asking: “How do I use Tessellate’s Button, and which styles do I need?”</p>
+        <dl>
+          <div><dt><code>list_components</code></dt><dd>List the components with published documentation.</dd></div>
+          <div><dt><code>get_component</code></dt><dd>Read one component by name, for example <code>{"name":"button"}</code>.</dd></div>
+        </dl>
+        <p class="note">The server exposes public docs only. It cannot edit code, install packages, or access app data. In ChatGPT, remote MCP setup depends on your account and workspace. See <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">OpenAI’s setup guide</a>.</p>
+      </section>
+    </main>
+    <footer><a href="https://github.com/tverderesi/tessellate">Tessellate on GitHub</a></footer>
+  </div>
+</body>
+</html>
