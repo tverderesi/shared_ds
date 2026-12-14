@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
@@ -48,7 +49,9 @@ test('official MCP client initializes over HTTP and reads only known component d
     assert.deepEqual(tools.map(({ name }) => name).sort(), ['get_component', 'list_components']);
     assert.ok(tools.every(({ annotations }) => annotations.readOnlyHint && !annotations.openWorldHint && !annotations.destructiveHint));
     const listing = await client.callTool({ name: 'list_components', arguments: {} });
+    const admitted = JSON.parse(readFileSync(new URL('../docs/shadcn-coverage.json', import.meta.url))).items.filter(({ status }) => status === 'available');
     const expectedPaths = {
+      ...Object.fromEntries(admitted.map(({ name }) => ['shadcn/' + name, 'shadcn/' + name])),
       button: 'button',
       tooltip: 'tooltip',
       'tooltip-sdk': 'tooltip/sdk',

@@ -1,0 +1,503 @@
+{
+  "officialIndex": "https://ui.shadcn.com/docs/components",
+  "observed": "2026-12-14",
+  "items": [
+    {
+      "name": "accordion",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/accordion"
+    },
+    {
+      "name": "alert",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/alert",
+      "importPath": "@tverderesi/tessellate/shadcn/alert",
+      "storybookId": "shadcn-ui-alert--default"
+    },
+    {
+      "name": "alert-dialog",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/alert-dialog"
+    },
+    {
+      "name": "aspect-ratio",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/aspect-ratio",
+      "importPath": "@tverderesi/tessellate/shadcn/aspect-ratio",
+      "storybookId": "shadcn-ui-aspect-ratio--default"
+    },
+    {
+      "name": "attachment",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/attachment"
+    },
+    {
+      "name": "avatar",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/avatar",
+      "importPath": "@tverderesi/tessellate/shadcn/avatar",
+      "storybookId": "shadcn-ui-avatar--default"
+    },
+    {
+      "name": "badge",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/badge",
+      "importPath": "@tverderesi/tessellate/shadcn/badge",
+      "storybookId": "shadcn-ui-badge--default"
+    },
+    {
+      "name": "breadcrumb",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/breadcrumb",
+      "importPath": "@tverderesi/tessellate/shadcn/breadcrumb",
+      "storybookId": "shadcn-ui-breadcrumb--default"
+    },
+    {
+      "name": "bubble",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/bubble"
+    },
+    {
+      "name": "button",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": "button",
+      "upstream": "https://ui.shadcn.com/docs/components/button",
+      "importPath": "@tverderesi/tessellate/shadcn/button",
+      "storybookId": "shadcn-ui-button--default"
+    },
+    {
+      "name": "button-group",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/button-group",
+      "importPath": "@tverderesi/tessellate/shadcn/button-group",
+      "storybookId": "shadcn-ui-button-group--default"
+    },
+    {
+      "name": "calendar",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/calendar"
+    },
+    {
+      "name": "card",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/card",
+      "importPath": "@tverderesi/tessellate/shadcn/card",
+      "storybookId": "shadcn-ui-card--default"
+    },
+    {
+      "name": "carousel",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/carousel"
+    },
+    {
+      "name": "chart",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/chart"
+    },
+    {
+      "name": "checkbox",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "checkbox",
+      "upstream": "https://ui.shadcn.com/docs/components/checkbox"
+    },
+    {
+      "name": "code-block",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/code-block"
+    },
+    {
+      "name": "collapsible",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "disclosure",
+      "upstream": "https://ui.shadcn.com/docs/components/collapsible"
+    },
+    {
+      "name": "combobox",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/combobox"
+    },
+    {
+      "name": "command",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "command",
+      "upstream": "https://ui.shadcn.com/docs/components/command"
+    },
+    {
+      "name": "context-menu",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/context-menu"
+    },
+    {
+      "name": "data-table",
+      "kind": "recipe",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/data-table"
+    },
+    {
+      "name": "date-picker",
+      "kind": "recipe",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/date-picker"
+    },
+    {
+      "name": "dialog",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "dialog",
+      "upstream": "https://ui.shadcn.com/docs/components/dialog"
+    },
+    {
+      "name": "direction",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/direction"
+    },
+    {
+      "name": "drawer",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/drawer"
+    },
+    {
+      "name": "dropdown-menu",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "dropdown-menu",
+      "upstream": "https://ui.shadcn.com/docs/components/dropdown-menu"
+    },
+    {
+      "name": "empty",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/empty",
+      "importPath": "@tverderesi/tessellate/shadcn/empty",
+      "storybookId": "shadcn-ui-empty--default"
+    },
+    {
+      "name": "field",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "field",
+      "upstream": "https://ui.shadcn.com/docs/components/field"
+    },
+    {
+      "name": "hover-card",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/hover-card"
+    },
+    {
+      "name": "input",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": "input",
+      "upstream": "https://ui.shadcn.com/docs/components/input",
+      "importPath": "@tverderesi/tessellate/shadcn/input",
+      "storybookId": "shadcn-ui-input--default"
+    },
+    {
+      "name": "input-group",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/input-group"
+    },
+    {
+      "name": "input-otp",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/input-otp"
+    },
+    {
+      "name": "item",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/item"
+    },
+    {
+      "name": "kbd",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/kbd",
+      "importPath": "@tverderesi/tessellate/shadcn/kbd",
+      "storybookId": "shadcn-ui-kbd--default"
+    },
+    {
+      "name": "label",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": "label",
+      "upstream": "https://ui.shadcn.com/docs/components/label",
+      "importPath": "@tverderesi/tessellate/shadcn/label",
+      "storybookId": "shadcn-ui-label--default"
+    },
+    {
+      "name": "marker",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/marker"
+    },
+    {
+      "name": "menubar",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/menubar"
+    },
+    {
+      "name": "message",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/message"
+    },
+    {
+      "name": "message-scroller",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/message-scroller"
+    },
+    {
+      "name": "native-select",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "select",
+      "upstream": "https://ui.shadcn.com/docs/components/native-select"
+    },
+    {
+      "name": "navigation-menu",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/navigation-menu"
+    },
+    {
+      "name": "pagination",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "pagination",
+      "upstream": "https://ui.shadcn.com/docs/components/pagination"
+    },
+    {
+      "name": "popover",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/popover"
+    },
+    {
+      "name": "progress",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "progress",
+      "upstream": "https://ui.shadcn.com/docs/components/progress"
+    },
+    {
+      "name": "questionnaire",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/questionnaire"
+    },
+    {
+      "name": "radio-group",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/radio-group"
+    },
+    {
+      "name": "resizable",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "pane-resize-handle",
+      "upstream": "https://ui.shadcn.com/docs/components/resizable"
+    },
+    {
+      "name": "scroll-area",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/scroll-area"
+    },
+    {
+      "name": "select",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "popup-select",
+      "upstream": "https://ui.shadcn.com/docs/components/select"
+    },
+    {
+      "name": "separator",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/separator",
+      "importPath": "@tverderesi/tessellate/shadcn/separator",
+      "storybookId": "shadcn-ui-separator--default"
+    },
+    {
+      "name": "sheet",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/sheet"
+    },
+    {
+      "name": "sidebar",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/sidebar"
+    },
+    {
+      "name": "skeleton",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/skeleton",
+      "importPath": "@tverderesi/tessellate/shadcn/skeleton",
+      "storybookId": "shadcn-ui-skeleton--default"
+    },
+    {
+      "name": "slider",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/slider"
+    },
+    {
+      "name": "spinner",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/spinner",
+      "importPath": "@tverderesi/tessellate/shadcn/spinner",
+      "storybookId": "shadcn-ui-spinner--default"
+    },
+    {
+      "name": "switch",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/switch"
+    },
+    {
+      "name": "table",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/table",
+      "importPath": "@tverderesi/tessellate/shadcn/table",
+      "storybookId": "shadcn-ui-table--default"
+    },
+    {
+      "name": "tabs",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "tabs",
+      "upstream": "https://ui.shadcn.com/docs/components/tabs"
+    },
+    {
+      "name": "textarea",
+      "kind": "component",
+      "status": "available",
+      "relatedTessellate": "textarea",
+      "upstream": "https://ui.shadcn.com/docs/components/textarea",
+      "importPath": "@tverderesi/tessellate/shadcn/textarea",
+      "storybookId": "shadcn-ui-textarea--default"
+    },
+    {
+      "name": "toast",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/toast"
+    },
+    {
+      "name": "toggle",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/toggle"
+    },
+    {
+      "name": "toggle-group",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/toggle-group"
+    },
+    {
+      "name": "tooltip",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": "tooltip",
+      "upstream": "https://ui.shadcn.com/docs/components/tooltip"
+    },
+    {
+      "name": "trace",
+      "kind": "component",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/trace"
+    },
+    {
+      "name": "typography",
+      "kind": "recipe",
+      "status": "planned",
+      "relatedTessellate": null,
+      "upstream": "https://ui.shadcn.com/docs/components/typography"
+    }
+  ],
+  "upstreamSource": "https://github.com/shadcn-ui/ui/tree/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/apps/v4/registry/new-york-v4/ui"
+}

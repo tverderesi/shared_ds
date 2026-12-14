@@ -1,0 +1,58 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "../styles/shadcn-upstream.css";
+@source "../src/shadcn";
+@source "./Shadcn*.stories.tsx";
+
+.tessellate-shadcn-preview {
+  --background: #fff;
+  --foreground: #171717;
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --primary: #171717;
+  --primary-foreground: #fff;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #555;
+  --accent: #ebebeb;
+  --accent-foreground: #171717;
+  --destructive: #b42318;
+  --border: #d5d5d5;
+  --input: #969696;
+  --ring: #555;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 1.25rem;
+  max-width: 32rem;
+}
+.tessellate-shadcn-preview * { box-sizing: border-box; }
+.tessellate-shadcn-preview[data-recipe="daisyui"] {
+  --background: var(--color-base-100, #fff);
+  --foreground: var(--color-base-content, #171717);
+  --primary: var(--color-primary, #171717);
+  --primary-foreground: var(--color-primary-content, #fff);
+  --muted: var(--color-base-200, #f5f5f5);
+  --border: var(--color-base-300, #d5d5d5);
+  --muted-foreground: var(--foreground);
+  --secondary: var(--color-secondary, #f0f0f0);
+  --secondary-foreground: var(--color-secondary-content, #171717);
+  --accent: var(--color-accent, #ebebeb);
+  --accent-foreground: var(--color-accent-content, #171717);
+  --destructive: var(--color-error, #b42318);
+  --input: var(--border);
+  --ring: var(--foreground);
+}
+.tessellate-shadcn-preview[data-recipe="custom"] {
+  --background: #f0f8f1;
+  --foreground: #183120;
+  --primary: #214b2b;
+  --primary-foreground: #fff;
+  --secondary: #d6ecda;
+  --secondary-foreground: #183120;
+  --accent: #b9ddc1;
+  --accent-foreground: #183120;
+  --ring: #214b2b;
+  --radius: 1rem;
+}

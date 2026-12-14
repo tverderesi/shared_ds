@@ -181,3 +181,7 @@ Both components supply behavior and accessible markup, not styles. Pass your
 classes and translated labels from your app, and keep selection state in your
 app. Test focus, dismissal, and selection with your own CSS before replacing
 an existing overlay.
+
+### shadcn/ui component coverage
+
+See the [official coverage checklist](https://github.com/tverderesi/tessellate/blob/main/docs/shadcn-coverage.md) for opt-in `@tverderesi/tessellate/shadcn/*` components, semantic theme setup, and remaining items. Existing imports such as `@tverderesi/tessellate/button` and `@tverderesi/tessellate/select` retain their existing APIs and CSS requirements.

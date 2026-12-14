@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { components } from '../docs/component-catalog.mjs';
+
+const root = new URL('../', import.meta.url);
+const readJson = (file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'));
+const { items } = readJson('docs/shadcn-coverage.json');
+const { exports: packageExports } = readJson('package.json');
+const available = items.filter(({ status }) => status === 'available');
+
+test('coverage tracks the 66 current official catalogue entries and only admits discoverable imports', async () => {
+  assert.equal(items.length, 66);
+  assert.equal(new Set(items.map(({ name }) => name)).size, 66);
+  const byName = items.map(({ name }) => name);
+  assert.deepEqual(byName, [...byName].sort());
+  assert.deepEqual(items.filter(({ kind }) => kind === 'recipe').map(({ name }) => name), ['data-table', 'date-picker', 'typography']);
+  const actual = Object.keys(packageExports).filter((path) => path.startsWith('./shadcn/'));
+  assert.deepEqual(actual, available.map(({ name }) => './shadcn/' + name));
+  for (const item of items) {
+    assert.match(item.upstream, /^https:\/\/ui\.shadcn\.com\/docs\/components\//);
+    if (item.status === 'planned') {
+      assert.equal(Object.hasOwn(components, 'shadcn/' + item.name), false);
+      assert.equal(item.importPath, undefined);
+    } else {
+      assert.equal(components['shadcn/' + item.name].importPath, item.importPath);
+      const mod = await import(item.importPath);
+      assert.ok(Object.keys(mod).length);
+      assert.equal(typeof item.storybookId, 'string');
+      const code = readFileSync(new URL(packageExports['./shadcn/' + item.name].types, root), 'utf8');
+      assert.ok(code.includes('export '));
+    }
+  }
+});
+
+test('upstream variants and native element contracts coexist with the old Button and Select', async () => {
+  const { Button } = await import('@tverderesi/tessellate/shadcn/button');
+  const { Badge } = await import('@tverderesi/tessellate/shadcn/badge');
+  const { Input } = await import('@tverderesi/tessellate/shadcn/input');
+  const old = await import('@tverderesi/tessellate/button');
+  const { Select } = await import('@tverderesi/tessellate/select');
+  assert.notEqual(Button, old.Button);
+  assert.equal(typeof Select, 'function');
+  assert.match(renderToStaticMarkup(h(Button, { variant: 'destructive', size: 'sm', disabled: true })), /data-variant="destructive".*?data-size="sm".*?disabled/);
+  assert.match(renderToStaticMarkup(h(Button, { asChild: true }, h('a', { href: '/test' }, 'Test'))), /^<a\b.*?href="\/test"/);
+  assert.match(renderToStaticMarkup(h(Badge, { variant: 'outline' }, 'Review')), /^<span\b.*?data-variant="outline"/);
+  assert.match(renderToStaticMarkup(h(Input, { id: 'email', type: 'email', 'aria-invalid': true })), /id="email".*?aria-invalid="true"/);
+});
