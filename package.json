@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -104,6 +104,75 @@
     "./textarea": {
       "types": "./dist/Textarea.d.ts",
       "import": "./dist/Textarea.js"
+    },
+    "./styles/shadcn-upstream.css": "./styles/shadcn-upstream.css",
+    "./shadcn/alert": {
+      "types": "./dist/shadcn/alert.d.ts",
+      "import": "./dist/shadcn/alert.js"
+    },
+    "./shadcn/aspect-ratio": {
+      "types": "./dist/shadcn/aspect-ratio.d.ts",
+      "import": "./dist/shadcn/aspect-ratio.js"
+    },
+    "./shadcn/avatar": {
+      "types": "./dist/shadcn/avatar.d.ts",
+      "import": "./dist/shadcn/avatar.js"
+    },
+    "./shadcn/badge": {
+      "types": "./dist/shadcn/badge.d.ts",
+      "import": "./dist/shadcn/badge.js"
+    },
+    "./shadcn/breadcrumb": {
+      "types": "./dist/shadcn/breadcrumb.d.ts",
+      "import": "./dist/shadcn/breadcrumb.js"
+    },
+    "./shadcn/button": {
+      "types": "./dist/shadcn/button.d.ts",
+      "import": "./dist/shadcn/button.js"
+    },
+    "./shadcn/button-group": {
+      "types": "./dist/shadcn/button-group.d.ts",
+      "import": "./dist/shadcn/button-group.js"
+    },
+    "./shadcn/card": {
+      "types": "./dist/shadcn/card.d.ts",
+      "import": "./dist/shadcn/card.js"
+    },
+    "./shadcn/empty": {
+      "types": "./dist/shadcn/empty.d.ts",
+      "import": "./dist/shadcn/empty.js"
+    },
+    "./shadcn/input": {
+      "types": "./dist/shadcn/input.d.ts",
+      "import": "./dist/shadcn/input.js"
+    },
+    "./shadcn/kbd": {
+      "types": "./dist/shadcn/kbd.d.ts",
+      "import": "./dist/shadcn/kbd.js"
+    },
+    "./shadcn/label": {
+      "types": "./dist/shadcn/label.d.ts",
+      "import": "./dist/shadcn/label.js"
+    },
+    "./shadcn/separator": {
+      "types": "./dist/shadcn/separator.d.ts",
+      "import": "./dist/shadcn/separator.js"
+    },
+    "./shadcn/skeleton": {
+      "types": "./dist/shadcn/skeleton.d.ts",
+      "import": "./dist/shadcn/skeleton.js"
+    },
+    "./shadcn/spinner": {
+      "types": "./dist/shadcn/spinner.d.ts",
+      "import": "./dist/shadcn/spinner.js"
+    },
+    "./shadcn/table": {
+      "types": "./dist/shadcn/table.d.ts",
+      "import": "./dist/shadcn/table.js"
+    },
+    "./shadcn/textarea": {
+      "types": "./dist/shadcn/textarea.d.ts",
+      "import": "./dist/shadcn/textarea.js"
     }
   },
   "scripts": {
@@ -115,35 +184,44 @@
     "build-site": "npm run build-storybook && node scripts/build-site.mjs"
   },
   "peerDependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "@ui-sdk/core": "0.1.0-beta.24",
     "@ui-sdk/react": "0.1.0-beta.24",
-    "@ui-sdk/core": "0.1.0-beta.24"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@radix-ui/react-aspect-ratio": "1.1.7",
+    "@radix-ui/react-avatar": "1.1.10",
     "@radix-ui/react-dialog": "1.1.15",
     "@radix-ui/react-dropdown-menu": "2.1.16",
     "@radix-ui/react-label": "2.1.7",
+    "@radix-ui/react-separator": "1.1.7",
     "@radix-ui/react-slot": "1.5.3",
     "@radix-ui/react-tabs": "1.1.13",
     "@radix-ui/react-tooltip": "^1.2.9",
-    "cmdk": "1.1.1"
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cmdk": "1.1.1",
+    "lucide-react": "0.577.0",
+    "tailwind-merge": "3.5.0"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@storybook/addon-docs": "^11.0.5",
     "@storybook/react-vite": "^11.0.5",
+    "@tailwindcss/postcss": "4.2.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
     "daisyui": "5.8.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "storybook": "^11.0.5",
+    "tailwindcss": "4.2.1",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
-    "zod": "^4.6.7",
-    "@ui-sdk/react": "0.1.0-beta.24",
-    "@ui-sdk/core": "0.1.0-beta.24"
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=20.19.0"

@@ -1,3 +1,5 @@
+import { shadcnComponents } from "./shadcn-component-catalog.mjs";
+
 const shared = {
   styles: {
     shadcn: '@tverderesi/tessellate/styles/shadcn.css',
@@ -8,6 +10,7 @@ const shared = {
 };
 
 export const components = {
+  ...shadcnComponents,
   button: {
     name: 'button',
     summary: 'Native button or single existing control with optional shared styling.',
