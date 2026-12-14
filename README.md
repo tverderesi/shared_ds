@@ -54,6 +54,38 @@ location. The trigger retains its native click or tap behavior.
 Choose one recipe rather than importing both. The hooks and accessible
 interaction come from Radix in all cases.
 
+## Install in an app
+
+Point the installer at a pinned Tessellate tarball. Run it from your app
+directory, where `package.json` lives:
+
+```sh
+npm exec --yes --ignore-scripts --package ./vendor/tessellate.tgz -- tessellate init --from ./vendor/tessellate.tgz
+```
+
+The setup installs the local package with dependency lifecycle scripts disabled,
+then creates `src/design_system/tessellate.css`. It asks **one** style question
+(shadcn, DaisyUI, or custom) and **one** question about including an editable
+token template. It never asks for values individually. Import the new stylesheet
+once from your app entry point, for example `import './design_system/tessellate.css'`
+from `src/main.tsx`. Import components from their individual Tessellate subpaths.
+
+If you include the template, edit the CSS to change color, contrast, spacing,
+radius, or a specific component variant. Typography is opt-in: apply
+`.tessellate-prose` where you want the generated type scale, then adjust its
+sans/mono families, size, line height, and heading tokens. No fonts are downloaded
+and nothing is applied to your whole app. The style choices connect to existing
+shadcn or DaisyUI tokens (with fallbacks); the installer does not replace your
+Tailwind config, install a theme framework, or set a global palette.
+
+For automation, pass `--style shadcn|daisyui|custom` and optionally
+`--customize` (defaults to off without a terminal). Use `--dry-run` to print the
+CSS and planned install without changing files. Use `--dir` to pick a different
+relative output folder. Existing customizations are not overwritten. npm and
+pnpm are supported; the installer detects the project's package manager or
+accepts `--manager`. In an app where Tessellate is already installed, use
+`npm exec -- tessellate init` or `pnpm exec tessellate init` without `--from`.
+
 ## Build and install locally
 
 ```sh
