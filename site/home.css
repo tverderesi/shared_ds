@@ -15,6 +15,7 @@ a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 header, footer { padding: 1.15rem 0; }
 header, nav, .brand, .actions { display: flex; align-items: center; gap: 1rem; }
 header { justify-content: space-between; border-bottom: 1px solid var(--rule); }
+nav { flex-wrap: wrap; justify-content: end; }
 .brand { gap: .6rem; text-decoration: none; font-weight: 750; color: inherit; }
 .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; padding: clamp(3rem, 8vw, 7rem) 0; }
 .eyebrow { color: var(--accent); font: 700 .78rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .13em; }
