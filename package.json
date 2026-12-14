@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -48,6 +48,10 @@
     "./select": {
       "types": "./dist/Select.d.ts",
       "import": "./dist/Select.js"
+    },
+    "./hiworld/controls": {
+      "types": "./dist/hiworld/controls/index.d.ts",
+      "import": "./dist/hiworld/controls/index.js"
     }
   },
   "scripts": {

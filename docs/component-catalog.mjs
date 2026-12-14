@@ -85,6 +85,16 @@ export const components = {
     accessibility: 'Supply alternative text on meaningful images and appropriate feedback text for loading or error states.',
     styles: { custom: 'Use the app-owned HiWorld stylesheet.' },
   },
+  'hiworld-controls': {
+    name: 'hiworld-controls',
+    summary: 'HiWorld form fields, button decoration and counted action layout.',
+    importPath: '@tverderesi/tessellate/hiworld/controls',
+    cssPath: null,
+    props: [],
+    example: 'import { FormRoot, InputField } from "@tverderesi/tessellate/hiworld/controls";\n<FormRoot><InputField label="Email" renderInput={props => <input {...props} name="email" type="email" />} /></FormRoot>',
+    accessibility: 'Keep the generated id and validity attributes on the rendered input. Provide text or an accessible name for icon-only action triggers.',
+    styles: { custom: 'Use the app-owned HiWorld stylesheet; the app provides its real input and button primitives.' },
+  },
   mgmt: {
     name: 'mgmt',
     summary: 'Presentational workspace, dashboard, tasks, and masthead views for mgmt.app.',

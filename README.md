@@ -57,7 +57,7 @@ interaction come from Radix in all cases.
 npm ci
 npm test
 npm pack
-# In a consumer: npm install ./path/to/tverderesi-tessellate-0.4.0.tgz
+# In a consumer: npm install ./path/to/tverderesi-tessellate-0.5.0.tgz
 ```
 
 CI builds and checks the npm tarball. It does not publish to a registry.
