@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -56,6 +56,14 @@
     "./field": {
       "types": "./dist/Field.d.ts",
       "import": "./dist/Field.js"
+    },
+    "./checkbox": {
+      "types": "./dist/Checkbox.d.ts",
+      "import": "./dist/Checkbox.js"
+    },
+    "./progress": {
+      "types": "./dist/Progress.d.ts",
+      "import": "./dist/Progress.js"
     }
   },
   "scripts": {
