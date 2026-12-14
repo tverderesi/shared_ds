@@ -65,7 +65,10 @@ CI builds and checks the npm tarball. It does not publish to a registry.
 ## Storybook
 
 Run `npm run storybook`. The style toolbar switches between shadcn, DaisyUI,
-and a custom app theme over the same component examples. Each story shows the
+and a custom app theme over the same component examples. In a component story,
+selecting DaisyUI reveals its built-in theme selector in the canvas. The theme
+list is for Storybook only and is not part of the npm package. The Overview
+explains what to share and what stays in each app. Each story shows the
 component API and representative states, not any particular product’s data.
 `npm run build-storybook` produces the static site; Vercel builds only `main`.
 

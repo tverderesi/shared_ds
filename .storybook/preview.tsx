@@ -1,3 +1,5 @@
+import { useGlobals } from 'storybook/preview-api';
+import { DaisyThemePreview } from './DaisyThemePreview';
 import type { Preview } from '@storybook/react-vite';
 import { TooltipProvider } from '../src/Tooltip';
 import '../styles/button.css';
@@ -17,29 +19,43 @@ const preview: Preview = {
       ] },
     },
   },
-  initialGlobals: { recipe: 'shadcn' },
+  initialGlobals: { recipe: 'shadcn', daisyTheme: 'light' },
+  parameters: {
+    options: { storySort: { order: ['Overview', 'Components'] } },
+  },
   decorators: [
-    (Story, { globals }) => (
-      <TooltipProvider>
-        {globals.recipe === 'shadcn' && <style>{shadcn}</style>}
-        {globals.recipe === 'daisyui' && <style>{daisyui}</style>}
-        {globals.recipe === 'custom' && <style>{`
-          :root {
-            --ds-tooltip-background: #233348;
-            --ds-tooltip-foreground: #fff;
-            --ds-tooltip-border: #708aa8;
-            --ds-tooltip-radius: 1rem;
-            --ds-button-background: #d6ecda;
-            --ds-button-foreground: #183120;
-            --ds-button-border: #76927c;
-            --ds-button-radius: 1rem;
-            --ds-button-hover: #b9ddc1;
-            --ds-button-hover-foreground: #183120;
-          }
-        `}</style>}
-        <Story />
-      </TooltipProvider>
-    ),
+    (Story, { viewMode }) => {
+      const [globals, updateGlobals] = useGlobals();
+      return (
+        <TooltipProvider>
+          {globals.recipe === 'shadcn' && <style>{shadcn}</style>}
+          {globals.recipe === 'daisyui' && (
+            <>
+              <style>{daisyui}</style>
+              <DaisyThemePreview
+                theme={globals.daisyTheme}
+                onThemeChange={viewMode === 'story' ? (daisyTheme) => updateGlobals({ daisyTheme }) : undefined}
+              />
+            </>
+          )}
+          {globals.recipe === 'custom' && <style>{`
+            :root {
+              --ds-tooltip-background: #233348;
+              --ds-tooltip-foreground: #fff;
+              --ds-tooltip-border: #708aa8;
+              --ds-tooltip-radius: 1rem;
+              --ds-button-background: #d6ecda;
+              --ds-button-foreground: #183120;
+              --ds-button-border: #76927c;
+              --ds-button-radius: 1rem;
+              --ds-button-hover: #b9ddc1;
+              --ds-button-hover-foreground: #183120;
+            }
+          `}</style>}
+          <Story />
+        </TooltipProvider>
+      );
+    },
   ],
 };
 export default preview;
