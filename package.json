@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -114,6 +114,10 @@
       "types": "./dist/shadcn/alert.d.ts",
       "import": "./dist/shadcn/alert.js"
     },
+    "./shadcn/alert-dialog": {
+      "types": "./dist/shadcn/alert-dialog.d.ts",
+      "import": "./dist/shadcn/alert-dialog.js"
+    },
     "./shadcn/aspect-ratio": {
       "types": "./dist/shadcn/aspect-ratio.d.ts",
       "import": "./dist/shadcn/aspect-ratio.js"
@@ -150,9 +154,25 @@
       "types": "./dist/shadcn/collapsible.d.ts",
       "import": "./dist/shadcn/collapsible.js"
     },
+    "./shadcn/command": {
+      "types": "./dist/shadcn/command.d.ts",
+      "import": "./dist/shadcn/command.js"
+    },
+    "./shadcn/context-menu": {
+      "types": "./dist/shadcn/context-menu.d.ts",
+      "import": "./dist/shadcn/context-menu.js"
+    },
+    "./shadcn/dialog": {
+      "types": "./dist/shadcn/dialog.d.ts",
+      "import": "./dist/shadcn/dialog.js"
+    },
     "./shadcn/direction": {
       "types": "./dist/shadcn/direction.d.ts",
       "import": "./dist/shadcn/direction.js"
+    },
+    "./shadcn/dropdown-menu": {
+      "types": "./dist/shadcn/dropdown-menu.d.ts",
+      "import": "./dist/shadcn/dropdown-menu.js"
     },
     "./shadcn/empty": {
       "types": "./dist/shadcn/empty.d.ts",
@@ -161,6 +181,10 @@
     "./shadcn/field": {
       "types": "./dist/shadcn/field.d.ts",
       "import": "./dist/shadcn/field.js"
+    },
+    "./shadcn/hover-card": {
+      "types": "./dist/shadcn/hover-card.d.ts",
+      "import": "./dist/shadcn/hover-card.js"
     },
     "./shadcn/input": {
       "types": "./dist/shadcn/input.d.ts",
@@ -182,13 +206,25 @@
       "types": "./dist/shadcn/label.d.ts",
       "import": "./dist/shadcn/label.js"
     },
+    "./shadcn/menubar": {
+      "types": "./dist/shadcn/menubar.d.ts",
+      "import": "./dist/shadcn/menubar.js"
+    },
     "./shadcn/native-select": {
       "types": "./dist/shadcn/native-select.d.ts",
       "import": "./dist/shadcn/native-select.js"
     },
+    "./shadcn/navigation-menu": {
+      "types": "./dist/shadcn/navigation-menu.d.ts",
+      "import": "./dist/shadcn/navigation-menu.js"
+    },
     "./shadcn/pagination": {
       "types": "./dist/shadcn/pagination.d.ts",
       "import": "./dist/shadcn/pagination.js"
+    },
+    "./shadcn/popover": {
+      "types": "./dist/shadcn/popover.d.ts",
+      "import": "./dist/shadcn/popover.js"
     },
     "./shadcn/progress": {
       "types": "./dist/shadcn/progress.d.ts",
@@ -198,6 +234,10 @@
       "types": "./dist/shadcn/radio-group.d.ts",
       "import": "./dist/shadcn/radio-group.js"
     },
+    "./shadcn/scroll-area": {
+      "types": "./dist/shadcn/scroll-area.d.ts",
+      "import": "./dist/shadcn/scroll-area.js"
+    },
     "./shadcn/select": {
       "types": "./dist/shadcn/select.d.ts",
       "import": "./dist/shadcn/select.js"
@@ -205,6 +245,10 @@
     "./shadcn/separator": {
       "types": "./dist/shadcn/separator.d.ts",
       "import": "./dist/shadcn/separator.js"
+    },
+    "./shadcn/sheet": {
+      "types": "./dist/shadcn/sheet.d.ts",
+      "import": "./dist/shadcn/sheet.js"
     },
     "./shadcn/skeleton": {
       "types": "./dist/shadcn/skeleton.d.ts",
@@ -241,6 +285,10 @@
     "./shadcn/toggle-group": {
       "types": "./dist/shadcn/toggle-group.d.ts",
       "import": "./dist/shadcn/toggle-group.js"
+    },
+    "./shadcn/tooltip": {
+      "types": "./dist/shadcn/tooltip.d.ts",
+      "import": "./dist/shadcn/tooltip.js"
     }
   },
   "scripts": {
@@ -259,16 +307,23 @@
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.12",
+    "@radix-ui/react-alert-dialog": "1.2.4",
     "@radix-ui/react-aspect-ratio": "1.1.7",
     "@radix-ui/react-avatar": "1.1.10",
     "@radix-ui/react-checkbox": "1.3.3",
     "@radix-ui/react-collapsible": "1.1.12",
+    "@radix-ui/react-context-menu": "2.4.4",
     "@radix-ui/react-dialog": "1.1.15",
     "@radix-ui/react-direction": "1.1.1",
     "@radix-ui/react-dropdown-menu": "2.1.16",
+    "@radix-ui/react-hover-card": "1.2.4",
     "@radix-ui/react-label": "2.1.7",
+    "@radix-ui/react-menubar": "1.2.4",
+    "@radix-ui/react-navigation-menu": "1.4.4",
+    "@radix-ui/react-popover": "1.3.4",
     "@radix-ui/react-progress": "1.1.7",
     "@radix-ui/react-radio-group": "1.3.8",
+    "@radix-ui/react-scroll-area": "1.4.3",
     "@radix-ui/react-select": "2.2.6",
     "@radix-ui/react-separator": "1.1.7",
     "@radix-ui/react-slider": "1.3.6",

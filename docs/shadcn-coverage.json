@@ -23,9 +23,11 @@
     {
       "name": "alert-dialog",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/alert-dialog"
+      "upstream": "https://ui.shadcn.com/docs/components/alert-dialog",
+      "importPath": "@tverderesi/tessellate/shadcn/alert-dialog",
+      "storybookId": "shadcn-ui-alert-dialog--default"
     },
     {
       "name": "aspect-ratio",
@@ -160,16 +162,20 @@
     {
       "name": "command",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": "command",
-      "upstream": "https://ui.shadcn.com/docs/components/command"
+      "upstream": "https://ui.shadcn.com/docs/components/command",
+      "importPath": "@tverderesi/tessellate/shadcn/command",
+      "storybookId": "shadcn-ui-command--default"
     },
     {
       "name": "context-menu",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/context-menu"
+      "upstream": "https://ui.shadcn.com/docs/components/context-menu",
+      "importPath": "@tverderesi/tessellate/shadcn/context-menu",
+      "storybookId": "shadcn-ui-context-menu--default"
     },
     {
       "name": "data-table",
@@ -188,9 +194,11 @@
     {
       "name": "dialog",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": "dialog",
-      "upstream": "https://ui.shadcn.com/docs/components/dialog"
+      "upstream": "https://ui.shadcn.com/docs/components/dialog",
+      "importPath": "@tverderesi/tessellate/shadcn/dialog",
+      "storybookId": "shadcn-ui-dialog--default"
     },
     {
       "name": "direction",
@@ -211,9 +219,11 @@
     {
       "name": "dropdown-menu",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": "dropdown-menu",
-      "upstream": "https://ui.shadcn.com/docs/components/dropdown-menu"
+      "upstream": "https://ui.shadcn.com/docs/components/dropdown-menu",
+      "importPath": "@tverderesi/tessellate/shadcn/dropdown-menu",
+      "storybookId": "shadcn-ui-dropdown-menu--default"
     },
     {
       "name": "empty",
@@ -236,9 +246,11 @@
     {
       "name": "hover-card",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/hover-card"
+      "upstream": "https://ui.shadcn.com/docs/components/hover-card",
+      "importPath": "@tverderesi/tessellate/shadcn/hover-card",
+      "storybookId": "shadcn-ui-hover-card--default"
     },
     {
       "name": "input",
@@ -302,9 +314,11 @@
     {
       "name": "menubar",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/menubar"
+      "upstream": "https://ui.shadcn.com/docs/components/menubar",
+      "importPath": "@tverderesi/tessellate/shadcn/menubar",
+      "storybookId": "shadcn-ui-menubar--default"
     },
     {
       "name": "message",
@@ -332,9 +346,11 @@
     {
       "name": "navigation-menu",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/navigation-menu"
+      "upstream": "https://ui.shadcn.com/docs/components/navigation-menu",
+      "importPath": "@tverderesi/tessellate/shadcn/navigation-menu",
+      "storybookId": "shadcn-ui-navigation-menu--default"
     },
     {
       "name": "pagination",
@@ -348,9 +364,11 @@
     {
       "name": "popover",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/popover"
+      "upstream": "https://ui.shadcn.com/docs/components/popover",
+      "importPath": "@tverderesi/tessellate/shadcn/popover",
+      "storybookId": "shadcn-ui-popover--default"
     },
     {
       "name": "progress",
@@ -387,9 +405,11 @@
     {
       "name": "scroll-area",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/scroll-area"
+      "upstream": "https://ui.shadcn.com/docs/components/scroll-area",
+      "importPath": "@tverderesi/tessellate/shadcn/scroll-area",
+      "storybookId": "shadcn-ui-scroll-area--default"
     },
     {
       "name": "select",
@@ -412,9 +432,11 @@
     {
       "name": "sheet",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/sheet"
+      "upstream": "https://ui.shadcn.com/docs/components/sheet",
+      "importPath": "@tverderesi/tessellate/shadcn/sheet",
+      "storybookId": "shadcn-ui-sheet--default"
     },
     {
       "name": "sidebar",
@@ -514,9 +536,11 @@
     {
       "name": "tooltip",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": "tooltip",
-      "upstream": "https://ui.shadcn.com/docs/components/tooltip"
+      "upstream": "https://ui.shadcn.com/docs/components/tooltip",
+      "importPath": "@tverderesi/tessellate/shadcn/tooltip",
+      "storybookId": "shadcn-ui-tooltip--default"
     },
     {
       "name": "trace",
