@@ -1,0 +1,24 @@
+/* DaisyUI v5 theme tokens. No DaisyUI markup or JS is needed. */
+:root {
+  --ds-tooltip-background: var(--color-neutral, CanvasText);
+  --ds-tooltip-foreground: var(--color-neutral-content, Canvas);
+  --ds-tooltip-border: transparent;
+  --ds-tooltip-radius: var(--radius-box, .5rem);
+  --ds-tooltip-padding: .5rem .7rem;
+  --ds-tooltip-shadow: 0 3px 10px rgb(0 0 0 / .2);
+}
+
+:root {
+  --ds-button-background: var(--color-primary, ButtonFace);
+  --ds-button-foreground: var(--color-primary-content, ButtonText);
+  --ds-button-border: transparent;
+  --ds-button-hover: color-mix(in srgb, var(--color-primary, CanvasText) 85%, CanvasText);
+  --ds-button-hover-foreground: var(--color-primary-content, ButtonText);
+  --ds-button-secondary-background: var(--color-base-200, Canvas);
+  --ds-button-secondary-foreground: var(--color-base-content, CanvasText);
+  --ds-button-secondary-border: var(--color-base-300, ButtonBorder);
+  --ds-button-secondary-hover: var(--color-base-300, ButtonFace);
+  --ds-button-secondary-hover-foreground: var(--color-base-content, ButtonText);
+  --ds-button-focus: var(--color-primary, Highlight);
+  --ds-button-radius: var(--radius-field, .5rem);
+}

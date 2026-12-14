@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Button } from '@tverderesi/shared-ds/button';
+import { Tooltip, TooltipProvider } from '@tverderesi/shared-ds/tooltip';
+
+test('SSR preserves the original trigger and does not add an extra interactive element', () => {
+  const html = renderToStaticMarkup(createElement(TooltipProvider, null,
+    createElement(Tooltip, { title: 'Project details', body: 'An overview' },
+      createElement('a', { href: '/project' }, 'Open project'))));
+  assert.equal((html.match(/<a\b/g) ?? []).length, 1);
+  assert.match(html, /href="\/project"/);
+  assert.doesNotMatch(html, /<button\b|An overview/);
+});
+
+test('exports one neutral foundation and two opt-in theme recipes', () => {
+  const read = (path) => readFileSync(new URL('../styles/' + path, import.meta.url), 'utf8');
+  const base = read('tooltip.css');
+  const shadcn = read('shadcn.css');
+  const daisy = read('daisyui.css');
+  assert.match(base, /var\(--ds-tooltip-background, Canvas\)/);
+  assert.doesNotMatch(base, /--color-neutral|var\(--primary/);
+  assert.match(shadcn, /var\(--primary,/);
+  assert.doesNotMatch(shadcn, /--color-neutral/);
+  assert.match(daisy, /var\(--color-neutral,/);
+  assert.doesNotMatch(daisy, /var\(--primary/);
+  for (const file of ['tooltip.css', 'button.css', 'shadcn.css', 'daisyui.css']) {
+    assert.match(import.meta.resolve('@tverderesi/shared-ds/styles/' + file), /\.css$/);
+  }
+});
+
+test('the Button subpath keeps native props and defaults away from form submission', () => {
+  const html = renderToStaticMarkup(createElement(Button, { intent: 'secondary', className: 'own', disabled: true }, 'Cancel'));
+  assert.match(html, /type="button"/);
+  assert.match(html, /class="ds-button own"/);
+  assert.match(html, /data-intent="secondary"/);
+  assert.match(html, /disabled=""/);
+  assert.match(renderToStaticMarkup(createElement(Button, { type: 'submit' }, 'Save')), /type="submit"/);
+});

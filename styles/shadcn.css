@@ -1,0 +1,24 @@
+/* shadcn full-color tokens, e.g. the current Tailwind v4 templates. */
+:root {
+  --ds-tooltip-background: var(--primary, CanvasText);
+  --ds-tooltip-foreground: var(--primary-foreground, Canvas);
+  --ds-tooltip-border: transparent;
+  --ds-tooltip-radius: calc(var(--radius, .625rem) - 3px);
+  --ds-tooltip-padding: .375rem .75rem;
+  --ds-tooltip-shadow: none;
+}
+
+:root {
+  --ds-button-background: var(--primary, ButtonFace);
+  --ds-button-foreground: var(--primary-foreground, ButtonText);
+  --ds-button-border: transparent;
+  --ds-button-hover: color-mix(in srgb, var(--primary, CanvasText) 85%, Canvas);
+  --ds-button-hover-foreground: var(--primary-foreground, ButtonText);
+  --ds-button-secondary-background: var(--secondary, Canvas);
+  --ds-button-secondary-foreground: var(--secondary-foreground, CanvasText);
+  --ds-button-secondary-border: var(--border, ButtonBorder);
+  --ds-button-secondary-hover: var(--accent, ButtonFace);
+  --ds-button-secondary-hover-foreground: var(--accent-foreground, ButtonText);
+  --ds-button-focus: var(--ring, Highlight);
+  --ds-button-radius: calc(var(--radius, .625rem) - 2px);
+}
