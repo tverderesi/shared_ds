@@ -48,3 +48,13 @@ test('upstream variants and native element contracts coexist with the old Button
   assert.match(renderToStaticMarkup(h(Badge, { variant: 'outline' }, 'Review')), /^<span\b.*?data-variant="outline"/);
   assert.match(renderToStaticMarkup(h(Input, { id: 'email', type: 'email', 'aria-invalid': true })), /id="email".*?aria-invalid="true"/);
 });
+
+test('upstream styled Progress exposes the same value to assistive technology and the indicator', async () => {
+  const { Progress } = await import('@tverderesi/tessellate/shadcn/progress');
+  const half = renderToStaticMarkup(h(Progress, { value: 4, max: 8, 'aria-label': 'Copied files' }));
+  assert.match(half, /aria-valuenow="4"/);
+  assert.match(half, /aria-valuemax="8"/);
+  assert.match(half, /translateX\(-50%\)/);
+  assert.match(renderToStaticMarkup(h(Progress, { value: 0 })), /aria-valuenow="0"/);
+  assert.doesNotMatch(renderToStaticMarkup(h(Progress, { value: null })), /aria-valuenow/);
+});
