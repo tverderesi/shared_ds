@@ -1,0 +1,8 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from '../src/shadcn/sheet.js';
+import { ShadcnPreview } from './ShadcnPreview';
+
+const meta = { title: 'shadcn/ui/Sheet', id: 'shadcn-ui-sheet', component: Sheet, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Sheet>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default: Story = { render: () => (<Sheet><SheetTrigger>Open inspector</SheetTrigger><SheetContent side="right"><SheetHeader><SheetTitle>Inspector</SheetTitle><SheetDescription>Details for the selected item.</SheetDescription></SheetHeader><SheetClose>Return to library</SheetClose></SheetContent></Sheet>) };

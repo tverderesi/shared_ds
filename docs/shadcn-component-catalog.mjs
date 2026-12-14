@@ -44,6 +44,31 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/alert"
   },
+  "shadcn/alert-dialog": {
+    "name": "shadcn/alert-dialog",
+    "summary": "Require a response to an important confirmation.",
+    "importPath": "@tverderesi/tessellate/shadcn/alert-dialog",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "AlertDialogContent.size",
+        "type": "default | sm",
+        "default": null
+      }
+    ],
+    "example": "import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from \"@tverderesi/tessellate/shadcn/alert-dialog\";\n\n<AlertDialog><AlertDialogTrigger>Clear sample list</AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Clear this sample?</AlertDialogTitle><AlertDialogDescription>This only changes the demo state.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep list</AlertDialogCancel><AlertDialogAction>Clear</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>",
+    "accessibility": "Use a clear title and description, label actions, and make the cancel option easy to reach.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/alert-dialog"
+  },
   "shadcn/aspect-ratio": {
     "name": "shadcn/aspect-ratio",
     "summary": "Keep media or another element at a fixed aspect ratio.",
@@ -243,6 +268,81 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/collapsible"
   },
+  "shadcn/command": {
+    "name": "shadcn/command",
+    "summary": "Search and select actions or records in a command palette.",
+    "importPath": "@tverderesi/tessellate/shadcn/command",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "CommandItem.onSelect",
+        "type": "(value: string) => void",
+        "default": null
+      },
+      {
+        "name": "CommandDialog.open",
+        "type": "boolean",
+        "default": null
+      }
+    ],
+    "example": "import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut } from \"@tverderesi/tessellate/shadcn/command\";\n\n<Command><CommandInput aria-label=\"Search actions\" placeholder=\"Search actions\" /><CommandList><CommandEmpty>No actions found.</CommandEmpty><CommandGroup heading=\"Catalog\"><CommandItem>Open library<CommandShortcut>\u2318O</CommandShortcut></CommandItem><CommandItem>Show collections</CommandItem></CommandGroup></CommandList></Command>",
+    "accessibility": "Give the input a name and ensure keyboard navigation, escape behavior, and focus restoration where used in a dialog.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/command"
+  },
+  "shadcn/context-menu": {
+    "name": "shadcn/context-menu",
+    "summary": "Open a menu of contextual actions by pointer or keyboard gesture.",
+    "importPath": "@tverderesi/tessellate/shadcn/context-menu",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "ContextMenuItem.disabled",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "ContextMenuItem.onSelect",
+        "type": "(event: Event) => void",
+        "default": null
+      }
+    ],
+    "example": "import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel } from \"@tverderesi/tessellate/shadcn/context-menu\";\n\n<ContextMenu><ContextMenuTrigger asChild><button type=\"button\" className=\"rounded-md border px-4 py-3\">Library context actions</button></ContextMenuTrigger><ContextMenuContent><ContextMenuLabel>Library actions</ContextMenuLabel><ContextMenuItem>Open</ContextMenuItem><ContextMenuItem>Copy title</ContextMenuItem></ContextMenuContent></ContextMenu>",
+    "accessibility": "Provide an equivalent discoverable action for touch and keyboard users, and focusable targets.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/context-menu"
+  },
+  "shadcn/dialog": {
+    "name": "shadcn/dialog",
+    "summary": "Show a labelled modal with managed focus.",
+    "importPath": "@tverderesi/tessellate/shadcn/dialog",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "DialogContent.showCloseButton",
+        "type": "boolean",
+        "default": null
+      }
+    ],
+    "example": "import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from \"@tverderesi/tessellate/shadcn/dialog\";\n\n<Dialog><DialogTrigger>Edit title</DialogTrigger><DialogContent><DialogHeader><DialogTitle>Edit title</DialogTitle><DialogDescription>Only this example changes.</DialogDescription></DialogHeader><label>Title <input defaultValue=\"Catalog\" /></label><DialogFooter><DialogClose>Done</DialogClose></DialogFooter></DialogContent></Dialog>",
+    "accessibility": "Always supply a DialogTitle and describe the task; confirm destructive actions with an Alert Dialog.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/dialog"
+  },
   "shadcn/direction": {
     "name": "shadcn/direction",
     "summary": "Provide the reading direction for Radix controls.",
@@ -262,6 +362,31 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/direction"
+  },
+  "shadcn/dropdown-menu": {
+    "name": "shadcn/dropdown-menu",
+    "summary": "Offer a keyboard-operable menu anchored to an existing control.",
+    "importPath": "@tverderesi/tessellate/shadcn/dropdown-menu",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "DropdownMenuItem.variant",
+        "type": "default | destructive",
+        "default": null
+      }
+    ],
+    "example": "import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem } from \"@tverderesi/tessellate/shadcn/dropdown-menu\";\n\n<DropdownMenu><DropdownMenuTrigger>File actions</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>Open file</DropdownMenuItem><DropdownMenuItem>Rename file</DropdownMenuItem><DropdownMenuCheckboxItem checked>Show details</DropdownMenuCheckboxItem></DropdownMenuContent></DropdownMenu>",
+    "accessibility": "Keep item names clear and use checkbox/radio items for selected menu settings.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/dropdown-menu"
   },
   "shadcn/empty": {
     "name": "shadcn/empty",
@@ -302,6 +427,31 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/field"
+  },
+  "shadcn/hover-card": {
+    "name": "shadcn/hover-card",
+    "summary": "Preview supplementary content on pointer hover.",
+    "importPath": "@tverderesi/tessellate/shadcn/hover-card",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "openDelay",
+        "type": "number",
+        "default": null
+      },
+      {
+        "name": "closeDelay",
+        "type": "number",
+        "default": null
+      }
+    ],
+    "example": "import { HoverCard, HoverCardTrigger, HoverCardContent } from \"@tverderesi/tessellate/shadcn/hover-card\";\n\n<HoverCard><HoverCardTrigger asChild><a href=\"#person\">About Ada</a></HoverCardTrigger><HoverCardContent>Fictional example profile</HoverCardContent></HoverCard>",
+    "accessibility": "Don\u2019t put essential information or actions only in the card; it is supplementary to a usable trigger.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/hover-card"
   },
   "shadcn/input": {
     "name": "shadcn/input",
@@ -417,6 +567,31 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/label"
   },
+  "shadcn/menubar": {
+    "name": "shadcn/menubar",
+    "summary": "Present a desktop-style row of application menus.",
+    "importPath": "@tverderesi/tessellate/shadcn/menubar",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "loop",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": null
+      }
+    ],
+    "example": "import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from \"@tverderesi/tessellate/shadcn/menubar\";\n\n<Menubar><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>New file</MenubarItem><MenubarItem>Open file</MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>View</MenubarTrigger><MenubarContent><MenubarItem>List view</MenubarItem></MenubarContent></MenubarMenu></Menubar>",
+    "accessibility": "Use native keyboard menu behavior and give each menu/item a clear name.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/menubar"
+  },
   "shadcn/native-select": {
     "name": "shadcn/native-select",
     "summary": "Style a browser-native select and its options.",
@@ -442,6 +617,31 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/native-select"
   },
+  "shadcn/navigation-menu": {
+    "name": "shadcn/navigation-menu",
+    "summary": "Organize destination links with optional sections.",
+    "importPath": "@tverderesi/tessellate/shadcn/navigation-menu",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "viewport",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "delayDuration",
+        "type": "number",
+        "default": null
+      }
+    ],
+    "example": "import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from \"@tverderesi/tessellate/shadcn/navigation-menu\";\n\n<NavigationMenu aria-label=\"Example navigation\"><NavigationMenuList><NavigationMenuItem><NavigationMenuTrigger>Library</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuLink href=\"#recent\">Recent files</NavigationMenuLink></NavigationMenuContent></NavigationMenuItem></NavigationMenuList></NavigationMenu>",
+    "accessibility": "Use genuine links for destinations and avoid mixing application action-menu semantics with navigation.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/navigation-menu"
+  },
   "shadcn/pagination": {
     "name": "shadcn/pagination",
     "summary": "Compose pagination from links and a labelled navigation region.",
@@ -461,6 +661,36 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/pagination"
+  },
+  "shadcn/popover": {
+    "name": "shadcn/popover",
+    "summary": "Display a floating interactive surface anchored to a trigger.",
+    "importPath": "@tverderesi/tessellate/shadcn/popover",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "modal",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "PopoverContent.align",
+        "type": "start | center | end",
+        "default": null
+      }
+    ],
+    "example": "import { Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription } from \"@tverderesi/tessellate/shadcn/popover\";\n\n<Popover><PopoverTrigger>Filter documents</PopoverTrigger><PopoverContent><PopoverHeader><PopoverTitle>Filter documents</PopoverTitle><PopoverDescription>Choose what to show.</PopoverDescription></PopoverHeader><label>Filter <input /></label></PopoverContent></Popover>",
+    "accessibility": "Name the trigger and contents; use controlled focus where appropriate, and keep Escape dismissal available.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/popover"
   },
   "shadcn/progress": {
     "name": "shadcn/progress",
@@ -512,6 +742,26 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/radio-group"
   },
+  "shadcn/scroll-area": {
+    "name": "shadcn/scroll-area",
+    "summary": "Provide a contained native-scroll viewport with optional custom scrollbars.",
+    "importPath": "@tverderesi/tessellate/shadcn/scroll-area",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "type",
+        "type": "auto | always | scroll | hover",
+        "default": null
+      }
+    ],
+    "example": "import { ScrollArea } from \"@tverderesi/tessellate/shadcn/scroll-area\";\n\n<ScrollArea className=\"h-24 w-48 rounded-md border\"><div className=\"p-3\">{Array.from({length: 12}, (_, i) => <p key={i}>Document {i + 1}</p>)}</div></ScrollArea>",
+    "accessibility": "Preserve keyboard access to scrollable content and avoid obscuring focus indicators with clipping.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/scroll-area"
+  },
   "shadcn/select": {
     "name": "shadcn/select",
     "summary": "Open an accessible single-select popup.",
@@ -561,6 +811,31 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/separator"
+  },
+  "shadcn/sheet": {
+    "name": "shadcn/sheet",
+    "summary": "Show a labelled modal panel attached to an edge.",
+    "importPath": "@tverderesi/tessellate/shadcn/sheet",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "SheetContent.side",
+        "type": "top | right | bottom | left",
+        "default": null
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": null
+      }
+    ],
+    "example": "import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from \"@tverderesi/tessellate/shadcn/sheet\";\n\n<Sheet><SheetTrigger>Open inspector</SheetTrigger><SheetContent side=\"right\"><SheetHeader><SheetTitle>Inspector</SheetTitle><SheetDescription>Details for the selected item.</SheetDescription></SheetHeader><SheetClose>Return to library</SheetClose></SheetContent></Sheet>",
+    "accessibility": "Supply a title and clear dismissal action. Do not use this modal for a permanently docked inspector.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/sheet"
   },
   "shadcn/skeleton": {
     "name": "shadcn/skeleton",
@@ -784,5 +1059,30 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/toggle-group"
+  },
+  "shadcn/tooltip": {
+    "name": "shadcn/tooltip",
+    "summary": "Provide a brief accessible description on hover or focus.",
+    "importPath": "@tverderesi/tessellate/shadcn/tooltip",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "TooltipProvider.delayDuration",
+        "type": "number",
+        "default": null
+      },
+      {
+        "name": "TooltipContent.side",
+        "type": "top | right | bottom | left",
+        "default": null
+      }
+    ],
+    "example": "import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from \"@tverderesi/tessellate/shadcn/tooltip\";\n\n<TooltipProvider delayDuration={0}><Tooltip><TooltipTrigger>Keyboard help</TooltipTrigger><TooltipContent>Press Ctrl+K to find commands.</TooltipContent></Tooltip></TooltipProvider>",
+    "accessibility": "Keep important copy available without hover, and do not put interactive controls in tooltip contents.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/tooltip"
   }
 };
