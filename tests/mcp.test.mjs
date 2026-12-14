@@ -52,6 +52,8 @@ test('official MCP client initializes over HTTP and reads only known component d
       button: 'button',
       tooltip: 'tooltip',
       field: 'field',
+      checkbox: 'checkbox',
+      progress: 'progress',
       select: 'select',
       disclosure: 'disclosure',
       'keyboard-grid': 'keyboard-grid',
