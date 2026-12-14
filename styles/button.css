@@ -1,0 +1,35 @@
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: var(--ds-button-padding, .4rem .8rem);
+  border: 1px solid var(--ds-button-border, ButtonBorder);
+  border-radius: var(--ds-button-radius, .375rem);
+  background: var(--ds-button-background, ButtonFace);
+  color: var(--ds-button-foreground, ButtonText);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ds-button[data-intent='secondary'] {
+  border-color: var(--ds-button-secondary-border, ButtonBorder);
+  background: var(--ds-button-secondary-background, Canvas);
+  color: var(--ds-button-secondary-foreground, CanvasText);
+}
+.ds-button:hover:not(:disabled) {
+  background: var(--ds-button-hover, Highlight);
+  color: var(--ds-button-hover-foreground, HighlightText);
+}
+.ds-button[data-intent='secondary']:hover:not(:disabled) {
+  background: var(--ds-button-secondary-hover, Highlight);
+  color: var(--ds-button-secondary-hover-foreground, HighlightText);
+}
+.ds-button:focus-visible { outline: 2px solid var(--ds-button-focus, Highlight); outline-offset: 3px; }
+.ds-button:disabled { cursor: default; opacity: .6; }
+@media (forced-colors: active) {
+  .ds-button:focus-visible { outline-color: Highlight; }
+  .ds-button:disabled { color: GrayText; opacity: 1; }
+}

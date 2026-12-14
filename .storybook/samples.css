@@ -1,0 +1,21 @@
+/* Fictional theme samples for Storybook only. Not shipped in the package. */
+:root {
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --accent: #e4e4e7;
+  --accent-foreground: #18181b;
+  --border: #a1a1aa;
+  --ring: #71717a;
+  --radius: .625rem;
+  --color-primary: #605dff;
+  --color-primary-content: #fff;
+  --color-neutral: #252138;
+  --color-neutral-content: #fff;
+  --color-base-200: #f0edfa;
+  --color-base-300: #d9d4e9;
+  --color-base-content: #24202f;
+  --radius-box: .875rem;
+  --radius-field: .625rem;
+}
