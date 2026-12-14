@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Card, Container, Grid, GridColumn, Image, Loader, Message } from '@tverderesi/shared-ds/hiworld/layout';
+import { Card, Container, Grid, GridColumn, Image, Loader, Message } from '@tverderesi/trellis/hiworld/layout';
 
 test('keeps the HiWorld Semantic UI layout class contract and caller attributes', () => {
   const html = renderToStaticMarkup(

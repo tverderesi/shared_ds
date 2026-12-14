@@ -1,6 +1,6 @@
 {
-  "name": "@tverderesi/shared-ds",
-  "version": "0.2.0",
+  "name": "@tverderesi/trellis",
+  "version": "0.3.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -83,5 +83,10 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tverderesi/trellis.git"
+  },
+  "homepage": "https://shared-ds-storybook.vercel.app/"
 }

@@ -2,13 +2,13 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Overview" />
 
-# Shared UI
+# Trellis
 
 Build a component once and use it across Drive Catalog, Forestask, mgmt.app, and other React apps without making those apps look alike.
 
 ## What belongs here?
 
-**Shared UI owns** reusable component APIs, keyboard and focus behavior, and the styling hooks that let an app change the look. For example, Tooltip gives you a title and body without making each app reimplement hover, focus, or Escape.
+**Trellis owns** reusable component APIs, keyboard and focus behavior, and the styling hooks that let an app change the look. For example, Tooltip gives you a title and body without making each app reimplement hover, focus, or Escape.
 
 **Each app owns** its palette, type, and branding, as well as its screens, product copy, and business logic. Import a shadcn or DaisyUI style recipe, or set your own CSS variables. There is no shared app palette and you do not have to migrate frameworks to reuse a component.
 
@@ -23,12 +23,12 @@ Build a component once and use it across Drive Catalog, Forestask, mgmt.app, and
 Install a built package tarball. The package is not on the npm registry yet. Then import only the component and styles you need:
 
 ```tsx
-import { Button } from '@tverderesi/shared-ds/button';
-import '@tverderesi/shared-ds/styles/button.css';
-import '@tverderesi/shared-ds/styles/daisyui.css';
+import { Button } from '@tverderesi/trellis/button';
+import '@tverderesi/trellis/styles/button.css';
+import '@tverderesi/trellis/styles/daisyui.css';
 
 // Your app supplies its own DaisyUI theme variables.
 <Button intent="secondary">Cancel</Button>
 ```
 
-The [source and install instructions](https://github.com/tverderesi/shared_ds#build-and-install-locally) cover building the tarball. MCP clients can query the same component documentation from the [read-only endpoint](https://shared-ds-storybook.vercel.app/mcp).
+The [source and install instructions](https://github.com/tverderesi/trellis#build-and-install-locally) cover building the tarball. MCP clients can query the same component documentation from the [read-only endpoint](https://shared-ds-storybook.vercel.app/mcp).

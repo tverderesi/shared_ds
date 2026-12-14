@@ -1,4 +1,4 @@
-# Shared Design System
+# Trellis
 
 React components with a simpler API than the primitives they build on. This
 package owns accessible behavior, composition, and CSS variable contracts.
@@ -8,8 +8,8 @@ dependency is bundled.
 ## Import just what you need
 
 ```tsx
-import { Button } from '@tverderesi/shared-ds/button';
-import '@tverderesi/shared-ds/styles/button.css';
+import { Button } from '@tverderesi/trellis/button';
+import '@tverderesi/trellis/styles/button.css';
 
 <Button intent="secondary">Cancel</Button>
 <Button type="submit">Save</Button>
@@ -21,9 +21,9 @@ It forwards native button attributes and supports primary and secondary intents.
 ## Tooltip
 
 ```tsx
-import { Tooltip, TooltipProvider } from '@tverderesi/shared-ds/tooltip';
-import '@tverderesi/shared-ds/styles/tooltip.css';
-import '@tverderesi/shared-ds/styles/shadcn.css'; // Or daisyui.css, or your own CSS.
+import { Tooltip, TooltipProvider } from '@tverderesi/trellis/tooltip';
+import '@tverderesi/trellis/styles/tooltip.css';
+import '@tverderesi/trellis/styles/shadcn.css'; // Or daisyui.css, or your own CSS.
 
 <TooltipProvider>
   <Tooltip title="Project details" body="See the client and task checklist.">
@@ -57,7 +57,7 @@ interaction come from Radix in all cases.
 npm ci
 npm test
 npm pack
-# In a consumer: npm install ./path/to/tverderesi-shared-ds-0.1.0.tgz
+# In a consumer: npm install ./path/to/tverderesi-trellis-0.3.0.tgz
 ```
 
 CI builds and checks the npm tarball. It does not publish to a registry.
