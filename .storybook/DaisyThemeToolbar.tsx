@@ -1,10 +1,14 @@
 import React from 'react';
 import { Palette } from 'lucide-react';
-import { Select } from 'storybook/internal/components';
+import { Badge, Select } from 'storybook/internal/components';
 import { addons, types, useGlobals } from 'storybook/manager-api';
-import { daisyThemeNames, isDaisyTheme, resolveDaisyTheme } from './daisy-theme';
+import { daisyThemeOptions, isDaisyTheme, resolveDaisyTheme } from './daisy-theme';
 
-const options = daisyThemeNames.map((theme) => ({ value: theme, title: theme }));
+const options = daisyThemeOptions.map(({ theme, scheme }) => ({
+  value: theme,
+  title: theme,
+  aside: <Badge compact>{scheme}</Badge>,
+}));
 
 function DaisyThemeTool() {
   const [globals, updateGlobals, storyGlobals] = useGlobals();
