@@ -36,7 +36,6 @@
   max-width: none;
   padding: 0;
 }
-.tessellate-shadcn-preview * { box-sizing: border-box; }
 :root:has(.tessellate-shadcn-preview[data-recipe="daisyui"]) {
   --background: var(--color-base-100, #fff);
   --foreground: var(--color-base-content, #171717);
