@@ -30,7 +30,14 @@ test('coverage tracks the 66 current official catalogue entries and only admits 
       assert.ok(Object.keys(mod).length);
       assert.equal(typeof item.storybookId, 'string');
       const canonical = './' + item.importPath.slice('@tverderesi/tessellate/'.length);
-      assert.deepEqual(packageExports[canonical], packageExports['./shadcn/' + item.name]);
+      if (item.name === 'dialog' || item.name === 'tabs') {
+        const compatibility = await import('@tverderesi/tessellate/shadcn/' + item.name);
+        for (const [part, implementation] of Object.entries(compatibility)) {
+          assert.equal(mod[part], implementation, item.name + ': ' + part);
+        }
+      } else {
+        assert.deepEqual(packageExports[canonical], packageExports['./shadcn/' + item.name]);
+      }
       const code = readFileSync(new URL(packageExports[canonical].types, root), 'utf8');
       assert.ok(code.includes('export '));
     }
@@ -69,7 +76,7 @@ test('Spinner is documented at the top-level package import', async () => {
   assert.match(renderToStaticMarkup(h(current.Spinner, { 'aria-label': 'Uploading' })), /role="status".*?aria-label="Uploading"/);
 });
 
-const temporarilyCollidingPaths = new Set(["button","checkbox","command","dialog","dropdown-menu","field","input","label","pagination","progress","select","tabs","textarea","tooltip"]);
+const temporarilyCollidingPaths = new Set(["button","checkbox","command","dropdown-menu","field","input","label","pagination","progress","select","textarea","tooltip"]);
 
 test('all catalog components without an existing API collision use a flat import', () => {
   for (const item of available) {
