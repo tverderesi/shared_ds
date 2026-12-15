@@ -203,7 +203,7 @@
       "status": "available",
       "relatedTessellate": "dialog",
       "upstream": "https://ui.shadcn.com/docs/components/dialog",
-      "importPath": "@tverderesi/tessellate/shadcn/dialog",
+      "importPath": "@tverderesi/tessellate/dialog",
       "storybookId": "components-dialog--default"
     },
     {
@@ -512,7 +512,7 @@
       "status": "available",
       "relatedTessellate": "tabs",
       "upstream": "https://ui.shadcn.com/docs/components/tabs",
-      "importPath": "@tverderesi/tessellate/shadcn/tabs",
+      "importPath": "@tverderesi/tessellate/tabs",
       "storybookId": "components-tabs--default"
     },
     {

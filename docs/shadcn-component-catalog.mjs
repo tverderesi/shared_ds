@@ -398,7 +398,7 @@ export const shadcnComponents = {
   "shadcn/dialog": {
     "name": "shadcn/dialog",
     "summary": "Show a labelled modal with managed focus.",
-    "importPath": "@tverderesi/tessellate/shadcn/dialog",
+    "importPath": "@tverderesi/tessellate/dialog",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -412,12 +412,12 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from \"@tverderesi/tessellate/shadcn/dialog\";\n\n<Dialog><DialogTrigger>Edit title</DialogTrigger><DialogContent><DialogHeader><DialogTitle>Edit title</DialogTitle><DialogDescription>Only this example changes.</DialogDescription></DialogHeader><label>Title <input defaultValue=\"Catalog\" /></label><DialogFooter><DialogClose>Done</DialogClose></DialogFooter></DialogContent></Dialog>",
+    "example": "import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from \"@tverderesi/tessellate/dialog\";\nimport { Button } from \"@tverderesi/tessellate/button\";\n\n<Dialog><DialogTrigger asChild><Button>Edit title</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Edit title</DialogTitle><DialogDescription>Only this example changes.</DialogDescription></DialogHeader><label>Title <input defaultValue=\"Catalog\" /></label><DialogFooter><DialogClose>Done</DialogClose></DialogFooter></DialogContent></Dialog>",
     "accessibility": "Always supply a DialogTitle and describe the task; confirm destructive actions with an Alert Dialog.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
     },
-    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "styleRule": "Use the named Dialog* exports for the upstream styles and load the shadcn Tailwind bridge with your app tokens. Raw Radix names on the same path remain style-neutral; the import path alone does not apply CSS.",
     "upstream": "https://ui.shadcn.com/docs/components/dialog"
   },
   "shadcn/direction": {
@@ -1145,7 +1145,7 @@ export const shadcnComponents = {
   "shadcn/tabs": {
     "name": "shadcn/tabs",
     "summary": "Switch between related panels with keyboard navigation.",
-    "importPath": "@tverderesi/tessellate/shadcn/tabs",
+    "importPath": "@tverderesi/tessellate/tabs",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -1159,12 +1159,12 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Tabs, TabsList, TabsTrigger, TabsContent } from \"@tverderesi/tessellate/shadcn/tabs\";\n\n<Tabs defaultValue=\"details\"><TabsList aria-label=\"Project sections\" intent=\"line\"><TabsTrigger value=\"details\">Details</TabsTrigger><TabsTrigger value=\"activity\">Activity</TabsTrigger></TabsList><TabsContent value=\"details\">Project notes</TabsContent><TabsContent value=\"activity\">Recent edits</TabsContent></Tabs>",
+    "example": "import { Tabs, TabsList, TabsTrigger, TabsContent } from \"@tverderesi/tessellate/tabs\";\n\n<Tabs defaultValue=\"details\"><TabsList aria-label=\"Project sections\" intent=\"line\"><TabsTrigger value=\"details\">Details</TabsTrigger><TabsTrigger value=\"activity\">Activity</TabsTrigger></TabsList><TabsContent value=\"details\">Project notes</TabsContent><TabsContent value=\"activity\">Recent edits</TabsContent></Tabs>",
     "accessibility": "Give the tab list a label and use unique paired trigger/panel values.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
     },
-    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "styleRule": "Use the named Tabs* exports for the upstream styles and load the shadcn Tailwind bridge with your app tokens. Raw Radix names on the same path remain style-neutral; the import path alone does not apply CSS.",
     "upstream": "https://ui.shadcn.com/docs/components/tabs"
   },
   "shadcn/textarea": {

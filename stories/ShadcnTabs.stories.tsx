@@ -1,6 +1,6 @@
 import { expect, waitFor } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '../src/shadcn/tabs.js';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '../src/Tabs.js';
 import { ShadcnPreview } from './ShadcnPreview';
 
 const meta = { title: 'Components/Tabs', id: 'components-tabs', component: Tabs, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Tabs>;
