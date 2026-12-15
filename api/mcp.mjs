@@ -21,7 +21,7 @@ function createServer() {
     components: Object.values(components).map(({ name, summary, importPath }) => ({ name, summary, importPath })),
   }));
   server.registerTool('get_component', {
-    description: 'Read one component’s import path, props, style choices, examples, do/don’t guidance, and accessibility notes.',
+    description: 'Read one component’s import path, props, style choices, examples, related patterns, do/don’t guidance, and accessibility notes.',
     inputSchema: z.object({ name: z.enum(Object.keys(components)) }).strict(), annotations,
   }, ({ name }) => result(components[name]));
   return server;

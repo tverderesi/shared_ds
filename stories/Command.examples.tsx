@@ -1,10 +1,7 @@
 import { useState } from 'react';
-import type { Meta } from '@storybook/react-vite';
 import { Command } from '../src/Command.js';
 import * as Dialog from '../src/Dialog.js';
 import { useCommandPalette } from '../src/useCommandPalette.js';
-
-export default { title: 'Components/Command Search' } satisfies Meta;
 
 function SearchActions() {
   const [result, setResult] = useState('No action selected');

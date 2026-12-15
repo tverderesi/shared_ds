@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '../src/shadcn/collapsible.js';
 import { ShadcnPreview } from './ShadcnPreview';
+import { Default as NativeDetailsExample } from './Disclosure.examples';
 
 const meta = { title: 'shadcn/ui/Collapsible', id: 'shadcn-ui-collapsible', component: Collapsible, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Collapsible>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = { render: () => (<Collapsible><CollapsibleTrigger>Related items</CollapsibleTrigger><CollapsibleContent>Research notes and meeting agenda.</CollapsibleContent></Collapsible>) };
+
+export const NativeDetails = NativeDetailsExample;

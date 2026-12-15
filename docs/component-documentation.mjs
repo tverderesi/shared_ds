@@ -1,27 +1,40 @@
 import { components } from './component-catalog.mjs';
 import { componentGuidance } from './component-guidance.mjs';
 
-export const componentDocumentation = Object.fromEntries(
-  Object.entries(components).map(([name, record]) => {
-    const [recommended, discouraged] = componentGuidance[name];
-    return [name, { ...record, guidance: { do: [recommended], dont: [discouraged] } }];
-  }),
-);
+function documented(name) {
+  const [recommended, discouraged] = componentGuidance[name];
+  return { ...components[name], guidance: { do: [recommended], dont: [discouraged] } };
+}
 
-// Existing multi-component stories get a section for each API they demonstrate.
-const groups = {
-  'button-composition': ['button'],
-  'command-search': ['command', 'command-palette'],
-  'input-and-label': ['input', 'label'],
-  'navigation-patterns': ['pagination', 'stepper'],
-  'overlay-controls': ['dialog', 'dropdown-menu', 'tabs'],
-  'sdk-overlays': ['tooltip-sdk', 'popup-select'],
+// Distinct uses of compatibility APIs are documentation inside the canonical
+// control, never separate entries in Storybook or MCP's list_components.
+const patternsByComponent = {
+  'shadcn/button': [['button', 'Native behavior and app styling']],
+  'shadcn/collapsible': [['disclosure', 'Native details and summary']],
+  'shadcn/command': [['command-palette', 'Shortcut-driven palette']],
+  'shadcn/dropdown-menu': [['dropdown-menu', 'List-driven actions']],
+  'shadcn/pagination': [['pagination', 'Controlled page changes']],
+  'shadcn/resizable': [['pane-resize-handle', 'Keyboard and pointer resize handle']],
+  'shadcn/select': [['popup-select', 'Compatibility: existing popup select']],
+  'shadcn/tooltip': [['tooltip', 'Title and body'], ['tooltip-sdk', 'Compatibility: existing SDK tooltip']],
 };
+
+const nested = new Set(Object.values(patternsByComponent).flat().map(([name]) => name));
+
+export const componentDocumentation = Object.fromEntries(
+  Object.keys(components)
+    .filter((name) => name.startsWith('shadcn/') || (!Object.hasOwn(components, 'shadcn/' + name) && !nested.has(name)))
+    .map((name) => {
+      const record = documented(name);
+      const patterns = patternsByComponent[name]?.map(([source, title]) => ({ ...documented(source), title }));
+      return [name, patterns ? { ...record, patterns } : record];
+    }),
+);
 
 export function docsForStory(title) {
   const prefix = title.startsWith('shadcn/ui/') ? 'shadcn/ui/' : 'Components/';
   if (!title.startsWith(prefix)) return [];
   const slug = title.slice(prefix.length).toLowerCase().replaceAll(' ', '-');
-  const names = prefix === 'shadcn/ui/' ? ['shadcn/' + slug] : (groups[slug] ?? [slug]);
-  return names.map((name) => componentDocumentation[name]).filter(Boolean);
+  const key = prefix === 'shadcn/ui/' ? 'shadcn/' + slug : slug;
+  return Object.hasOwn(componentDocumentation, key) ? [componentDocumentation[key]] : [];
 }

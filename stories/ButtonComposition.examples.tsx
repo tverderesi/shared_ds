@@ -1,7 +1,4 @@
-import type { Meta } from '@storybook/react-vite';
 import { Button } from '../src/Button.js';
-
-export default { title: 'Components/Button composition', component: Button } satisfies Meta<typeof Button>;
 
 export const NativeSemantics = {
   render: () => (

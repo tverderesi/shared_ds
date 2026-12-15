@@ -53,27 +53,8 @@ test('official MCP client initializes over HTTP and reads only known component d
     const admitted = JSON.parse(readFileSync(new URL('../docs/shadcn-coverage.json', import.meta.url))).items.filter(({ status }) => status === 'available');
     const expectedPaths = {
       ...Object.fromEntries(admitted.map(({ name }) => ['shadcn/' + name, 'shadcn/' + name])),
-      button: 'button',
-      tooltip: 'tooltip',
-      'tooltip-sdk': 'tooltip/sdk',
-      'popup-select': 'popup-select',
-      field: 'field',
-      input: 'input',
-      label: 'label',
-      checkbox: 'checkbox',
-      progress: 'progress',
-      select: 'select',
-      disclosure: 'disclosure',
       'keyboard-grid': 'keyboard-grid',
-      dialog: 'dialog',
-      'dropdown-menu': 'dropdown-menu',
-      tabs: 'tabs',
-      pagination: 'pagination',
       stepper: 'stepper',
-      'pane-resize-handle': 'pane-resize-handle',
-      command: 'command',
-      'command-palette': 'use-command-palette',
-      textarea: 'textarea',
     };
     assert.deepEqual(listing.structuredContent.components.map(({ name }) => name), Object.keys(expectedPaths));
     for (const [name, path] of Object.entries(expectedPaths)) {
@@ -82,9 +63,13 @@ test('official MCP client initializes over HTTP and reads only known component d
       assert.deepEqual(JSON.parse(reply.content[0].text), componentDocumentation[name]);
       assert.equal(reply.structuredContent.importPath, '@tverderesi/tessellate/' + path);
       assert.ok(reply.structuredContent.example.includes('/' + path));
-      if (name === 'button' || name === 'tooltip') {
-        assert.equal(reply.structuredContent.styles.daisyui, '@tverderesi/tessellate/styles/daisyui.css');
-      }
+    }
+    const menu = await client.callTool({ name: 'get_component', arguments: { name: 'shadcn/dropdown-menu' } });
+    assert.equal(menu.structuredContent.patterns[0].title, 'List-driven actions');
+    assert.match(menu.structuredContent.patterns[0].example, /items=/);
+    for (const name of ['field', 'button', 'dropdown-menu', 'command-palette', 'popup-select', 'tooltip-sdk', 'pane-resize-handle', 'disclosure']) {
+      const duplicate = await client.callTool({ name: 'get_component', arguments: { name } });
+      assert.equal(duplicate.isError, true, name);
     }
     const invalid = await client.callTool({ name: 'get_component', arguments: { name: '../unknown' } });
     assert.equal(invalid.isError, true);

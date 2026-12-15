@@ -10,15 +10,15 @@ type RecordDoc = {
   example: string;
   accessibility: string;
   guidance: { do: string[]; dont: string[] };
+  patterns?: (RecordDoc & { title: string })[];
 };
 
 const records = Object.values(componentDocumentation) as RecordDoc[];
 const anchor = (name: string) => 'api-' + name.replaceAll('/', '-');
 
-function Usage({ doc }: { doc: RecordDoc }) {
+function UsageDetails({ doc }: { doc: RecordDoc }) {
   return (
-    <section aria-labelledby={anchor(doc.name)}>
-      <h2 id={anchor(doc.name)}>{doc.name}</h2>
+    <>
       <p>{doc.summary}</p>
       <p><code>{doc.importPath}</code></p>
       {doc.props.length > 0 && (
@@ -46,6 +46,21 @@ function Usage({ doc }: { doc: RecordDoc }) {
         {doc.cssPath && <p>Styles: <code>{doc.cssPath}</code></p>}
         <Source code={doc.example} language="tsx" />
       </details>
+    </>
+  );
+}
+
+function Usage({ doc }: { doc: RecordDoc }) {
+  return (
+    <section aria-labelledby={anchor(doc.name)}>
+      <h2 id={anchor(doc.name)}>{doc.name}</h2>
+      <UsageDetails doc={doc} />
+      {doc.patterns?.map((pattern) => (
+        <details key={pattern.name}>
+          <summary>{pattern.title}</summary>
+          <UsageDetails doc={pattern} />
+        </details>
+      ))}
     </section>
   );
 }
@@ -68,7 +83,7 @@ export function ComponentDocsPage() {
 export function AllComponentDocs() {
   const native = records.filter((doc) => !doc.name.includes('/'));
   const upstream = records.filter((doc) => doc.name.startsWith('shadcn/'));
-  const groups = [{ label: 'Tessellate', entries: native }, { label: 'Opt-in shadcn/ui', entries: upstream }];
+  const groups = [{ label: 'Tessellate', entries: native }, { label: 'shadcn/ui', entries: upstream }];
   return (
     <>
       <nav aria-label="Component reference">
