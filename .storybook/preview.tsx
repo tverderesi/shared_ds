@@ -37,10 +37,9 @@ const preview: Preview = {
   initialGlobals: { recipe: 'shadcn', daisyTheme: 'light', appTheme: 'default' },
   parameters: {
     docs: { page: ComponentDocsPage },
-    options: { storySort: { order: ['Overview', 'Component reference', 'Components'] } },
   },
   decorators: [
-    (Story, { viewMode, title }) => {
+    (Story, { viewMode, title, id }) => {
       const [globals] = useGlobals();
       const appTheme = appThemes.find((theme) => theme.value === globals.appTheme)?.value;
       const hasAppTheme = appTheme !== undefined && appTheme !== 'default';
@@ -71,7 +70,7 @@ const preview: Preview = {
               --ds-button-hover-foreground: #183120;
             }
           `}</style>}
-          {title.startsWith('Components/') ? (
+          {title.startsWith('Components/') && !id.startsWith('shadcn-ui-') ? (
             <div className="ds-canvas-example" data-recipe={String(globals.recipe)}>
               <Story />
             </div>

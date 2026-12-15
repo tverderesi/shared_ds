@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { components } from '../docs/component-catalog.mjs';
-import { componentDocumentation, docsForStory } from '../docs/component-documentation.mjs';
+import { componentDocumentation, componentDisplayName, docsForStory } from '../docs/component-documentation.mjs';
 import { componentGuidance } from '../docs/component-guidance.mjs';
 
 test('every canonical component has a specific do and don’t; no planned entries leak', () => {
@@ -32,8 +32,8 @@ test('each canonical component appears exactly once in the Storybook catalog', (
   const rendered = new Set();
   for (const file of readdirSync(stories).filter((name) => name.endsWith('.stories.tsx'))) {
     const source = readFileSync(new URL(file, stories), 'utf8');
-    const title = source.match(/title:\s*['"](Components\/[^'"]+|shadcn\/ui\/[^'"]+)['"]/)?.[1];
-    if (!title) continue;
+    const title = source.match(/title:\s*['"]([^'"]+)['"]/)?.[1];
+    assert.ok(title?.startsWith('Components/'), file);
     const docs = docsForStory(title);
     assert.ok(docs.length, title);
     for (const doc of docs) {
@@ -43,4 +43,24 @@ test('each canonical component appears exactly once in the Storybook catalog', (
     }
   }
   assert.deepEqual([...rendered].sort(), Object.keys(componentDocumentation).sort());
+});
+
+test('component labels are implementation-neutral while route IDs and imports stay stable', () => {
+  assert.equal(componentDisplayName('shadcn/field'), 'Field');
+  assert.equal(componentDisplayName('stepper'), 'Stepper');
+  assert.equal(componentDisplayName('shadcn/input-otp'), 'Input OTP');
+  assert.equal(docsForStory('Components/Field')[0], componentDocumentation['shadcn/field']);
+  assert.equal(docsForStory('Components/Stepper')[0], componentDocumentation.stepper);
+  assert.deepEqual(docsForStory('shadcn/ui/Field'), []);
+  const coverage = JSON.parse(readFileSync(new URL('../docs/shadcn-coverage.json', import.meta.url)));
+  const storyFiles = readdirSync(new URL('../stories/', import.meta.url))
+    .filter((file) => file.endsWith('.stories.tsx'))
+    .map((file) => readFileSync(new URL('../stories/' + file, import.meta.url), 'utf8'));
+  for (const { name, storybookId, status } of coverage.items) {
+    if (status !== 'available') continue;
+    const id = storybookId.split('--')[0];
+    const matching = storyFiles.filter((file) => file.includes("id: '" + id + "'"));
+    assert.equal(matching.length, 1, name);
+    assert.ok(componentDocumentation['shadcn/' + name].importPath, name);
+  }
 });

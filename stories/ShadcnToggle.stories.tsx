@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Toggle } from '../src/shadcn/toggle.js';
 import { ShadcnPreview } from './ShadcnPreview';
 
-const meta = { title: 'shadcn/ui/Toggle', id: 'shadcn-ui-toggle', component: Toggle, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Toggle>;
+const meta = { title: 'Components/Toggle', id: 'shadcn-ui-toggle', component: Toggle, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Toggle>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = { render: () => (<Toggle intent="outline" aria-label="Bold text">Bold</Toggle>) };
