@@ -1,0 +1,65 @@
+/* Local Latin variable font, byte-for-byte from the shadcn Docs stylesheet.
+   See ../public/fonts/geist-OFL.txt. This stylesheet is Storybook-only. */
+@font-face {
+  font-family: "Tessellate Geist";
+  src: url("./fonts/geist-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304,
+    U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+/* Default shadcn previews use the reference font. A different recipe or
+   explicit app theme keeps its own font and typography. */
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"],
+:root:not(:has([data-app-theme])):has(.tessellate-shadcn-preview[data-recipe="shadcn"]) body > :where(
+  [data-slot],
+  [data-radix-popper-content-wrapper],
+  :has(> [data-slot="select-content"])
+) {
+  font-family: "Tessellate Geist", system-ui, sans-serif;
+}
+
+/* Storybook adapter for the pinned Radix Nova Accordion, not a second
+   Accordion implementation. Map the existing component slots to Nova’s
+   geometry and neutral tokens only in the shadcn default recipe. */
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"]:has([data-slot="accordion"]) {
+  background: lab(100% 0 0);
+  color: lab(0% 0 0);
+  font-size: .9375rem;
+  line-height: 1.75;
+}
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"][data-layout="benchmark"]:has([data-slot="accordion"]) {
+  max-width: 638px;
+  margin-inline: auto;
+}
+
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="accordion"] {
+  --ring: lab(66.128% -.0000298023 .0000119209);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="accordion-item"] {
+  border-color: lab(90.952% 0 -.0000119209);
+}
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="accordion-trigger"] {
+  position: relative;
+  gap: 0;
+  border: 1px solid transparent;
+  border-radius: .625rem;
+  padding-block: .625rem;
+}
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="accordion-trigger"]:focus-visible {
+  border-color: var(--ring);
+}
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="accordion-trigger"] > svg {
+  color: lab(48.496% 0 0);
+  margin-inline-start: auto;
+  translate: none;
+}
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="accordion-content"] > div {
+  padding-bottom: .625rem;
+}
