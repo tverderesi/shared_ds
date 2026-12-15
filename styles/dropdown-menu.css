@@ -30,7 +30,7 @@
   color: var(--ds-menu-highlight-foreground, HighlightText);
 }
 .ds-menu-item[data-disabled] { opacity: .55; }
-.ds-menu-item[data-tone='destructive']:not([data-highlighted]) { color: var(--ds-menu-destructive, #b42318); }
+.ds-menu-item[data-intent='destructive']:not([data-highlighted]) { color: var(--ds-menu-destructive, #b42318); }
 .ds-menu-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .ds-menu-icon, .ds-menu-check { flex: 0 0 1rem; text-align: center; }
 .ds-menu-icon:empty { display: none; }

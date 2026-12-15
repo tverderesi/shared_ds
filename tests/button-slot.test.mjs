@@ -7,7 +7,7 @@ import { Button } from '@tverderesi/tessellate/button';
 test('asChild uses a single link and omits native button attributes', () => {
   const html = renderToStaticMarkup(h(Button, { asChild: true, intent: 'secondary', className: 'shared' },
     h('a', { href: '/help', className: 'link' }, 'Help')));
-  assert.equal(html, '<a href="/help" class="ds-button shared link" data-intent="secondary">Help</a>');
+  assert.equal(html, '<a href="/help" class="ds-button shared link" data-slot="button" data-intent="secondary" data-size="default">Help</a>');
 });
 
 test('unstyled uses the consumer classes and retains native button type', () => {

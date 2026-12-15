@@ -95,7 +95,7 @@ function archiveInfo(root, path) {
     encoding: 'utf8', maxBuffer: 1024 * 1024, windowsHide: true,
   });
   if (data.error || data.status !== 0) throw new Error('Cannot read the npm tarball manifest. Check that tar is installed and the archive is valid.');
-  return { source, ...validatePackage(JSON.parse(data.stdout)) };
+  return { source: realpathSync(source), ...validatePackage(JSON.parse(data.stdout)) };
 }
 
 function dependencyPath(root, appManifest) {

@@ -14,7 +14,7 @@ type ItemBase = {
 export type DropdownAction = ItemBase & {
   kind?: 'action';
   onSelect: (event: Event) => void;
-  tone?: 'default' | 'destructive';
+  intent?: 'default' | 'destructive';
 };
 
 export type DropdownToggle = ItemBase & {
@@ -53,7 +53,7 @@ function MenuItem({ item }: { item: DropdownAction | DropdownToggle }) {
     );
   }
   return (
-    <Menu.Item className="ds-menu-item" data-tone={item.tone}
+    <Menu.Item className="ds-menu-item" data-intent={item.intent}
       disabled={item.disabled} textValue={item.label} onSelect={item.onSelect}>
       {label}
     </Menu.Item>

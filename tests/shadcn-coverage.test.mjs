@@ -35,7 +35,7 @@ test('coverage tracks the 66 current official catalogue entries and only admits 
   }
 });
 
-test('upstream variants and native element contracts coexist with the old Button and Select', async () => {
+test('upstream variants and native element contracts coexist with the themed Button and native Select', async () => {
   const { Button } = await import('@tverderesi/tessellate/shadcn/button');
   const { Badge } = await import('@tverderesi/tessellate/shadcn/badge');
   const { Input } = await import('@tverderesi/tessellate/shadcn/input');
@@ -43,9 +43,9 @@ test('upstream variants and native element contracts coexist with the old Button
   const { Select } = await import('@tverderesi/tessellate/select');
   assert.notEqual(Button, old.Button);
   assert.equal(typeof Select, 'function');
-  assert.match(renderToStaticMarkup(h(Button, { variant: 'destructive', size: 'sm', disabled: true })), /data-variant="destructive".*?data-size="sm".*?disabled/);
+  assert.match(renderToStaticMarkup(h(Button, { intent: 'destructive', size: 'sm', disabled: true })), /data-intent="destructive".*?data-size="sm".*?disabled/);
   assert.match(renderToStaticMarkup(h(Button, { asChild: true }, h('a', { href: '/test' }, 'Test'))), /^<a\b.*?href="\/test"/);
-  assert.match(renderToStaticMarkup(h(Badge, { variant: 'outline' }, 'Review')), /^<span\b.*?data-variant="outline"/);
+  assert.match(renderToStaticMarkup(h(Badge, { intent: 'outline' }, 'Review')), /^<span\b.*?data-intent="outline"/);
   assert.match(renderToStaticMarkup(h(Input, { id: 'email', type: 'email', 'aria-invalid': true })), /id="email".*?aria-invalid="true"/);
 });
 
