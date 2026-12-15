@@ -1,5 +1,5 @@
 import { Canvas, Controls, Description, Primary, Source, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
-import { componentDocumentation, componentDisplayName, docsForStory } from '../docs/component-documentation.mjs';
+import { componentAnchorId, componentDocumentation, componentDisplayName, docsForStory } from '../docs/component-documentation.mjs';
 
 type RecordDoc = {
   name: string;
@@ -14,7 +14,6 @@ type RecordDoc = {
 };
 
 const records = Object.values(componentDocumentation) as RecordDoc[];
-const anchor = (name: string) => 'api-' + name.replaceAll('/', '-');
 
 function UsageDetails({ doc }: { doc: RecordDoc }) {
   return (
@@ -52,8 +51,8 @@ function UsageDetails({ doc }: { doc: RecordDoc }) {
 
 function Usage({ doc }: { doc: RecordDoc }) {
   return (
-    <section aria-labelledby={anchor(doc.name)}>
-      <h2 id={anchor(doc.name)}>{componentDisplayName(doc.name)}</h2>
+    <section aria-labelledby={componentAnchorId(doc.name)}>
+      <h2 id={componentAnchorId(doc.name)}>{componentDisplayName(doc.name)}</h2>
       <UsageDetails doc={doc} />
       {doc.patterns?.map((pattern) => (
         <details key={pattern.name}>
@@ -91,7 +90,7 @@ export function AllComponentDocs() {
         <p>{sorted.map((doc, index) => (
           <span key={doc.name}>
             {index > 0 ? ' · ' : ''}
-            <a href={'#' + anchor(doc.name)}>{componentDisplayName(doc.name)}</a>
+            <a href={'#' + componentAnchorId(doc.name)} target="_self">{componentDisplayName(doc.name)}</a>
           </span>
         ))}</p>
       </nav>
