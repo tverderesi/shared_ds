@@ -20,6 +20,10 @@ jobs:
       - run: npm test
       - run: mkdir -p packaged && npm pack --ignore-scripts --pack-destination packaged
       - run: npm run build-site
+      - name: Install Playwright Chromium
+        run: npm exec -- playwright install --with-deps --only-shell chromium
+      - name: Verify Accordion in production Storybook
+        run: npm run test:storybook
       - name: Save the verified package from main
         if: github.event_name == 'push'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

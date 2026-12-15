@@ -20,3 +20,20 @@ Use the official [Radix UI Accordion Docs](https://ui.shadcn.com/docs/components
 3. Use one fixture across recipes and share authored example code between Storybook and MCP.
 4. Compare shadcn/default against the official preview at equivalent widths and settled interactive states. Report color, font, geometry, and interaction differences.
 5. Check the same keyboard and accessibility behavior with DaisyUI and custom without demanding the same colors or tokens.
+
+### Repeat the browser checks
+
+```sh
+npm ci --ignore-scripts
+npm exec -- playwright install --only-shell chromium
+npm run build-site
+npm run test:storybook
+```
+
+Package CI runs the same suite after building the deployable Storybook site,
+installing Chromium's system dependencies on the runner. The gate currently
+checks Accordion only: four stories in shadcn default, DaisyUI Dark, custom
+default, and shadcn with the Forestask app theme. It waits for Storybook's
+interaction verdict and checks the rendered Accordion with axe's WCAG 2.0/2.1
+A/AA rules. A negative control confirms the gate rejects an unnamed button.
+This is not full-site, mobile, cross-browser, or screen-reader testing.
