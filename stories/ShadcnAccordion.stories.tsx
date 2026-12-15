@@ -6,7 +6,7 @@ import { ShadcnPreview } from './ShadcnPreview';
 
 const meta = {
   title: 'Components/Accordion',
-  id: 'shadcn-ui-accordion',
+  id: 'components-accordion',
   component: Accordion,
   decorators: [(Story, { globals }) => (
     <ShadcnPreview recipe={globals.recipe} layout="benchmark"><Story /></ShadcnPreview>

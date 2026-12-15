@@ -37,6 +37,14 @@ export function componentDisplayName(name) {
   ).join(' ');
 }
 
+export function componentAnchorId(name) {
+  return 'api-' + name.replace(/^shadcn\//, '');
+}
+
+export function usesShadcnPreview(title) {
+  return docsForStory(title).some(({ name }) => name.startsWith('shadcn/'));
+}
+
 export function docsForStory(title) {
   const prefix = 'Components/';
   if (!title.startsWith(prefix)) return [];

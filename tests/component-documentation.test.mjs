@@ -4,7 +4,7 @@ import test from 'node:test';
 import { resolve } from 'node:path';
 import ts from 'typescript';
 import { components } from '../docs/component-catalog.mjs';
-import { componentDocumentation, componentDisplayName, docsForStory } from '../docs/component-documentation.mjs';
+import { componentAnchorId, componentDocumentation, componentDisplayName, docsForStory, usesShadcnPreview } from '../docs/component-documentation.mjs';
 import { componentGuidance } from '../docs/component-guidance.mjs';
 
 test('every canonical component has a specific do and don’t; no planned entries leak', () => {
@@ -47,13 +47,18 @@ test('each canonical component appears exactly once in the Storybook catalog', (
   assert.deepEqual([...rendered].sort(), Object.keys(componentDocumentation).sort());
 });
 
-test('component labels are implementation-neutral while route IDs and imports stay stable', () => {
+test('visible component labels, routes and anchors are neutral without changing import paths', () => {
   assert.equal(componentDisplayName('shadcn/field'), 'Field');
   assert.equal(componentDisplayName('stepper'), 'Stepper');
   assert.equal(componentDisplayName('shadcn/input-otp'), 'Input OTP');
   assert.equal(docsForStory('Components/Field')[0], componentDocumentation['shadcn/field']);
   assert.equal(docsForStory('Components/Stepper')[0], componentDocumentation.stepper);
   assert.deepEqual(docsForStory('shadcn/ui/Field'), []);
+  assert.equal(componentAnchorId('shadcn/field'), 'api-field');
+  assert.equal(componentAnchorId('stepper'), 'api-stepper');
+  assert.equal(usesShadcnPreview('Components/Field'), true);
+  assert.equal(usesShadcnPreview('Components/Stepper'), false);
+  assert.equal(new Set(Object.keys(componentDocumentation).map(componentAnchorId)).size, Object.keys(componentDocumentation).length);
   const coverage = JSON.parse(readFileSync(new URL('../docs/shadcn-coverage.json', import.meta.url)));
   const storyFiles = readdirSync(new URL('../stories/', import.meta.url))
     .filter((file) => file.endsWith('.stories.tsx'))
@@ -61,6 +66,7 @@ test('component labels are implementation-neutral while route IDs and imports st
   for (const { name, storybookId, status } of coverage.items) {
     if (status !== 'available') continue;
     const id = storybookId.split('--')[0];
+    assert.equal(id, 'components-' + name);
     const matching = storyFiles.filter((file) => file.includes("id: '" + id + "'"));
     assert.equal(matching.length, 1, name);
     assert.ok(componentDocumentation['shadcn/' + name].importPath, name);
