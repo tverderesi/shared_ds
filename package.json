@@ -290,6 +290,10 @@
       "types": "./dist/shadcn/slider.d.ts",
       "import": "./dist/shadcn/slider.js"
     },
+    "./spinner": {
+      "types": "./dist/shadcn/spinner.d.ts",
+      "import": "./dist/shadcn/spinner.js"
+    },
     "./shadcn/spinner": {
       "types": "./dist/shadcn/spinner.d.ts",
       "import": "./dist/shadcn/spinner.js"

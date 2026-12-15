@@ -1086,7 +1086,7 @@ export const shadcnComponents = {
   "shadcn/spinner": {
     "name": "shadcn/spinner",
     "summary": "Indicate in-progress work.",
-    "importPath": "@tverderesi/tessellate/shadcn/spinner",
+    "importPath": "@tverderesi/tessellate/spinner",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -1095,7 +1095,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Spinner } from \"@tverderesi/tessellate/shadcn/spinner\";\n\n<Spinner aria-label=\"Uploading\" />",
+    "example": "import { Spinner } from \"@tverderesi/tessellate/spinner\";\n\n<Spinner aria-label=\"Uploading\" />",
     "accessibility": "Give the status an action-specific aria-label and avoid duplicate loading announcements.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."

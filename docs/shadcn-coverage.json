@@ -485,7 +485,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/spinner",
-      "importPath": "@tverderesi/tessellate/shadcn/spinner",
+      "importPath": "@tverderesi/tessellate/spinner",
       "storybookId": "components-spinner--default"
     },
     {

@@ -58,3 +58,11 @@ test('upstream styled Progress exposes the same value to assistive technology an
   assert.match(renderToStaticMarkup(h(Progress, { value: 0 })), /aria-valuenow="0"/);
   assert.doesNotMatch(renderToStaticMarkup(h(Progress, { value: null })), /aria-valuenow/);
 });
+
+test('Spinner is documented at the top-level package import', async () => {
+  const current = await import('@tverderesi/tessellate/spinner');
+  const previous = await import('@tverderesi/tessellate/shadcn/spinner');
+  assert.equal(current.Spinner, previous.Spinner);
+  assert.equal(components['shadcn/spinner'].importPath, '@tverderesi/tessellate/spinner');
+  assert.match(renderToStaticMarkup(h(current.Spinner, { 'aria-label': 'Uploading' })), /role="status".*?aria-label="Uploading"/);
+});
