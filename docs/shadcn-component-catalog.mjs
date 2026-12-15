@@ -350,13 +350,13 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut } from \"@tverderesi/tessellate/shadcn/command\";\n\n<Command><CommandInput aria-label=\"Search actions\" placeholder=\"Search actions\" /><CommandList><CommandEmpty>No actions found.</CommandEmpty><CommandGroup heading=\"Catalog\"><CommandItem>Open library<CommandShortcut>\u2318O</CommandShortcut></CommandItem><CommandItem>Show collections</CommandItem></CommandGroup></CommandList></Command>",
+    "example": "import { Calculator, Calendar, CreditCard, Settings, Smile, User } from 'lucide-react';\nimport {\n  Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut,\n} from '@tverderesi/tessellate/shadcn/command';\n\nexport function CommandDemo() {\n  return (\n    <Command className=\"max-w-sm rounded-lg border\">\n      <CommandInput aria-label=\"Search commands\" placeholder=\"Type a command or search...\" />\n      <CommandList>\n        <CommandEmpty>No results found.</CommandEmpty>\n        <CommandGroup heading=\"Suggestions\">\n          <CommandItem><Calendar aria-hidden /><span>Calendar</span></CommandItem>\n          <CommandItem><Smile aria-hidden /><span>Search Emoji</span></CommandItem>\n          <CommandItem disabled><Calculator aria-hidden /><span>Calculator</span></CommandItem>\n        </CommandGroup>\n        <CommandSeparator />\n        <CommandGroup heading=\"Settings\">\n          <CommandItem><User aria-hidden /><span>Profile</span><CommandShortcut>⌘P</CommandShortcut></CommandItem>\n          <CommandItem><CreditCard aria-hidden /><span>Billing</span><CommandShortcut>⌘B</CommandShortcut></CommandItem>\n          <CommandItem><Settings aria-hidden /><span>Settings</span><CommandShortcut>⌘S</CommandShortcut></CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}",
     "accessibility": "Give the input a name and ensure keyboard navigation, escape behavior, and focus restoration where used in a dialog.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
-    "upstream": "https://ui.shadcn.com/docs/components/command"
+    "upstream": "https://ui.shadcn.com/docs/components/radix/command"
   },
   "shadcn/context-menu": {
     "name": "shadcn/context-menu",
