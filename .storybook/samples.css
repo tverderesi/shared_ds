@@ -25,10 +25,10 @@
 .ds-canvas-example[data-recipe='daisyui'] {
   --demo-fg: var(--color-base-content, #18181b);
   --demo-hint: var(--demo-fg);
-  --demo-error: var(--color-error, #b42318);
+  --demo-error: var(--ds-daisy-error-ink, var(--demo-fg));
   --demo-surface: var(--color-base-100, #fff);
-  --demo-border: color-mix(in srgb, var(--demo-fg) 42%, var(--demo-surface));
-  --demo-focus: var(--color-primary, #71717a);
+  --demo-border: color-mix(in srgb, var(--demo-fg) 74%, var(--demo-surface));
+  --demo-focus: var(--demo-fg);
   --demo-radius: var(--radius-field, .5rem);
 }
 .ds-canvas-example[data-recipe='custom'] {
@@ -71,3 +71,8 @@
 .ds-form-example .ds-form-error { color: var(--demo-error); }
 .ds-check-example { display: inline-flex; align-items: center; gap: .5rem; }
 .ds-check-example input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--demo-focus); }
+
+.ds-canvas-example[data-recipe="daisyui"] .ds-form-example :is(input, textarea)::placeholder {
+  color: var(--ds-daisy-placeholder-ink, var(--demo-fg));
+  opacity: 1;
+}
