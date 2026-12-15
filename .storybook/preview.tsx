@@ -24,7 +24,7 @@ const preview: Preview = {
     options: { storySort: { order: ['Overview', 'Components'] } },
   },
   decorators: [
-    (Story, { viewMode }) => {
+    (Story, { viewMode, title }) => {
       const [globals, updateGlobals] = useGlobals();
       return (
         <TooltipProvider>
@@ -52,7 +52,11 @@ const preview: Preview = {
               --ds-button-hover-foreground: #183120;
             }
           `}</style>}
-          <Story />
+          {title.startsWith('Components/') ? (
+            <div className="ds-canvas-example" data-recipe={String(globals.recipe)}>
+              <Story />
+            </div>
+          ) : <Story />}
         </TooltipProvider>
       );
     },
