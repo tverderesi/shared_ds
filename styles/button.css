@@ -50,9 +50,9 @@
 .ds-button[data-intent='destructive'] {
   --button-bg: var(--ds-button-danger, #b42318);
   --button-fg: var(--ds-button-on-danger, #fff);
-  --button-border: transparent;
-  --button-hover-bg: color-mix(in srgb, var(--button-bg) 90%, CanvasText);
-  --button-hover-fg: var(--button-fg);
+  --button-border: var(--ds-button-danger-border, transparent);
+  --button-hover-bg: var(--ds-button-danger-hover, color-mix(in srgb, var(--button-bg) 90%, CanvasText));
+  --button-hover-fg: var(--ds-button-danger-hover-foreground, var(--button-fg));
 }
 .ds-button:is([data-intent='outline'], [data-intent='ghost'], [data-intent='link']) {
   --button-bg: transparent;

@@ -1,42 +1,60 @@
-/* DaisyUI v5 theme tokens. No DaisyUI markup or JS is needed. */
+/* DaisyUI v5 theme tokens. No DaisyUI markup or JS is needed.
+ * Keep the upstream palette intact. Without contrast-color(), use tinted
+ * surfaces with the theme's tested base ink rather than untested accent text.
+ */
 :root {
-  --ds-tooltip-background: var(--color-neutral, CanvasText);
-  --ds-tooltip-foreground: var(--color-neutral-content, Canvas);
-  --ds-tooltip-border: transparent;
+  --_ds-daisy-base: var(--color-base-100, Canvas);
+  --_ds-daisy-ink: var(--color-base-content, CanvasText);
+  --_ds-daisy-primary: var(--color-primary, Highlight);
+  --_ds-daisy-error: var(--color-error, #b42318);
+  --_ds-daisy-neutral: var(--color-neutral, CanvasText);
+  --_ds-daisy-edge: color-mix(in srgb, var(--_ds-daisy-ink) 74%, var(--_ds-daisy-base));
+  --ds-daisy-error-ink: color-mix(in srgb, var(--_ds-daisy-ink) 90%, var(--_ds-daisy-error));
+  --ds-daisy-placeholder-ink: color-mix(in srgb, var(--_ds-daisy-ink) 90%, var(--_ds-daisy-base));
+}
+
+:root {
+  --ds-tooltip-background: color-mix(in srgb, var(--_ds-daisy-neutral) 7%, var(--_ds-daisy-base));
+  --ds-tooltip-foreground: var(--_ds-daisy-ink);
+  --ds-tooltip-border: var(--_ds-daisy-edge);
   --ds-tooltip-radius: var(--radius-box, .5rem);
   --ds-tooltip-padding: .5rem .7rem;
   --ds-tooltip-shadow: 0 3px 10px rgb(0 0 0 / .2);
 }
 
 :root {
-  --ds-button-background: var(--color-primary, ButtonFace);
-  --ds-button-foreground: var(--color-primary-content, ButtonText);
-  --ds-button-border: transparent;
-  --ds-button-hover: color-mix(in srgb, var(--color-primary, CanvasText) 85%, CanvasText);
-  --ds-button-hover-foreground: var(--color-primary-content, ButtonText);
+  --ds-button-background: color-mix(in srgb, var(--_ds-daisy-primary) 7%, var(--_ds-daisy-base));
+  --ds-button-foreground: var(--_ds-daisy-ink);
+  --ds-button-border: var(--_ds-daisy-edge);
+  --ds-button-hover: color-mix(in srgb, var(--_ds-daisy-primary) 10%, var(--_ds-daisy-base));
+  --ds-button-hover-foreground: var(--_ds-daisy-ink);
   --ds-button-secondary-background: var(--color-base-200, Canvas);
   --ds-button-secondary-foreground: var(--color-base-content, CanvasText);
-  --ds-button-secondary-border: var(--color-base-300, ButtonBorder);
-  --ds-button-secondary-hover: var(--color-base-300, ButtonFace);
+  --ds-button-secondary-border: var(--_ds-daisy-edge);
+  --ds-button-secondary-hover: color-mix(in srgb, var(--color-base-300, ButtonFace) 35%, var(--color-base-200, Canvas));
   --ds-button-secondary-hover-foreground: var(--color-base-content, ButtonText);
-  --ds-button-focus: var(--color-primary, Highlight);
+  --ds-button-focus: var(--_ds-daisy-ink);
   --ds-button-radius: var(--radius-field, .5rem);
 }
 
 :root {
   --ds-menu-background: var(--color-base-100, Canvas);
   --ds-menu-foreground: var(--color-base-content, CanvasText);
-  --ds-menu-border: var(--color-base-300, GrayText);
-  --ds-menu-highlight: var(--color-primary, Highlight);
-  --ds-menu-highlight-foreground: var(--color-primary-content, HighlightText);
+  --ds-menu-border: var(--_ds-daisy-edge);
+  --ds-menu-highlight: color-mix(in srgb, var(--_ds-daisy-primary) 7%, var(--_ds-daisy-base));
+  --ds-menu-highlight-foreground: var(--_ds-daisy-ink);
+  --ds-menu-highlight-outline: var(--_ds-daisy-edge);
   --ds-menu-radius: var(--radius-box, .5rem);
-  --ds-menu-destructive: var(--color-error, #b42318);
+  --ds-menu-destructive: var(--ds-daisy-error-ink);
 }
 
 /* DaisyUI v5 semantic roles and field scale; no theme is activated here. */
 :root {
-  --ds-button-danger: var(--color-error, #b42318);
-  --ds-button-on-danger: var(--color-error-content, #fff);
+  --ds-button-danger: color-mix(in srgb, var(--_ds-daisy-error) 7%, var(--_ds-daisy-base));
+  --ds-button-danger-hover: color-mix(in srgb, var(--_ds-daisy-error) 10%, var(--_ds-daisy-base));
+  --ds-button-danger-border: var(--_ds-daisy-edge);
+  --ds-button-danger-hover-foreground: var(--_ds-daisy-ink);
+  --ds-button-on-danger: var(--_ds-daisy-ink);
   --ds-button-outline-foreground: var(--color-base-content, CanvasText);
   --ds-button-outline-border: var(--color-base-content, ButtonBorder);
   --ds-button-soft-hover: var(--color-base-200, ButtonFace);
@@ -45,4 +63,36 @@
   --ds-button-size-xs: calc(var(--size-field, .25rem) * 6);
   --ds-button-size-sm: calc(var(--size-field, .25rem) * 8);
   --ds-button-size-lg: calc(var(--size-field, .25rem) * 12);
+}
+
+/* A pressed control remains equally readable; its inset edge indicates state. */
+.ds-button:is(:active, [aria-pressed="true"]):not(:disabled) {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* A highlighted item must remain discernible even if its fill resembles the menu. */
+@media (forced-colors: none) {
+  .ds-menu .ds-menu-item[data-highlighted] {
+    outline: 2px solid var(--ds-menu-highlight-outline);
+    outline-offset: -2px;
+  }
+}
+.ds-menu .ds-menu-item[data-highlighted] .ds-menu-shortcut { opacity: 1; }
+
+/* Restore full-strength DaisyUI accents when the browser can pick contrasting ink. */
+@supports (color: contrast-color(white)) {
+  :root {
+    --ds-tooltip-background: var(--_ds-daisy-neutral);
+    --ds-tooltip-foreground: contrast-color(var(--ds-tooltip-background));
+    --ds-button-background: var(--_ds-daisy-primary);
+    --ds-button-foreground: contrast-color(var(--ds-button-background));
+    --ds-button-hover: color-mix(in srgb, var(--_ds-daisy-primary) 85%, CanvasText);
+    --ds-button-hover-foreground: contrast-color(var(--ds-button-hover));
+    --ds-button-danger: var(--_ds-daisy-error);
+    --ds-button-on-danger: contrast-color(var(--ds-button-danger));
+    --ds-button-danger-hover: color-mix(in srgb, var(--_ds-daisy-error) 90%, CanvasText);
+    --ds-button-danger-hover-foreground: contrast-color(var(--ds-button-danger-hover));
+    --ds-menu-highlight: var(--_ds-daisy-primary);
+    --ds-menu-highlight-foreground: contrast-color(var(--ds-menu-highlight));
+  }
 }
