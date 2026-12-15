@@ -1,4 +1,4 @@
-import { Controls, Description, Primary, Source, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
+import { Canvas, Controls, Description, Primary, Source, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
 import { componentDocumentation, componentDisplayName, docsForStory } from '../docs/component-documentation.mjs';
 
 type RecordDoc = {
@@ -68,11 +68,12 @@ function Usage({ doc }: { doc: RecordDoc }) {
 export function ComponentDocsPage() {
   const meta = useOf('meta', ['meta']);
   const docs = meta.type === 'meta' ? docsForStory(meta.preparedMeta.title) as RecordDoc[] : [];
+  const doc = docs[0];
   return (
     <>
       <Title />
       <Description />
-      <Primary />
+      {doc ? <Canvas source={{ code: doc.example, type: 'code', language: 'tsx' }} /> : <Primary />}
       <Controls />
       {docs.map((doc) => <Usage key={doc.name} doc={doc} />)}
       <Stories />

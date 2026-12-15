@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { resolve } from 'node:path';
+import ts from 'typescript';
 import { components } from '../docs/component-catalog.mjs';
 import { componentDocumentation, componentDisplayName, docsForStory } from '../docs/component-documentation.mjs';
 import { componentGuidance } from '../docs/component-guidance.mjs';
@@ -63,4 +65,29 @@ test('component labels are implementation-neutral while route IDs and imports st
     assert.equal(matching.length, 1, name);
     assert.ok(componentDocumentation['shadcn/' + name].importPath, name);
   }
+});
+
+test('canonical examples compile against the exported package types', () => {
+  const fixtures = new Map(Object.values(componentDocumentation).map(({ name, example }) => [
+    resolve('docs', '__reference-' + name.replace('/', '-') + '.tsx'), example,
+  ]));
+  const options = {
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.NodeNext,
+    moduleResolution: ts.ModuleResolutionKind.NodeNext,
+    jsx: ts.JsxEmit.ReactJSX,
+    strict: true,
+    skipLibCheck: true,
+    noEmit: true,
+  };
+  const host = ts.createCompilerHost(options);
+  const getSourceFile = host.getSourceFile.bind(host);
+  host.getSourceFile = (file, languageVersion, ...rest) => {
+    const example = fixtures.get(file);
+    return example === undefined
+      ? getSourceFile(file, languageVersion, ...rest)
+      : ts.createSourceFile(file, example, languageVersion, true);
+  };
+  const diagnostics = ts.getPreEmitDiagnostics(ts.createProgram([...fixtures.keys()], options, host));
+  assert.equal(diagnostics.length, 0, ts.formatDiagnosticsWithColorAndContext(diagnostics, host));
 });
