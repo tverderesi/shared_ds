@@ -1,0 +1,57 @@
+/* Storybook only. Establish the layer order even before a shadcn story loads. */
+@layer theme, base, utilities;
+
+@layer base {
+  /* Radix and Vaul can mount panels next to Storybook's own preview root.
+     Scope their inherited typography to the preview containing the story. */
+  :where(:root:has([data-storybook-preview-surface]) body > :is(
+    [data-slot],
+    [data-radix-popper-content-wrapper],
+    :has(> [data-slot="select-content"])
+  )) {
+    color: var(--foreground, CanvasText);
+    font-family: system-ui, sans-serif;
+  }
+
+  :where(
+    [data-storybook-preview-surface],
+    :root:has([data-storybook-preview-surface]) body > :is(
+      [data-slot],
+      [data-radix-popper-content-wrapper],
+      :has(> [data-slot="select-content"])
+    )
+  ) :where(button, input, select, textarea) {
+    font-family: inherit;
+  }
+
+  /* Match a reset button baseline without resetting native selects, text
+     fields, checkbox checks, or the details marker. Utilities and recipes
+     still provide each button's final appearance. */
+  :where(
+    [data-storybook-preview-surface],
+    :root:has([data-storybook-preview-surface]) body > :is(
+      [data-slot],
+      [data-radix-popper-content-wrapper],
+      :has(> [data-slot="select-content"])
+    )
+  ) :where(button) {
+    appearance: none;
+    background-color: transparent;
+    border: 0 solid;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+  }
+
+  :where(
+    [data-storybook-preview-surface],
+    :root:has([data-storybook-preview-surface]) body > :is(
+      [data-slot],
+      [data-radix-popper-content-wrapper],
+      :has(> [data-slot="select-content"])
+    )
+  ) :where(button:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}

@@ -5,6 +5,7 @@ import type { Preview } from '@storybook/react-vite';
 import { TooltipProvider } from '../src/Tooltip';
 import '../styles/button.css';
 import '../styles/tooltip.css';
+import './preview-baseline.css';
 import './samples.css';
 import './app-themes.css';
 import shadcn from '../styles/shadcn.css?inline';
@@ -71,7 +72,7 @@ const preview: Preview = {
             }
           `}</style>}
           {title.startsWith('Components/') && !id.startsWith('shadcn-ui-') ? (
-            <div className="ds-canvas-example" data-recipe={String(globals.recipe)}>
+            <div data-storybook-preview-surface className="ds-canvas-example" data-recipe={String(globals.recipe)}>
               <Story />
             </div>
           ) : <Story />}
