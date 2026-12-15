@@ -337,28 +337,38 @@ export const shadcnComponents = {
   },
   "shadcn/command": {
     "name": "shadcn/command",
-    "summary": "Search and select actions or records in a command palette.",
+    "summary": "Search flat or grouped actions with icons, shortcut hints, disabled states, and an empty message. The compound API remains available for custom compositions.",
     "importPath": "@tverderesi/tessellate/shadcn/command",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "CommandItem.onSelect",
-        "type": "(value: string) => void",
+        "name": "items",
+        "type": "readonly (CommandAction | CommandActionGroup)[]",
         "default": null
       },
       {
-        "name": "CommandDialog.open",
-        "type": "boolean",
+        "name": "placeholder",
+        "type": "string",
+        "default": "Type a command or search..."
+      },
+      {
+        "name": "inputLabel",
+        "type": "string (accessible input name)",
         "default": null
+      },
+      {
+        "name": "emptyText",
+        "type": "React.ReactNode",
+        "default": "No results found."
       }
     ],
-    "example": "import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut } from \"@tverderesi/tessellate/shadcn/command\";\n\n<Command><CommandInput aria-label=\"Search actions\" placeholder=\"Search actions\" /><CommandList><CommandEmpty>No actions found.</CommandEmpty><CommandGroup heading=\"Catalog\"><CommandItem>Open library<CommandShortcut>\u2318O</CommandShortcut></CommandItem><CommandItem>Show collections</CommandItem></CommandGroup></CommandList></Command>",
-    "accessibility": "Give the input a name and ensure keyboard navigation, escape behavior, and focus restoration where used in a dialog.",
+    "example": "import { Calculator, Calendar, CreditCard, Settings, Smile, User } from 'lucide-react';\nimport { Command } from '@tverderesi/tessellate/shadcn/command';\n\nexport function CommandDemo() {\n  return (\n    <Command\n      className=\"max-w-sm rounded-lg border\"\n      placeholder=\"Type a command or search...\"\n      inputLabel=\"Search commands\"\n      emptyText=\"No results found.\"\n      items={[\n        { group: 'Suggestions', items: [\n          { name: 'Calendar', icon: <Calendar aria-hidden /> },\n          { name: 'Search Emoji', icon: <Smile aria-hidden /> },\n          { name: 'Calculator', icon: <Calculator aria-hidden />, disabled: true },\n        ] },\n        { group: 'Settings', items: [\n          { name: 'Profile', icon: <User aria-hidden />, shortcut: '⌘P' },\n          { name: 'Billing', icon: <CreditCard aria-hidden />, shortcut: '⌘B' },\n          { name: 'Settings', icon: <Settings aria-hidden />, shortcut: '⌘S' },\n        ] },\n      ]}\n    />\n  );\n}",
+    "accessibility": "Give the input an accessible name with inputLabel. Use unique action IDs when names repeat. Shortcut text is a hint, not a registered hotkey; provide the actual shortcut separately. In a dialog, preserve escape behavior and focus restoration.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
-    "upstream": "https://ui.shadcn.com/docs/components/command"
+    "upstream": "https://ui.shadcn.com/docs/components/radix/command"
   },
   "shadcn/context-menu": {
     "name": "shadcn/context-menu",
