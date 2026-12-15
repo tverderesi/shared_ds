@@ -41,9 +41,11 @@
     {
       "name": "attachment",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/attachment"
+      "upstream": "https://ui.shadcn.com/docs/components/attachment",
+      "importPath": "@tverderesi/tessellate/shadcn/attachment",
+      "storybookId": "shadcn-ui-attachment--default"
     },
     {
       "name": "avatar",
@@ -75,9 +77,11 @@
     {
       "name": "bubble",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/bubble"
+      "upstream": "https://ui.shadcn.com/docs/components/bubble",
+      "importPath": "@tverderesi/tessellate/shadcn/bubble",
+      "storybookId": "shadcn-ui-bubble--default"
     },
     {
       "name": "button",
@@ -116,9 +120,11 @@
     {
       "name": "carousel",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/carousel"
+      "upstream": "https://ui.shadcn.com/docs/components/carousel",
+      "importPath": "@tverderesi/tessellate/shadcn/carousel",
+      "storybookId": "shadcn-ui-carousel--default"
     },
     {
       "name": "chart",
@@ -212,9 +218,11 @@
     {
       "name": "drawer",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/drawer"
+      "upstream": "https://ui.shadcn.com/docs/components/drawer",
+      "importPath": "@tverderesi/tessellate/shadcn/drawer",
+      "storybookId": "shadcn-ui-drawer--default"
     },
     {
       "name": "dropdown-menu",
@@ -273,9 +281,11 @@
     {
       "name": "input-otp",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/input-otp"
+      "upstream": "https://ui.shadcn.com/docs/components/input-otp",
+      "importPath": "@tverderesi/tessellate/shadcn/input-otp",
+      "storybookId": "shadcn-ui-input-otp--default"
     },
     {
       "name": "item",
@@ -307,9 +317,11 @@
     {
       "name": "marker",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/marker"
+      "upstream": "https://ui.shadcn.com/docs/components/marker",
+      "importPath": "@tverderesi/tessellate/shadcn/marker",
+      "storybookId": "shadcn-ui-marker--default"
     },
     {
       "name": "menubar",
@@ -323,9 +335,11 @@
     {
       "name": "message",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/message"
+      "upstream": "https://ui.shadcn.com/docs/components/message",
+      "importPath": "@tverderesi/tessellate/shadcn/message",
+      "storybookId": "shadcn-ui-message--default"
     },
     {
       "name": "message-scroller",
@@ -398,9 +412,11 @@
     {
       "name": "resizable",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": "pane-resize-handle",
-      "upstream": "https://ui.shadcn.com/docs/components/resizable"
+      "upstream": "https://ui.shadcn.com/docs/components/resizable",
+      "importPath": "@tverderesi/tessellate/shadcn/resizable",
+      "storybookId": "shadcn-ui-resizable--default"
     },
     {
       "name": "scroll-area",
