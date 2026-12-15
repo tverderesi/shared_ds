@@ -2,6 +2,27 @@
 @layer theme, base, utilities;
 
 @layer base {
+  /* Preview dimensions include padding/borders whether the element stays in
+     the canvas or a library mounts it into a body-level portal. */
+  :where(
+    [data-storybook-preview-surface],
+    :root:has([data-storybook-preview-surface]) body > :is(
+      [data-slot],
+      [data-radix-popper-content-wrapper],
+      :has(> [data-slot="select-content"])
+    )
+  ) {
+    box-sizing: border-box;
+
+    & :where(*) {
+      box-sizing: border-box;
+    }
+
+    & :where(h1, h2, h3, h4, h5, h6) {
+      margin: 0;
+    }
+  }
+
   /* Radix and Vaul can mount panels next to Storybook's own preview root.
      Scope their inherited typography to the preview containing the story. */
   :where(:root:has([data-storybook-preview-surface]) body > :is(
