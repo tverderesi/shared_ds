@@ -10,6 +10,8 @@ Run the checks against the production site build served at `/storybook/`, not on
 - [x] Portal content opens with readable contrast and the preview font at phone width in shadcn, DaisyUI Dark, and custom. Checked Alert Dialog, Context Menu, Dialog, Drawer, Dropdown Menu, Hover Card, Popover, Select, Sheet, and Tooltip.
 - [x] Accordion's “Project details” has no native gray fill or raised border. Keyboard focus remains visible, and Enter and Space toggle it.
 
+This checks rendering and interaction, not visual equivalence. See the [shadcn benchmark checklist](./shadcn-benchmark.md) for the separate parity work.
+
 ## Not covered by this sweep
 
 - [ ] Repeat the rendered checks in Firefox and Safari.

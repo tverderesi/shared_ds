@@ -1,3 +1,5 @@
+import { accordionBenchmarkExample } from './accordion-benchmark.mjs';
+
 export const shadcnComponents = {
   "shadcn/accordion": {
     "name": "shadcn/accordion",
@@ -16,7 +18,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from \"@tverderesi/tessellate/shadcn/accordion\";\n\n<Accordion type=\"single\" collapsible><AccordionItem value=\"project\"><AccordionTrigger>Project details</AccordionTrigger><AccordionContent>Includes two milestones.</AccordionContent></AccordionItem><AccordionItem value=\"archive\"><AccordionTrigger>Archive policy</AccordionTrigger><AccordionContent>Kept for one month.</AccordionContent></AccordionItem></Accordion>",
+    "example": accordionBenchmarkExample,
     "accessibility": "Give triggers descriptive labels and keep required content discoverable.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
