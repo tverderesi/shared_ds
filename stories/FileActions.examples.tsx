@@ -50,4 +50,3 @@ export const DropdownMenu: StoryObj = {
     await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
   },
 };
-
