@@ -1,0 +1,62 @@
+name: Publish Tessellate to npm
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Stable GitHub release tag; leave blank for dry run
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tessellate-npm-release
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'tverderesi/tessellate' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify release identity
+        if: inputs.release_tag != ''
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh release view "$RELEASE_TAG" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease')" = false
+          git merge-base --is-ancestor "refs/tags/$RELEASE_TAG" HEAD
+          git switch --detach "refs/tags/$RELEASE_TAG"
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const {name,version}=JSON.parse(readFileSync("package.json","utf8"));
+            if(name!=="@tverderesi/tessellate" || !/^\d+\.\d+\.\d+$/.test(version) || process.env.RELEASE_TAG!=="v"+version) {
+              console.error("Release must be v<package version> on the Tessellate repository.");
+              process.exit(1);
+            }
+          '
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm run build-site
+      - name: Pack and validate
+        run: |
+          mkdir -p packaged
+          npm pack --ignore-scripts --pack-destination packaged
+          npm publish packaged/*.tgz --dry-run --ignore-scripts --access public --registry=https://registry.npmjs.org/
+      - name: Publish matching stable GitHub release
+        if: inputs.release_tag != ''
+        run: npm publish packaged/*.tgz --ignore-scripts --access public --registry=https://registry.npmjs.org/
