@@ -4,17 +4,19 @@ Tessellate tracks the 66 entries in the [official component index](https://ui.sh
 
 A row moves to **available** only after its subpath builds and imports, and its usage is documented in Storybook and MCP. Available components are adapted from the pinned official new-york-v4 registry source recorded in the manifest. Tessellate keeps the upstream MIT notice with the distributed package. Relative ESM imports and targeted Radix modules replace upstream registry aliases. Slider also forwards its accessible name to a single thumb and lets consumers label each thumb in a range. Progress keeps the bar and assistive reported values in sync for numeric, custom-range and unknown progress. Shadcn menus and overlays suppress their transition animations for people who prefer reduced motion. No existing Tessellate exports are replaced.
 
+Follow the [component recipe](./component-recipe.md) when adding an entry. Availability here is not evidence of visual parity.
+
 ## Use an upstream-style component
 
 ```tsx
-import { Button } from "@tverderesi/tessellate/shadcn/button";
+import { StyledButton as Button } from "@tverderesi/tessellate/button";
 
 export function Save() {
   return <Button type="button" intent="outline" size="sm">Save</Button>;
 }
 ```
 
-These subpaths ship Tailwind v4 class names, not prebuilt global CSS. In your app's Tailwind input stylesheet, import the semantic-token bridge and point Tailwind at the installed components relative to that stylesheet (adjust the relative path for your project):
+The styled exports shown in the component docs ship Tailwind v4 class names, not prebuilt global CSS. In your app's Tailwind input stylesheet, import the semantic-token bridge and point Tailwind at the installed components relative to that stylesheet (adjust the relative path for your project):
 
 ```css
 @import "tailwindcss";

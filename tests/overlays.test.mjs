@@ -6,6 +6,7 @@ import * as dialog from '@tverderesi/tessellate/dialog';
 import * as dropdownMenu from '@tverderesi/tessellate/dropdown-menu';
 import * as tabs from '@tverderesi/tessellate/tabs';
 import * as styledDialog from '@tverderesi/tessellate/shadcn/dialog';
+import * as styledDropdown from '@tverderesi/tessellate/shadcn/dropdown-menu';
 import * as styledTabs from '@tverderesi/tessellate/shadcn/tabs';
 import * as radixDialog from '@radix-ui/react-dialog';
 import * as radixDropdownMenu from '@radix-ui/react-dropdown-menu';
@@ -18,12 +19,16 @@ describe('style-neutral interactive primitives', () => {
     ['tabs', tabs, radixTabs, 'Root List Trigger Content'],
   ]) {
     it(`preserves ${name} context, ref, props and component identity`, () => {
-      const styled = name === 'dialog' ? styledDialog : name === 'tabs' ? styledTabs : {};
-      const extra = name === 'dropdown-menu' ? ['DropdownMenu'] : Object.keys(styled);
+      const styled = name === 'dialog' ? styledDialog : name === 'tabs' ? styledTabs : styledDropdown;
+      const aliases = name === 'dropdown-menu'
+        ? { DropdownMenu: 'DropdownMenuRoot', DropdownMenuItem: 'DropdownMenuOption' }
+        : {};
+      const extra = Object.keys(styled).map((part) => aliases[part] ?? part);
+      if (name === 'dropdown-menu') extra.push('DropdownMenu');
       assert.deepEqual(Object.keys(publicParts).sort(), [...required.split(' '), ...extra].sort());
       if (name === 'dropdown-menu') assert.equal(typeof publicParts.DropdownMenu, 'function');
       for (const [part, implementation] of Object.entries(styled)) {
-        assert.equal(publicParts[part], implementation);
+        assert.equal(publicParts[aliases[part] ?? part], implementation);
       }
       for (const part of required.split(' ')) assert.equal(publicParts[part], upstream[part]);
     });

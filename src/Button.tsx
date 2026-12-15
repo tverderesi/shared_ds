@@ -39,3 +39,9 @@ export function Button(props: ButtonProps) {
   const { asChild: _native, className, intent, size, unstyled, type = 'button', ...native } = props;
   return <ButtonSurface {...native} type={type} {...appearance({ className, intent, size, unstyled })} />;
 }
+
+// Optional styled parts; existing flat exports keep their contracts.
+export {
+  Button as StyledButton,
+  buttonVariants,
+} from './shadcn/button.js';

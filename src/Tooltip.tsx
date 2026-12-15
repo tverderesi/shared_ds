@@ -28,3 +28,11 @@ export function Tooltip({ title, body, children, side = 'top' }: TooltipProps) {
     </Primitive.Root>
   );
 }
+
+// Optional styled parts; existing flat exports keep their contracts.
+export {
+  Tooltip as TooltipRoot,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipProvider as TooltipPrimitiveProvider,
+} from './shadcn/tooltip.js';

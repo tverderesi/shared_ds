@@ -47,3 +47,14 @@ export function Pagination({
     </nav>
   );
 }
+
+// Optional styled parts; existing flat exports keep their contracts.
+export {
+  Pagination as PaginationNav,
+  PaginationContent,
+  PaginationLink,
+  PaginationItem,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis,
+} from './shadcn/pagination.js';
