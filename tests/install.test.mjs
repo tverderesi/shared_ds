@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -107,4 +108,106 @@ test('installs a pinned local archive with npm, without dependency lifecycle scr
   assert.equal(JSON.parse(read(join(cwd, 'node_modules', name, 'package.json'))).version, '1.2.3');
   assert.match(read(join(cwd, output)), /styles\/daisyui\.css/);
   assert.equal(existsSync(join(cwd, 'package-lock.json')), true);
+});
+
+test('fresh setup dry-run pins the running CLI version without fetching or writing', (ctx) => {
+  const cwd = fixture(ctx, false);
+  const version = JSON.parse(read(new URL('../package.json', import.meta.url))).version;
+  const result = cliRun(cwd, '--style', 'custom', '--no-customize', '--dry-run');
+  success(result);
+  assert.ok(result.stdout.includes('Would install ' + name + '@' + version + ' from the configured registry'));
+  assert.doesNotMatch(result.stdout, /\u001b|Style recipe/);
+  assert.equal(existsSync(join(cwd, 'package-lock.json')), false);
+  assert.equal(existsSync(join(cwd, 'src')), false);
+});
+
+test('interactive setup keeps two prompts and supports a numbered recipe without color', {
+  skip: process.platform !== 'linux',
+  timeout: 10000,
+}, async (ctx) => {
+  const cwd = fixture(ctx);
+  const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'";
+  const child = spawn('script', ['--quiet', '--return', '--command',
+    [process.execPath, cli, 'init'].map(quote).join(' '), '/dev/null'],
+  { cwd, env: { ...process.env, TERM: 'xterm-256color', NO_COLOR: '1' } });
+  ctx.after(() => child.kill());
+  let transcript = '';
+  let stage = 0;
+  child.stdout.setEncoding('utf8');
+  child.stdout.on('data', (chunk) => {
+    transcript += chunk;
+    if (stage === 0 && transcript.includes('Recipe [1]:')) {
+      stage++;
+      child.stdin.write('2\n');
+    }
+    if (stage === 1 && transcript.includes('Include editable tokens?')) {
+      stage++;
+      child.stdin.write('y\n');
+    }
+  });
+  const code = await new Promise((resolve, reject) => {
+    child.once('error', reject);
+    child.once('close', resolve);
+  });
+  assert.equal(code, 0, transcript);
+  assert.equal(stage, 2);
+  assert.match(transcript, /Tessellate/);
+  assert.match(transcript, /Ready · DaisyUI/);
+  assert.match(transcript, /Wrote src\/design_system\/tessellate\.css/);
+  assert.doesNotMatch(transcript, /\u001b\[(?:1;95|2)m/);
+  assert.match(read(join(cwd, output)), /styles\/daisyui\.css/);
+  assert.match(read(join(cwd, output)), /--tessellate-font-sans/);
+});
+
+test('fresh setup installs its pinned release through a local npm registry', { timeout: 20000 }, async (ctx) => {
+  const cwd = fixture(ctx, false);
+  const version = JSON.parse(read(new URL('../package.json', import.meta.url))).version;
+  const archiveSource = join(cwd, 'fixture');
+  mkdirSync(join(archiveSource, 'package'), { recursive: true });
+  const pkg = { ...manifest, version };
+  json(join(archiveSource, 'package', 'package.json'), pkg);
+  const archive = join(cwd, 'fixture.tgz');
+  const pack = spawnSync(process.platform === 'win32' ? 'tar.exe' : 'tar',
+    ['-czf', archive, '-C', archiveSource, 'package/package.json'], { encoding: 'utf8' });
+  if (pack.error || pack.status !== 0) throw new Error(pack.stderr || pack.error.message);
+
+  const fetched = [];
+  const server = createServer((req, res) => {
+    fetched.push(decodeURIComponent(req.url));
+    if (decodeURIComponent(req.url) === '/' + name) {
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify({ name, 'dist-tags': { latest: '99.0.0' }, versions: {
+        [version]: { ...pkg, dist: { tarball: origin + '/fixture.tgz' } },
+        '99.0.0': { ...pkg, version: '99.0.0', dist: { tarball: origin + '/unexpected.tgz' } },
+      } }));
+    } else if (req.url === '/fixture.tgz') {
+      res.setHeader('content-type', 'application/octet-stream');
+      res.end(readFileSync(archive));
+    } else { res.statusCode = 404; res.end(); }
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  ctx.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const child = spawn(process.execPath, [cli, 'init', '--style', 'custom'], {
+    cwd, env: { ...process.env, npm_config_registry: origin, npm_config_cache: join(cwd, 'cache'), npm_config_fetch_retries: '0', NO_PROXY: '127.0.0.1' },
+  });
+  ctx.after(() => child.kill());
+  let log = '';
+  child.stdout.on('data', (chunk) => { log += chunk; });
+  child.stderr.on('data', (chunk) => { log += chunk; });
+  const code = await new Promise((resolve, reject) => {
+    child.once('error', reject);
+    child.once('close', resolve);
+  });
+  assert.equal(code, 0, log);
+  assert.ok(fetched.includes('/fixture.tgz'));
+  assert.equal(JSON.parse(read(join(cwd, 'package.json'))).dependencies[name], version);
+  assert.equal(JSON.parse(read(join(cwd, 'node_modules', name, 'package.json'))).version, version);
+  assert.ok(existsSync(join(cwd, output)));
 });

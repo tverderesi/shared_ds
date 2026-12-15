@@ -56,15 +56,23 @@ interaction come from Radix in all cases.
 
 ## Install in an app
 
-Point the installer at a pinned Tessellate tarball. Run it from your app
-directory, where `package.json` lives:
+Run the installer from your app directory (the one with `package.json`).
+If you are using a local build, point it at your pinned tarball:
 
 ```sh
 npm exec --yes --ignore-scripts --package ./vendor/tessellate.tgz -- tessellate init --from ./vendor/tessellate.tgz
 ```
 
-The setup installs the local package with dependency lifecycle scripts disabled,
-then creates `src/design_system/tessellate.css`. It asks **one** style question
+For a release that is available on your npm registry, the same setup can start
+from that release instead of a local file:
+
+```sh
+npm exec --yes --ignore-scripts --package @tverderesi/tessellate@0.19.0 -- tessellate init
+```
+
+With no tarball, the installer pins the exact version running the command, or
+keeps the app's existing version. Setup disables dependency lifecycle scripts
+and creates `src/design_system/tessellate.css`. Its numbered menu asks **one** style question
 (shadcn, DaisyUI, or custom) and **one** question about including an editable
 token template. It never asks for values individually. Import the new stylesheet
 once from your app entry point, for example `import './design_system/tessellate.css'`
@@ -92,7 +100,7 @@ accepts `--manager`. In an app where Tessellate is already installed, use
 npm ci
 npm test
 npm pack
-# In a consumer: npm install ./path/to/tverderesi-tessellate-0.14.0.tgz
+# In a consumer: npm install ./path/to/tverderesi-tessellate-0.19.0.tgz
 ```
 
 CI builds and checks the npm tarball. It does not publish to a registry.
