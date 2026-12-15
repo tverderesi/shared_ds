@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { z } from 'zod';
-import { components } from '../docs/component-catalog.mjs';
+import { componentDocumentation as components } from '../docs/component-documentation.mjs';
 
 const MAX_REQUEST_BYTES = 16 * 1024;
 const annotations = {
@@ -21,7 +21,7 @@ function createServer() {
     components: Object.values(components).map(({ name, summary, importPath }) => ({ name, summary, importPath })),
   }));
   server.registerTool('get_component', {
-    description: 'Read one component’s import path, props, style choices, example, and accessibility notes.',
+    description: 'Read one component’s import path, props, style choices, examples, do/don’t guidance, and accessibility notes.',
     inputSchema: z.object({ name: z.enum(Object.keys(components)) }).strict(), annotations,
   }, ({ name }) => result(components[name]));
   return server;

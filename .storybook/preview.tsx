@@ -1,4 +1,5 @@
 import { useGlobals } from 'storybook/preview-api';
+import { ComponentDocsPage } from './ComponentDocs';
 import { DaisyThemePreview } from './DaisyThemePreview';
 import type { Preview } from '@storybook/react-vite';
 import { TooltipProvider } from '../src/Tooltip';
@@ -18,6 +19,7 @@ const appThemes = [
 ];
 
 const preview: Preview = {
+  tags: ['autodocs'],
   globalTypes: {
     appTheme: {
       description: 'App theme for the canvas',
@@ -34,7 +36,8 @@ const preview: Preview = {
   },
   initialGlobals: { recipe: 'shadcn', daisyTheme: 'light', appTheme: 'default' },
   parameters: {
-    options: { storySort: { order: ['Overview', 'Components'] } },
+    docs: { page: ComponentDocsPage },
+    options: { storySort: { order: ['Overview', 'Component reference', 'Components'] } },
   },
   decorators: [
     (Story, { viewMode, title }) => {
