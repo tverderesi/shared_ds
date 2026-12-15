@@ -32,3 +32,12 @@
   --ds-menu-radius: var(--radius, .5rem);
   --ds-menu-destructive: var(--destructive, #b42318);
 }
+
+:root {
+  --ds-button-danger: var(--destructive, #b42318);
+  --ds-button-on-danger: var(--destructive-foreground, #fff);
+  --ds-button-outline-foreground: var(--foreground, CanvasText);
+  --ds-button-outline-border: var(--border, ButtonBorder);
+  --ds-button-soft-hover: var(--accent, ButtonFace);
+  --ds-button-soft-hover-foreground: var(--accent-foreground, ButtonText);
+}

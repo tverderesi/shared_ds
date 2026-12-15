@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
