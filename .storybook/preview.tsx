@@ -41,7 +41,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story, { viewMode, title }) => {
-      const [globals, updateGlobals] = useGlobals();
+      const [globals] = useGlobals();
       const appTheme = appThemes.find((theme) => theme.value === globals.appTheme)?.value;
       const hasAppTheme = appTheme !== undefined && appTheme !== 'default';
       return (
@@ -53,7 +53,7 @@ const preview: Preview = {
               <style>{daisyui}</style>
               <DaisyThemePreview
                 theme={globals.daisyTheme}
-                onThemeChange={viewMode === 'story' && !hasAppTheme ? (daisyTheme) => updateGlobals({ daisyTheme }) : undefined}
+                paintCanvas={viewMode === 'story' && !hasAppTheme}
               />
             </>
           )}
