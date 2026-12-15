@@ -32,6 +32,10 @@
   font-family: system-ui, sans-serif;
   max-width: 32rem;
 }
+.tessellate-shadcn-preview[data-layout="benchmark"] {
+  max-width: none;
+  padding: 0;
+}
 .tessellate-shadcn-preview * { box-sizing: border-box; }
 :root:has(.tessellate-shadcn-preview[data-recipe="daisyui"]) {
   --background: var(--color-base-100, #fff);
