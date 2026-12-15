@@ -8,6 +8,7 @@ import test from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import endpoint from '../api/mcp.mjs';
+import { componentDocumentation } from '../docs/component-documentation.mjs';
 
 async function listen() {
   const requests = [];
@@ -77,6 +78,8 @@ test('official MCP client initializes over HTTP and reads only known component d
     assert.deepEqual(listing.structuredContent.components.map(({ name }) => name), Object.keys(expectedPaths));
     for (const [name, path] of Object.entries(expectedPaths)) {
       const reply = await client.callTool({ name: 'get_component', arguments: { name } });
+      assert.deepEqual(reply.structuredContent, componentDocumentation[name]);
+      assert.deepEqual(JSON.parse(reply.content[0].text), componentDocumentation[name]);
       assert.equal(reply.structuredContent.importPath, '@tverderesi/tessellate/' + path);
       assert.ok(reply.structuredContent.example.includes('/' + path));
       if (name === 'button' || name === 'tooltip') {
