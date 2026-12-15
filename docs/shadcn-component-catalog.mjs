@@ -89,6 +89,26 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/aspect-ratio"
   },
+  "shadcn/attachment": {
+    "name": "shadcn/attachment",
+    "summary": "Present a file with a title, metadata, and actions.",
+    "importPath": "@tverderesi/tessellate/shadcn/attachment",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "AttachmentMedia.variant",
+        "type": "icon | image",
+        "default": null
+      }
+    ],
+    "example": "import { Attachment, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction } from \"@tverderesi/tessellate/shadcn/attachment\";\n\n<Attachment><AttachmentMedia><span aria-hidden=\"true\">PDF</span></AttachmentMedia><AttachmentContent><AttachmentTitle>Field notes</AttachmentTitle><AttachmentDescription>PDF \u00b7 250 KB</AttachmentDescription></AttachmentContent><AttachmentActions><AttachmentAction aria-label=\"Remove field notes\">Remove</AttachmentAction></AttachmentActions></Attachment>",
+    "accessibility": "Give file actions distinctive names; decorative file icons should be hidden from assistive technology.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/attachment"
+  },
   "shadcn/avatar": {
     "name": "shadcn/avatar",
     "summary": "Show a person or identity image with initials as fallback.",
@@ -154,6 +174,26 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/breadcrumb"
   },
+  "shadcn/bubble": {
+    "name": "shadcn/bubble",
+    "summary": "Show related short messages in visual bubbles.",
+    "importPath": "@tverderesi/tessellate/shadcn/bubble",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "variant",
+        "type": "default | secondary | muted | tinted | outline | ghost | destructive",
+        "default": null
+      }
+    ],
+    "example": "import { BubbleGroup, Bubble, BubbleContent } from \"@tverderesi/tessellate/shadcn/bubble\";\n\n<BubbleGroup><Bubble><BubbleContent>Can we review the draft?</BubbleContent></Bubble><Bubble variant=\"muted\"><BubbleContent>Yes, this afternoon.</BubbleContent></Bubble></BubbleGroup>",
+    "accessibility": "Do not rely on the background color to identify the speaker. Group each message with its author in your chat view.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/bubble"
+  },
   "shadcn/button": {
     "name": "shadcn/button",
     "summary": "Render a native action or compose an existing link/control.",
@@ -217,6 +257,31 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/card"
+  },
+  "shadcn/carousel": {
+    "name": "shadcn/carousel",
+    "summary": "Browse a collection one slide at a time.",
+    "importPath": "@tverderesi/tessellate/shadcn/carousel",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "orientation",
+        "type": "horizontal | vertical",
+        "default": null
+      },
+      {
+        "name": "opts.loop",
+        "type": "boolean",
+        "default": null
+      }
+    ],
+    "example": "import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from \"@tverderesi/tessellate/shadcn/carousel\";\n\n<Carousel className=\"mx-auto w-60\" aria-label=\"Sample covers\"><CarouselContent>{[\"Gallery\", \"Archive\", \"Workshop\"].map((title) => <CarouselItem key={title}><div className=\"rounded-md border p-6\">{title}</div></CarouselItem>)}</CarouselContent><CarouselPrevious className=\"left-2\" /><CarouselNext className=\"right-2\" /></Carousel>",
+    "accessibility": "Name the carousel, keep previous and next reachable, and never depend only on swiping.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/carousel"
   },
   "shadcn/checkbox": {
     "name": "shadcn/checkbox",
@@ -363,6 +428,31 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/direction"
   },
+  "shadcn/drawer": {
+    "name": "shadcn/drawer",
+    "summary": "Open a labelled drawer from an edge.",
+    "importPath": "@tverderesi/tessellate/shadcn/drawer",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "direction",
+        "type": "top | right | bottom | left",
+        "default": null
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "default": null
+      }
+    ],
+    "example": "import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose } from \"@tverderesi/tessellate/shadcn/drawer\";\n\n<Drawer><DrawerTrigger>Open preview drawer</DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Preview drawer</DrawerTitle><DrawerDescription>Details for the fictional sample.</DrawerDescription></DrawerHeader><DrawerClose className=\"m-4\">Close preview</DrawerClose></DrawerContent></Drawer>",
+    "accessibility": "Always supply a title and close action. Keep every gesture available through another control.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/drawer"
+  },
   "shadcn/dropdown-menu": {
     "name": "shadcn/dropdown-menu",
     "summary": "Offer a keyboard-operable menu anchored to an existing control.",
@@ -503,6 +593,31 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/input-group"
   },
+  "shadcn/input-otp": {
+    "name": "shadcn/input-otp",
+    "summary": "Enter a one-time code as one labelled field.",
+    "importPath": "@tverderesi/tessellate/shadcn/input-otp",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "maxLength",
+        "type": "number",
+        "default": null
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": null
+      }
+    ],
+    "example": "import { InputOTP, InputOTPGroup, InputOTPSlot } from \"@tverderesi/tessellate/shadcn/input-otp\";\n\n<InputOTP aria-label=\"Verification code\" maxLength={6}><InputOTPGroup>{Array.from({length: 6}, (_, index) => <InputOTPSlot key={index} index={index} />)}</InputOTPGroup></InputOTP>",
+    "accessibility": "Give the single input a name and allow pasting the whole code. Do not force users to tab through six fields.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/input-otp"
+  },
   "shadcn/item": {
     "name": "shadcn/item",
     "summary": "Present a reusable list item or action summary.",
@@ -567,6 +682,31 @@ export const shadcnComponents = {
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/label"
   },
+  "shadcn/marker": {
+    "name": "shadcn/marker",
+    "summary": "Highlight short inline markers.",
+    "importPath": "@tverderesi/tessellate/shadcn/marker",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "asChild",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "default": null
+      }
+    ],
+    "example": "import { Marker, MarkerContent } from \"@tverderesi/tessellate/shadcn/marker\";\n\n<div className=\"flex items-center gap-2\"><Marker><MarkerContent>New</MarkerContent></Marker><Marker><MarkerContent>Review</MarkerContent></Marker></div>",
+    "accessibility": "Use text or another noncolor cue to make status clear.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/marker"
+  },
   "shadcn/menubar": {
     "name": "shadcn/menubar",
     "summary": "Present a desktop-style row of application menus.",
@@ -591,6 +731,26 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/menubar"
+  },
+  "shadcn/message": {
+    "name": "shadcn/message",
+    "summary": "Present messages with author, body, and supporting details.",
+    "importPath": "@tverderesi/tessellate/shadcn/message",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "align",
+        "type": "start | end",
+        "default": null
+      }
+    ],
+    "example": "import { MessageGroup, Message, MessageAvatar, MessageHeader, MessageContent, MessageFooter } from \"@tverderesi/tessellate/shadcn/message\";\n\n<MessageGroup><Message><MessageAvatar aria-hidden=\"true\">AD</MessageAvatar><MessageContent><MessageHeader>Ada</MessageHeader><p>The draft is ready.</p><MessageFooter>10:15</MessageFooter></MessageContent></Message></MessageGroup>",
+    "accessibility": "Render each author in text; app state owns ordering and announcements.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/message"
   },
   "shadcn/native-select": {
     "name": "shadcn/native-select",
@@ -741,6 +901,31 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/radio-group"
+  },
+  "shadcn/resizable": {
+    "name": "shadcn/resizable",
+    "summary": "Allow two adjacent panes to change size.",
+    "importPath": "@tverderesi/tessellate/shadcn/resizable",
+    "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
+    "props": [
+      {
+        "name": "ResizablePanel.minSize",
+        "type": "string | number",
+        "default": null
+      },
+      {
+        "name": "ResizableHandle.withHandle",
+        "type": "boolean",
+        "default": null
+      }
+    ],
+    "example": "import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from \"@tverderesi/tessellate/shadcn/resizable\";\n\n<ResizablePanelGroup className=\"min-h-28 rounded-md border\" orientation=\"horizontal\"><ResizablePanel defaultSize=\"45%\" minSize=\"20%\" className=\"p-3\">Sidebar</ResizablePanel><ResizableHandle aria-label=\"Resize sidebar\" withHandle /><ResizablePanel defaultSize=\"55%\" className=\"p-3\">Details</ResizablePanel></ResizablePanelGroup>",
+    "accessibility": "Label the keyboard-operable separator and provide practical minimum sizes.",
+    "styles": {
+      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+    },
+    "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
+    "upstream": "https://ui.shadcn.com/docs/components/resizable"
   },
   "shadcn/scroll-area": {
     "name": "shadcn/scroll-area",
