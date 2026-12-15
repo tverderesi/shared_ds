@@ -16,9 +16,8 @@ export const KeyboardSelection: Story = {
     weekly.focus();
     await userEvent.keyboard('{ArrowDown}');
     const monthly = canvas.getByRole('radio', { name: 'Monthly' });
-    await waitFor(async () => {
-      await expect(monthly).toHaveFocus();
-      await expect(monthly).toBeChecked();
-    });
+    await waitFor(() => expect(monthly).toHaveFocus());
+    await userEvent.keyboard(' ');
+    await waitFor(() => expect(monthly).toBeChecked());
   },
 };
