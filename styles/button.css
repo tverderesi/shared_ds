@@ -33,3 +33,67 @@
   .ds-button:focus-visible { outline-color: Highlight; }
   .ds-button:disabled { color: GrayText; opacity: 1; }
 }
+
+/* The shadcn variant/size vocabulary is independent of the selected recipe. */
+.ds-button[data-variant] {
+  --button-bg: var(--ds-button-background, ButtonFace);
+  --button-fg: var(--ds-button-foreground, ButtonText);
+  --button-border: var(--ds-button-border, ButtonBorder);
+  --button-hover-bg: var(--ds-button-hover, Highlight);
+  --button-hover-fg: var(--ds-button-hover-foreground, HighlightText);
+  min-height: var(--ds-button-size, var(--ds-button-size-default, 2.25rem));
+  padding-inline: var(--ds-button-inline-padding, 1rem);
+  border-color: var(--button-border);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  white-space: nowrap;
+  font-weight: 550;
+}
+.ds-button[data-variant]:hover:not(:disabled) {
+  background: var(--button-hover-bg);
+  color: var(--button-hover-fg);
+}
+.ds-button[data-variant='secondary'] {
+  --button-bg: var(--ds-button-secondary-background, Canvas);
+  --button-fg: var(--ds-button-secondary-foreground, CanvasText);
+  --button-border: var(--ds-button-secondary-border, ButtonBorder);
+  --button-hover-bg: var(--ds-button-secondary-hover, ButtonFace);
+  --button-hover-fg: var(--ds-button-secondary-hover-foreground, ButtonText);
+}
+.ds-button[data-variant='destructive'] {
+  --button-bg: var(--ds-button-danger, #b42318);
+  --button-fg: var(--ds-button-on-danger, #fff);
+  --button-border: transparent;
+  --button-hover-bg: color-mix(in srgb, var(--button-bg) 90%, CanvasText);
+  --button-hover-fg: var(--button-fg);
+}
+.ds-button:is([data-variant='outline'], [data-variant='ghost'], [data-variant='link']) {
+  --button-bg: transparent;
+  --button-fg: var(--ds-button-outline-foreground, CanvasText);
+  --button-border: var(--ds-button-outline-border, ButtonBorder);
+  --button-hover-bg: var(--ds-button-soft-hover, ButtonFace);
+  --button-hover-fg: var(--ds-button-soft-hover-foreground, ButtonText);
+}
+.ds-button:is([data-variant='ghost'], [data-variant='link']) { --button-border: transparent; }
+.ds-button[data-variant='link'] {
+  --button-hover-bg: transparent;
+  --button-hover-fg: var(--button-fg);
+  text-underline-offset: .2em;
+}
+.ds-button[data-variant='link']:hover:not(:disabled) { text-decoration: underline; }
+.ds-button:is([data-size='xs'], [data-size='icon-xs']) {
+  --ds-button-size: var(--ds-button-size-xs, 1.5rem);
+  --ds-button-inline-padding: .5rem;
+  font-size: .75rem;
+}
+.ds-button:is([data-size='sm'], [data-size='icon-sm']) {
+  --ds-button-size: var(--ds-button-size-sm, 2rem);
+  --ds-button-inline-padding: .75rem;
+}
+.ds-button:is([data-size='lg'], [data-size='icon-lg']) {
+  --ds-button-size: var(--ds-button-size-lg, 2.5rem);
+  --ds-button-inline-padding: 1.5rem;
+}
+.ds-button[data-size^='icon'] { width: var(--ds-button-size, var(--ds-button-size-default, 2.25rem)); padding: 0; }
+.ds-button[data-variant] svg { width: 1rem; height: 1rem; flex-shrink: 0; pointer-events: none; }
+.ds-button:is([data-size='xs'], [data-size='icon-xs']) svg { width: .75rem; height: .75rem; }

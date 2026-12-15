@@ -32,3 +32,17 @@
   --ds-menu-radius: var(--radius-box, .5rem);
   --ds-menu-destructive: var(--color-error, #b42318);
 }
+
+/* DaisyUI v5 semantic roles and field scale; no theme is activated here. */
+:root {
+  --ds-button-danger: var(--color-error, #b42318);
+  --ds-button-on-danger: var(--color-error-content, #fff);
+  --ds-button-outline-foreground: var(--color-base-content, CanvasText);
+  --ds-button-outline-border: var(--color-base-content, ButtonBorder);
+  --ds-button-soft-hover: var(--color-base-200, ButtonFace);
+  --ds-button-soft-hover-foreground: var(--color-base-content, ButtonText);
+  --ds-button-size-default: calc(var(--size-field, .25rem) * 10);
+  --ds-button-size-xs: calc(var(--size-field, .25rem) * 6);
+  --ds-button-size-sm: calc(var(--size-field, .25rem) * 8);
+  --ds-button-size-lg: calc(var(--size-field, .25rem) * 12);
+}
