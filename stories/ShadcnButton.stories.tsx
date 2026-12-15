@@ -8,7 +8,7 @@ import { NativeSemantics as NativeSemanticsExample } from './ButtonComposition.e
 const variants = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'] as const;
 const sizes = ['xs', 'sm', 'default', 'lg', 'icon-xs', 'icon-sm', 'icon', 'icon-lg'] as const;
 const meta = {
-  title: 'shadcn/ui/Button',
+  title: 'Components/Button',
   id: 'shadcn-ui-button',
   component: Button,
   decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>],

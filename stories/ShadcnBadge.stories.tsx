@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '../src/shadcn/badge.js';
 import { ShadcnPreview } from './ShadcnPreview';
 
-const meta = { title: 'shadcn/ui/Badge', id: 'shadcn-ui-badge', component: Badge, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Badge>;
+const meta = { title: 'Components/Badge', id: 'shadcn-ui-badge', component: Badge, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Badge>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = { render: () => (<Badge intent="secondary">In review</Badge>) };

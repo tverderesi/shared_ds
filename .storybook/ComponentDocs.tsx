@@ -1,5 +1,5 @@
 import { Controls, Description, Primary, Source, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
-import { componentDocumentation, docsForStory } from '../docs/component-documentation.mjs';
+import { componentDocumentation, componentDisplayName, docsForStory } from '../docs/component-documentation.mjs';
 
 type RecordDoc = {
   name: string;
@@ -53,7 +53,7 @@ function UsageDetails({ doc }: { doc: RecordDoc }) {
 function Usage({ doc }: { doc: RecordDoc }) {
   return (
     <section aria-labelledby={anchor(doc.name)}>
-      <h2 id={anchor(doc.name)}>{doc.name}</h2>
+      <h2 id={anchor(doc.name)}>{componentDisplayName(doc.name)}</h2>
       <UsageDetails doc={doc} />
       {doc.patterns?.map((pattern) => (
         <details key={pattern.name}>
@@ -81,22 +81,20 @@ export function ComponentDocsPage() {
 }
 
 export function AllComponentDocs() {
-  const native = records.filter((doc) => !doc.name.includes('/'));
-  const upstream = records.filter((doc) => doc.name.startsWith('shadcn/'));
-  const groups = [{ label: 'Tessellate', entries: native }, { label: 'shadcn/ui', entries: upstream }];
+  const sorted = [...records].sort((a, b) =>
+    componentDisplayName(a.name).localeCompare(componentDisplayName(b.name), 'en'),
+  );
   return (
     <>
       <nav aria-label="Component reference">
-        {groups.map(({ label, entries }) => (
-          <p key={label}>
-            <strong>{label}: </strong>
-            {entries.map((doc, index) => (
-              <span key={doc.name}>{index > 0 ? ' · ' : ''}<a href={'#' + anchor(doc.name)}>{doc.name}</a></span>
-            ))}
-          </p>
-        ))}
+        <p>{sorted.map((doc, index) => (
+          <span key={doc.name}>
+            {index > 0 ? ' · ' : ''}
+            <a href={'#' + anchor(doc.name)}>{componentDisplayName(doc.name)}</a>
+          </span>
+        ))}</p>
       </nav>
-      {[...native, ...upstream].map((doc) => <Usage key={doc.name} doc={doc} />)}
+      {sorted.map((doc) => <Usage key={doc.name} doc={doc} />)}
     </>
   );
 }

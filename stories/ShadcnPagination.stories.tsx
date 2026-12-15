@@ -3,7 +3,7 @@ import { Pagination, PaginationContent, PaginationItem, PaginationLink } from '.
 import { ShadcnPreview } from './ShadcnPreview';
 import { ControlledPagination as ControlledPageChangesExample } from './ControlledPagination.examples';
 
-const meta = { title: 'shadcn/ui/Pagination', id: 'shadcn-ui-pagination', component: Pagination, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Pagination>;
+const meta = { title: 'Components/Pagination', id: 'shadcn-ui-pagination', component: Pagination, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Pagination>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = { render: () => (<Pagination aria-label="Documents pages"><PaginationContent><PaginationItem><PaginationLink href="#page-1" isActive>1</PaginationLink></PaginationItem><PaginationItem><PaginationLink href="#page-2">2</PaginationLink></PaginationItem></PaginationContent></Pagination>) };

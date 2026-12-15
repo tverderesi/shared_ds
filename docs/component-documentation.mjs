@@ -31,10 +31,16 @@ export const componentDocumentation = Object.fromEntries(
     }),
 );
 
+export function componentDisplayName(name) {
+  return name.replace(/^shadcn\//, '').split('-').map((word) =>
+    word === 'otp' ? 'OTP' : word[0].toUpperCase() + word.slice(1),
+  ).join(' ');
+}
+
 export function docsForStory(title) {
-  const prefix = title.startsWith('shadcn/ui/') ? 'shadcn/ui/' : 'Components/';
+  const prefix = 'Components/';
   if (!title.startsWith(prefix)) return [];
   const slug = title.slice(prefix.length).toLowerCase().replaceAll(' ', '-');
-  const key = prefix === 'shadcn/ui/' ? 'shadcn/' + slug : slug;
+  const key = Object.hasOwn(componentDocumentation, 'shadcn/' + slug) ? 'shadcn/' + slug : slug;
   return Object.hasOwn(componentDocumentation, key) ? [componentDocumentation[key]] : [];
 }
