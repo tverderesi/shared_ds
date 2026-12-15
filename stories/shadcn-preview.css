@@ -25,6 +25,26 @@
   --input: #969696;
   --ring: #555;
 }
+/* Radix and Vaul render popovers and overlays outside the story wrapper.
+   Give those portals the same baseline as the in-canvas example, without
+   overriding a component's own foreground utility. */
+@layer base {
+  :root:has(.tessellate-shadcn-preview) body > :where(
+    [data-slot],
+    [data-radix-popper-content-wrapper],
+    :has(> [data-slot="select-content"])
+  ) {
+    color: var(--foreground);
+    font-family: system-ui, sans-serif;
+  }
+  :root:has(.tessellate-shadcn-preview) body > :where(
+    [data-slot],
+    [data-radix-popper-content-wrapper],
+    :has(> [data-slot="select-content"])
+  ) :where(button, input, select, textarea) {
+    font-family: inherit;
+  }
+}
 .tessellate-shadcn-preview {
   background: var(--background);
   color: var(--foreground);
@@ -36,6 +56,14 @@
 @layer base {
   :where(.tessellate-shadcn-preview) :where(button, input, select, textarea) {
     font-family: inherit;
+  }
+  /* The bare shadcn Accordion trigger expects Tailwind's base button reset.
+     Keep the reset local: unrelated examples still get their native controls. */
+  :where(.tessellate-shadcn-preview) :where([data-slot="accordion-trigger"]) {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
   }
 }
 :root:has(.tessellate-shadcn-preview[data-recipe="daisyui"]) {
