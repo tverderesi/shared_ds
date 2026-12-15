@@ -490,7 +490,8 @@
     "prepack": "npm run build",
     "storybook": "storybook dev --port 6006",
     "build-storybook": "storybook build",
-    "build-site": "npm run build-storybook && node scripts/build-site.mjs"
+    "build-site": "npm run build-storybook && node scripts/build-site.mjs",
+    "test:storybook": "node --test tests/browser/*.test.mjs"
   },
   "peerDependencies": {
     "@ui-sdk/core": "0.1.0-beta.24",
@@ -546,7 +547,9 @@
     "@types/react-dom": "^19.0.0",
     "@ui-sdk/core": "0.1.0-beta.24",
     "@ui-sdk/react": "0.1.0-beta.24",
+    "axe-core": "4.14.1",
     "daisyui": "5.8.3",
+    "playwright": "1.62.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "storybook": "^11.0.5",
