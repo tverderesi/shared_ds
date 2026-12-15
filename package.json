@@ -106,6 +106,162 @@
       "import": "./dist/Textarea.js"
     },
     "./styles/shadcn-upstream.css": "./styles/shadcn-upstream.css",
+    "./accordion": {
+      "types": "./dist/shadcn/accordion.d.ts",
+      "import": "./dist/shadcn/accordion.js"
+    },
+    "./alert": {
+      "types": "./dist/shadcn/alert.d.ts",
+      "import": "./dist/shadcn/alert.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/shadcn/alert-dialog.d.ts",
+      "import": "./dist/shadcn/alert-dialog.js"
+    },
+    "./aspect-ratio": {
+      "types": "./dist/shadcn/aspect-ratio.d.ts",
+      "import": "./dist/shadcn/aspect-ratio.js"
+    },
+    "./attachment": {
+      "types": "./dist/shadcn/attachment.d.ts",
+      "import": "./dist/shadcn/attachment.js"
+    },
+    "./avatar": {
+      "types": "./dist/shadcn/avatar.d.ts",
+      "import": "./dist/shadcn/avatar.js"
+    },
+    "./badge": {
+      "types": "./dist/shadcn/badge.d.ts",
+      "import": "./dist/shadcn/badge.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/shadcn/breadcrumb.d.ts",
+      "import": "./dist/shadcn/breadcrumb.js"
+    },
+    "./bubble": {
+      "types": "./dist/shadcn/bubble.d.ts",
+      "import": "./dist/shadcn/bubble.js"
+    },
+    "./button-group": {
+      "types": "./dist/shadcn/button-group.d.ts",
+      "import": "./dist/shadcn/button-group.js"
+    },
+    "./card": {
+      "types": "./dist/shadcn/card.d.ts",
+      "import": "./dist/shadcn/card.js"
+    },
+    "./carousel": {
+      "types": "./dist/shadcn/carousel.d.ts",
+      "import": "./dist/shadcn/carousel.js"
+    },
+    "./collapsible": {
+      "types": "./dist/shadcn/collapsible.d.ts",
+      "import": "./dist/shadcn/collapsible.js"
+    },
+    "./context-menu": {
+      "types": "./dist/shadcn/context-menu.d.ts",
+      "import": "./dist/shadcn/context-menu.js"
+    },
+    "./direction": {
+      "types": "./dist/shadcn/direction.d.ts",
+      "import": "./dist/shadcn/direction.js"
+    },
+    "./drawer": {
+      "types": "./dist/shadcn/drawer.d.ts",
+      "import": "./dist/shadcn/drawer.js"
+    },
+    "./empty": {
+      "types": "./dist/shadcn/empty.d.ts",
+      "import": "./dist/shadcn/empty.js"
+    },
+    "./hover-card": {
+      "types": "./dist/shadcn/hover-card.d.ts",
+      "import": "./dist/shadcn/hover-card.js"
+    },
+    "./input-group": {
+      "types": "./dist/shadcn/input-group.d.ts",
+      "import": "./dist/shadcn/input-group.js"
+    },
+    "./input-otp": {
+      "types": "./dist/shadcn/input-otp.d.ts",
+      "import": "./dist/shadcn/input-otp.js"
+    },
+    "./item": {
+      "types": "./dist/shadcn/item.d.ts",
+      "import": "./dist/shadcn/item.js"
+    },
+    "./kbd": {
+      "types": "./dist/shadcn/kbd.d.ts",
+      "import": "./dist/shadcn/kbd.js"
+    },
+    "./marker": {
+      "types": "./dist/shadcn/marker.d.ts",
+      "import": "./dist/shadcn/marker.js"
+    },
+    "./menubar": {
+      "types": "./dist/shadcn/menubar.d.ts",
+      "import": "./dist/shadcn/menubar.js"
+    },
+    "./message": {
+      "types": "./dist/shadcn/message.d.ts",
+      "import": "./dist/shadcn/message.js"
+    },
+    "./native-select": {
+      "types": "./dist/shadcn/native-select.d.ts",
+      "import": "./dist/shadcn/native-select.js"
+    },
+    "./navigation-menu": {
+      "types": "./dist/shadcn/navigation-menu.d.ts",
+      "import": "./dist/shadcn/navigation-menu.js"
+    },
+    "./popover": {
+      "types": "./dist/shadcn/popover.d.ts",
+      "import": "./dist/shadcn/popover.js"
+    },
+    "./radio-group": {
+      "types": "./dist/shadcn/radio-group.d.ts",
+      "import": "./dist/shadcn/radio-group.js"
+    },
+    "./resizable": {
+      "types": "./dist/shadcn/resizable.d.ts",
+      "import": "./dist/shadcn/resizable.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/shadcn/scroll-area.d.ts",
+      "import": "./dist/shadcn/scroll-area.js"
+    },
+    "./separator": {
+      "types": "./dist/shadcn/separator.d.ts",
+      "import": "./dist/shadcn/separator.js"
+    },
+    "./sheet": {
+      "types": "./dist/shadcn/sheet.d.ts",
+      "import": "./dist/shadcn/sheet.js"
+    },
+    "./skeleton": {
+      "types": "./dist/shadcn/skeleton.d.ts",
+      "import": "./dist/shadcn/skeleton.js"
+    },
+    "./slider": {
+      "types": "./dist/shadcn/slider.d.ts",
+      "import": "./dist/shadcn/slider.js"
+    },
+    "./switch": {
+      "types": "./dist/shadcn/switch.d.ts",
+      "import": "./dist/shadcn/switch.js"
+    },
+    "./table": {
+      "types": "./dist/shadcn/table.d.ts",
+      "import": "./dist/shadcn/table.js"
+    },
+    "./toggle": {
+      "types": "./dist/shadcn/toggle.d.ts",
+      "import": "./dist/shadcn/toggle.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/shadcn/toggle-group.d.ts",
+      "import": "./dist/shadcn/toggle-group.js"
+    },
     "./shadcn/accordion": {
       "types": "./dist/shadcn/accordion.d.ts",
       "import": "./dist/shadcn/accordion.js"
