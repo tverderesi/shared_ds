@@ -29,7 +29,7 @@ function CommandDemo() {
   );
 }
 
-const meta = { title: 'Components/Command', id: 'shadcn-ui-command', component: Command, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Command>;
+const meta = { title: 'Components/Command', id: 'components-command', component: Command, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Command>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

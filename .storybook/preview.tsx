@@ -1,5 +1,6 @@
 import { useGlobals } from 'storybook/preview-api';
 import { ComponentDocsPage } from './ComponentDocs';
+import { usesShadcnPreview } from '../docs/component-documentation.mjs';
 import { DaisyThemePreview } from './DaisyThemePreview';
 import type { Preview } from '@storybook/react-vite';
 import { TooltipProvider } from '../src/Tooltip';
@@ -40,7 +41,7 @@ const preview: Preview = {
     docs: { page: ComponentDocsPage },
   },
   decorators: [
-    (Story, { viewMode, title, id }) => {
+    (Story, { viewMode, title }) => {
       const [globals] = useGlobals();
       const appTheme = appThemes.find((theme) => theme.value === globals.appTheme)?.value;
       const hasAppTheme = appTheme !== undefined && appTheme !== 'default';
@@ -71,7 +72,7 @@ const preview: Preview = {
               --ds-button-hover-foreground: #183120;
             }
           `}</style>}
-          {title.startsWith('Components/') && !id.startsWith('shadcn-ui-') ? (
+          {title.startsWith('Components/') && !usesShadcnPreview(title) ? (
             <div data-storybook-preview-surface className="ds-canvas-example" data-recipe={String(globals.recipe)}>
               <Story />
             </div>

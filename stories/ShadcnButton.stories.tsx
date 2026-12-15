@@ -9,7 +9,7 @@ const variants = ['default', 'secondary', 'outline', 'ghost', 'destructive', 'li
 const sizes = ['xs', 'sm', 'default', 'lg', 'icon-xs', 'icon-sm', 'icon', 'icon-lg'] as const;
 const meta = {
   title: 'Components/Button',
-  id: 'shadcn-ui-button',
+  id: 'components-button',
   component: Button,
   decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>],
   tags: ['autodocs'],
