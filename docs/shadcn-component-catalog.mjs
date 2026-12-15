@@ -41,10 +41,12 @@ export const shadcnComponents = {
     "example": "import { Alert, AlertTitle, AlertDescription } from \"@tverderesi/tessellate/alert\";\n\n<Alert><AlertTitle>Changes saved</AlertTitle><AlertDescription>Your draft is up to date.</AlertDescription></Alert>",
     "accessibility": "Reserve alert announcements for significant content; do not rely on the destructive color alone.",
     "styles": {
-      "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
+      "shadcn": "The standard Alert is flat. Use className=\"shadow-sm\" for a raised placement.",
+      "daisyui": "The default shadow follows the active theme’s depth.",
+      "custom": "Set --ds-alert-shadow for app-owned elevation or override with a shadow utility."
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
-    "upstream": "https://ui.shadcn.com/docs/components/alert"
+    "upstream": "https://ui.shadcn.com/docs/components/radix/alert"
   },
   "shadcn/alert-dialog": {
     "name": "shadcn/alert-dialog",
