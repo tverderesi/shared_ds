@@ -12,9 +12,9 @@ const usage = `Usage: tessellate init [--from ./vendor/package.tgz] [--style sha
                        [--customize|--no-customize] [--dir src/design_system]
                        [--manager npm|pnpm] [--dry-run]
 
-Run from the React app directory. A local tarball is required on first install;
-already-installed apps can omit --from. The installer writes tessellate.css
-and prints the import to add to your app. It never replaces an existing file.
+Run from the React app directory. Init installs the exact release running this
+command, unless Tessellate is already installed. --from selects a local tarball
+instead. Init writes a CSS recipe and never replaces an existing file.
 Use --style in noninteractive runs. --dry-run does not install or write.`;
 
 function parse(args) {
@@ -107,12 +107,17 @@ function dependencyPath(root, appManifest) {
   }
 }
 
-function invokeManager(root, manager, source) {
-  const sourceArgument = relative(root, source).split(sep).join('/');
-  const local = isAbsolute(sourceArgument) || sourceArgument.startsWith('../') ? sourceArgument : `./${sourceArgument}`;
+function installArgument(root, release) {
+  if (!release.source) return name + '@' + release.version;
+  const sourceArgument = relative(root, release.source).split(sep).join('/');
+  return isAbsolute(sourceArgument) || sourceArgument.startsWith('../') ? sourceArgument : './' + sourceArgument;
+}
+
+function invokeManager(root, manager, release) {
+  const dependency = installArgument(root, release);
   const args = manager === 'pnpm'
-    ? ['add', '--save-exact', '--ignore-scripts', '--', local]
-    : ['install', '--save-exact', '--ignore-scripts', '--no-audit', '--no-fund', '--', local];
+    ? ['add', '--save-exact', '--ignore-scripts', '--', dependency]
+    : ['install', '--save-exact', '--ignore-scripts', '--no-audit', '--no-fund', '--', dependency];
   const invokingPath = process.env.npm_execpath;
   const knownCli = manager === 'npm' ? /npm-cli\.js$/ : /(?:^|[\\/])pnpm\.(?:c?js|mjs)$/;
   const fallbackNpm = join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
@@ -122,7 +127,7 @@ function invokeManager(root, manager, source) {
   const execution = spawnSync(cli ? process.execPath : manager, cli ? [cli, ...args] : args, {
     cwd: root, stdio: 'inherit', windowsHide: true,
   });
-  if (execution.error || execution.status !== 0) throw new Error(`${manager} could not install the tarball. No CSS was written.`);
+  if (execution.error || execution.status !== 0) throw new Error(`${manager} could not install ${name}@${release.version}. No CSS was written.`);
 }
 
 const starter = {
@@ -185,19 +190,55 @@ function stylesheet(style, customize) {
   return lines.join('\n') + '\n';
 }
 
-async function choices(options) {
-  const interactive = process.stdin.isTTY && process.stdout.isTTY;
-  if (!interactive && !options.style) throw new Error('Pass --style in noninteractive mode.');
-  const io = interactive && (!options.style || options.customize === undefined)
+const styleNames = { shadcn: 'shadcn', daisyui: 'DaisyUI', custom: 'Custom' };
+const styleHelp = {
+  shadcn: 'Use your shadcn theme tokens',
+  daisyui: 'Follow the active DaisyUI palette',
+  custom: 'Start from neutral styles and bring your own tokens',
+};
+
+function terminal() {
+  const interactive = Boolean(process.stdin.isTTY && process.stdout.isTTY);
+  const decorative = interactive && process.env.TERM !== 'dumb';
+  const color = decorative && !Object.hasOwn(process.env, 'NO_COLOR');
+  const accent = (value) => color ? '\u001b[1;95m' + value + '\u001b[0m' : value;
+  const muted = (value) => color ? '\u001b[2m' + value + '\u001b[0m' : value;
+  const line = (value = '') => console.log(value);
+  return {
+    interactive, accent, muted, line,
+    start() {
+      line();
+      line(accent(decorative ? '  ⬡ ⬡  Tessellate' : '  Tessellate'));
+      line(muted('       Set up a theme for this app'));
+      line();
+    },
+    step(value) { line(accent('  ' + value)); },
+  };
+}
+
+async function choices(options, term) {
+  if (!term.interactive && !options.style) throw new Error('Pass --style in noninteractive mode.');
+  const io = term.interactive && (!options.style || options.customize === undefined)
     ? createInterface({ input: process.stdin, output: process.stdout }) : null;
   try {
-    const answer = options.style ?? (await io.question('Style [shadcn / daisyui / custom] (shadcn): ')).trim().toLowerCase();
-    const style = answer || 'shadcn';
-    if (!styles.includes(style)) throw new Error('Choose shadcn, daisyui, or custom.');
+    let style = options.style;
+    if (!style) {
+      term.step('1 / Style recipe');
+      styles.forEach((id, index) => {
+        term.line('    ' + (index + 1) + '  ' + term.accent(styleNames[id].padEnd(6)) + '  ' + term.muted(styleHelp[id]));
+      });
+      term.line();
+      const answer = (await io.question('    Recipe [1]: ')).trim().toLowerCase();
+      style = /^[1-3]$/.test(answer) ? styles[Number(answer) - 1] : answer || 'shadcn';
+      if (!styles.includes(style)) throw new Error('Choose 1 (shadcn), 2 (DaisyUI), or 3 (custom). No files were changed.');
+      term.line();
+    }
     let customize = options.customize;
     if (customize === undefined && io) {
-      const answer = (await io.question('Include editable token overrides in the CSS? [y/N] ')).trim().toLowerCase();
-      if (answer && !['y', 'yes', 'n', 'no'].includes(answer)) throw new Error('Answer yes or no.');
+      term.step('2 / Token overrides');
+      term.line(term.muted('    Add editable color, spacing, and type examples to the CSS.'));
+      const answer = (await io.question('    Include editable tokens? [y/N] ')).trim().toLowerCase();
+      if (answer && !['y', 'yes', 'n', 'no'].includes(answer)) throw new Error('Answer yes or no. No files were changed.');
       customize = ['y', 'yes'].includes(answer);
     }
     return { style, customize: customize ?? false };
@@ -216,24 +257,34 @@ async function main() {
   const output = safePath(root, outputPath);
   const manager = managerFor(root, options.manager);
   const appManifest = readJson(manifest);
-  const source = options.from ? archiveInfo(root, options.from) : undefined;
-  const installed = source ? undefined : dependencyPath(root, appManifest);
-  if (!source && !installed) throw new Error('Tessellate is not installed in this app; pass --from with a pinned .tgz file.');
-  const { style, customize } = await choices(options);
+  const installed = options.from ? undefined : dependencyPath(root, appManifest);
+  const release = options.from
+    ? archiveInfo(root, options.from)
+    : installed ? undefined : validatePackage(readJson(new URL('../package.json', import.meta.url)));
+  const term = terminal();
+  if (term.interactive) term.start();
+  const { style, customize } = await choices(options, term);
   const data = stylesheet(style, customize);
   const already = existsSync(output);
   if (already && (!lstatSync(output).isFile() || readFileSync(output, 'utf8') !== data)) {
     throw new Error(`Keeping the existing ${outputPath}. Choose a different --dir or edit that file yourself.`);
   }
   if (options.dryRun) {
-    if (source) console.log(`Would install ${name}@${source.version} from ${basename(source.source)} with ${manager}.`);
+    if (release) {
+      const origin = release.source ? basename(release.source) : 'the configured registry';
+      console.log(`Would install ${name}@${release.version} from ${origin} with ${manager}.`);
+    }
     console.log(`Would ${already ? 'keep' : 'write'} ${outputPath}\n\n${data}`);
     return;
   }
-  if (source) {
-    invokeManager(root, manager, source.source);
-    if (dependencyPath(root, readJson(manifest))?.version !== source.version) {
-      throw new Error('Installed Tessellate version did not match the archive. No CSS was written.');
+  if (release) {
+    if (term.interactive) {
+      term.line();
+      term.step(`Installing ${name}@${release.version} with ${manager}`);
+    }
+    invokeManager(root, manager, release);
+    if (dependencyPath(root, readJson(manifest))?.version !== release.version) {
+      throw new Error('Installed Tessellate version did not match the requested release. No CSS was written.');
     }
   }
   if (!already) {
@@ -241,8 +292,13 @@ async function main() {
     mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, data, { flag: 'wx' });
   }
+  if (term.interactive) {
+    term.line();
+    term.step('Ready · ' + styleNames[style]);
+  }
   console.log(`${already ? 'Kept' : 'Wrote'} ${outputPath}.`);
   console.log(`Import this CSS once from your app entry point (relative to that file).`);
+  if (term.interactive) term.line(term.muted('Theme playground: https://tessellate-storybook.vercel.app/theme/'));
   if (style !== 'custom') console.log(`Your existing ${style === 'daisyui' ? 'DaisyUI' : 'shadcn'} theme supplies the palette; no framework or global theme was changed.`);
 }
 

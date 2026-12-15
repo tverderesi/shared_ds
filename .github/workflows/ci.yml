@@ -18,5 +18,13 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
-      - run: npm pack --dry-run --ignore-scripts
+      - run: mkdir -p packaged && npm pack --ignore-scripts --pack-destination packaged
       - run: npm run build-site
+      - name: Save the verified package from main
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: tessellate-package
+          path: packaged/*.tgz
+          if-no-files-found: error
+          retention-days: 7

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -107,4 +107,53 @@ test('installs a pinned local archive with npm, without dependency lifecycle scr
   assert.equal(JSON.parse(read(join(cwd, 'node_modules', name, 'package.json'))).version, '1.2.3');
   assert.match(read(join(cwd, output)), /styles\/daisyui\.css/);
   assert.equal(existsSync(join(cwd, 'package-lock.json')), true);
+});
+
+test('fresh setup dry-run pins the running CLI version without fetching or writing', (ctx) => {
+  const cwd = fixture(ctx, false);
+  const version = JSON.parse(read(new URL('../package.json', import.meta.url))).version;
+  const result = cliRun(cwd, '--style', 'custom', '--no-customize', '--dry-run');
+  success(result);
+  assert.ok(result.stdout.includes('Would install ' + name + '@' + version + ' from the configured registry'));
+  assert.doesNotMatch(result.stdout, /\u001b|Style recipe/);
+  assert.equal(existsSync(join(cwd, 'package-lock.json')), false);
+  assert.equal(existsSync(join(cwd, 'src')), false);
+});
+
+test('interactive setup keeps two prompts and supports a numbered recipe without color', {
+  skip: process.platform !== 'linux',
+  timeout: 10000,
+}, async (ctx) => {
+  const cwd = fixture(ctx);
+  const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'";
+  const child = spawn('script', ['--quiet', '--return', '--command',
+    [process.execPath, cli, 'init'].map(quote).join(' '), '/dev/null'],
+  { cwd, env: { ...process.env, TERM: 'xterm-256color', NO_COLOR: '1' } });
+  ctx.after(() => child.kill());
+  let transcript = '';
+  let stage = 0;
+  child.stdout.setEncoding('utf8');
+  child.stdout.on('data', (chunk) => {
+    transcript += chunk;
+    if (stage === 0 && transcript.includes('Recipe [1]:')) {
+      stage++;
+      child.stdin.write('2\n');
+    }
+    if (stage === 1 && transcript.includes('Include editable tokens?')) {
+      stage++;
+      child.stdin.write('y\n');
+    }
+  });
+  const code = await new Promise((resolve, reject) => {
+    child.once('error', reject);
+    child.once('close', resolve);
+  });
+  assert.equal(code, 0, transcript);
+  assert.equal(stage, 2);
+  assert.match(transcript, /Tessellate/);
+  assert.match(transcript, /Ready · DaisyUI/);
+  assert.match(transcript, /Wrote src\/design_system\/tessellate\.css/);
+  assert.doesNotMatch(transcript, /\u001b\[(?:1;95|2)m/);
+  assert.match(read(join(cwd, output)), /styles\/daisyui\.css/);
+  assert.match(read(join(cwd, output)), /--tessellate-font-sans/);
 });
