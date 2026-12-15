@@ -73,11 +73,15 @@ function Command({
   placeholder = "Type a command or search...",
   emptyText = "No results found.",
   inputLabel,
+  label,
   ...props
 }: CommandProps) {
+  // cmdk names the input via aria-labelledby pointing to the root's hidden label.
+  const searchLabel = items === undefined ? label : inputLabel ?? label ?? "Command search"
   return (
     <CommandPrimitive
       data-slot="command"
+      label={searchLabel}
       className={cn(
         "flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground",
         className
@@ -88,11 +92,14 @@ function Command({
         <>
           <CommandInput aria-label={inputLabel} placeholder={placeholder} />
           <CommandList>
-            <CommandEmpty>{emptyText}</CommandEmpty>
+            <CommandEmpty>
+            {/* Keep the empty row in the listbox without registering it as a cmdk action. */}
+            <span role="option" aria-disabled="true" aria-selected="false">{emptyText}</span>
+          </CommandEmpty>
             {items.map((entry, index) =>
               "group" in entry ? (
                 <React.Fragment key={"group:" + (entry.id ?? entry.group)}>
-                  {index > 0 && <CommandSeparator />}
+                  {index > 0 && <CommandSeparator aria-hidden="true" />}
                   <CommandGroup heading={entry.group}>
                     {entry.items.map(renderAction)}
                   </CommandGroup>

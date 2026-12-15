@@ -3,13 +3,13 @@ import { Command } from '../src/Command.js';
 import * as Dialog from '../src/Dialog.js';
 import { useCommandPalette } from '../src/useCommandPalette.js';
 
-function SearchActions() {
+export function SearchActions({ launcherLabel, onRun }: { launcherLabel: string; onRun: (action: string) => void }) {
   const [result, setResult] = useState('No action selected');
   const palette = useCommandPalette({ modifier: 'control', key: 'k' });
   return (
     <>
       <button type="button" aria-haspopup="dialog" aria-expanded={palette.open}
-        aria-keyshortcuts="Control+K" onClick={palette.show}>Search actions</button>
+        aria-keyshortcuts="Control+K" onClick={palette.show}>{launcherLabel}</button>
       <p role="status">{result}</p>
       <Dialog.Root open={palette.open} onOpenChange={palette.onOpenChange}>
         <Dialog.Portal>
@@ -23,8 +23,8 @@ function SearchActions() {
               <Command.Input ref={palette.inputRef} aria-label="Filter actions" />
               <Command.List>
                 <Command.Empty>No matching action</Command.Empty>
-                <Command.Item value="archive" onSelect={() => palette.select(() => setResult('Archived'))}>Archive</Command.Item>
-                <Command.Item value="copy" onSelect={() => palette.select(() => setResult('Copied'))}>Copy</Command.Item>
+                <Command.Item value="archive" onSelect={() => palette.select(() => { onRun('archive'); setResult('Archived'); })}>Archive</Command.Item>
+                <Command.Item value="copy" onSelect={() => palette.select(() => { onRun('copy'); setResult('Copied'); })}>Copy</Command.Item>
               </Command.List>
             </Command>
           </Dialog.Content>
@@ -33,4 +33,3 @@ function SearchActions() {
     </>
   );
 }
-export const SearchableActions = { render: () => <SearchActions /> };

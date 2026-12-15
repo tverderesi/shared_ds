@@ -22,7 +22,7 @@ jobs:
       - run: npm run build-site
       - name: Install Playwright Chromium
         run: npm exec -- playwright install --with-deps --only-shell chromium
-      - name: Verify Accordion in production Storybook
+      - name: Verify tested components in production Storybook
         run: npm run test:storybook
       - name: Save the verified package from main
         if: github.event_name == 'push'
