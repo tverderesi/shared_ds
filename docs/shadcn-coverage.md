@@ -10,7 +10,7 @@ A row moves to **available** only after its subpath builds and imports, and its 
 import { Button } from "@tverderesi/tessellate/shadcn/button";
 
 export function Save() {
-  return <Button type="button" variant="outline" size="sm">Save</Button>;
+  return <Button type="button" intent="outline" size="sm">Save</Button>;
 }
 ```
 

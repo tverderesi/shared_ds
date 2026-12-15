@@ -1,4 +1,5 @@
-import type { Meta } from '@storybook/react-vite';
+import { expect, waitFor, within } from 'storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import * as DialogPrimitive from '../src/Dialog.js';
 import { useState } from 'react';
 import { DropdownMenu as Menu } from '../src/DropdownMenu.js';
@@ -37,14 +38,38 @@ function FileActionsExample() {
         ] },
         { id: 'divider', kind: 'separator' },
         { id: 'details', kind: 'checkbox', label: 'Show details', checked, onCheckedChange: setChecked },
-        { id: 'archive', label: 'Archive', tone: 'destructive', onSelect: () => setStatus('Archive selected') },
+        { id: 'archive', label: 'Archive', intent: 'destructive', onSelect: () => setStatus('Archive selected') },
       ]} />
       <p role="status">{status}. Details {checked ? 'on' : 'off'}.</p>
     </>
   );
 }
 
-export const DropdownMenu = { render: () => <FileActionsExample /> };
+export const DropdownMenu: StoryObj = {
+  render: () => <FileActionsExample />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole('button', { name: 'File actions' });
+    trigger.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    const menu = await body.findByRole('menu');
+    await waitFor(() => expect(within(menu).getByRole('menuitem', { name:'Rename' })).toHaveFocus());
+    await expect(within(menu).getByRole('menuitem', { name:'Locked action' })).toHaveAttribute('aria-disabled','true');
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect(within(menu).getByRole('menuitem', { name:'Copy' })).toHaveFocus());
+    await userEvent.keyboard('{Enter}');
+    await expect(canvas.getByRole('status')).toHaveTextContent('Copy selected.');
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await userEvent.click(trigger);
+    await userEvent.click(await body.findByRole('menuitemcheckbox',{name:'Show details'}));
+    await expect(canvas.getByRole('status')).toHaveTextContent('Details on.');
+    await userEvent.click(trigger);
+    await expect(await body.findByRole('menuitemcheckbox',{name:'Show details'})).toHaveAttribute('aria-checked','true');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
+  },
+};
 
 export const Tabs = {
   render: () => (
