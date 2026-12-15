@@ -5,11 +5,24 @@ import { TooltipProvider } from '../src/Tooltip';
 import '../styles/button.css';
 import '../styles/tooltip.css';
 import './samples.css';
+import './app-themes.css';
 import shadcn from '../styles/shadcn.css?inline';
 import daisyui from '../styles/daisyui.css?inline';
 
+const appThemes = [
+  { value: 'default', title: 'Recipe default' },
+  { value: 'mgmt', title: 'Mgmt.app' },
+  { value: 'forestask', title: 'Forestask' },
+  { value: 'hiworld', title: 'HiWorld' },
+  { value: 'drive-catalog', title: 'Drive Catalog' },
+];
+
 const preview: Preview = {
   globalTypes: {
+    appTheme: {
+      description: 'App theme for the canvas',
+      toolbar: { icon: 'circlehollow', items: appThemes, dynamicTitle: true },
+    },
     recipe: {
       description: 'Style recipe for the consumer',
       toolbar: { icon: 'paintbrush', items: [
@@ -19,22 +32,25 @@ const preview: Preview = {
       ] },
     },
   },
-  initialGlobals: { recipe: 'shadcn', daisyTheme: 'light' },
+  initialGlobals: { recipe: 'shadcn', daisyTheme: 'light', appTheme: 'default' },
   parameters: {
     options: { storySort: { order: ['Overview', 'Components'] } },
   },
   decorators: [
     (Story, { viewMode, title }) => {
       const [globals, updateGlobals] = useGlobals();
+      const appTheme = appThemes.find((theme) => theme.value === globals.appTheme)?.value;
+      const hasAppTheme = appTheme !== undefined && appTheme !== 'default';
       return (
         <TooltipProvider>
+          {hasAppTheme && <span hidden data-app-theme={appTheme} />}
           {globals.recipe === 'shadcn' && <style>{shadcn}</style>}
           {globals.recipe === 'daisyui' && (
             <>
               <style>{daisyui}</style>
               <DaisyThemePreview
                 theme={globals.daisyTheme}
-                onThemeChange={viewMode === 'story' ? (daisyTheme) => updateGlobals({ daisyTheme }) : undefined}
+                onThemeChange={viewMode === 'story' && !hasAppTheme ? (daisyTheme) => updateGlobals({ daisyTheme }) : undefined}
               />
             </>
           )}
