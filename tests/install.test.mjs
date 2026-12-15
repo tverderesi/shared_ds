@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -156,4 +157,57 @@ test('interactive setup keeps two prompts and supports a numbered recipe without
   assert.doesNotMatch(transcript, /\u001b\[(?:1;95|2)m/);
   assert.match(read(join(cwd, output)), /styles\/daisyui\.css/);
   assert.match(read(join(cwd, output)), /--tessellate-font-sans/);
+});
+
+test('fresh setup installs its pinned release through a local npm registry', { timeout: 20000 }, async (ctx) => {
+  const cwd = fixture(ctx, false);
+  const version = JSON.parse(read(new URL('../package.json', import.meta.url))).version;
+  const archiveSource = join(cwd, 'fixture');
+  mkdirSync(join(archiveSource, 'package'), { recursive: true });
+  const pkg = { ...manifest, version };
+  json(join(archiveSource, 'package', 'package.json'), pkg);
+  const archive = join(cwd, 'fixture.tgz');
+  const pack = spawnSync(process.platform === 'win32' ? 'tar.exe' : 'tar',
+    ['-czf', archive, '-C', archiveSource, 'package/package.json'], { encoding: 'utf8' });
+  if (pack.error || pack.status !== 0) throw new Error(pack.stderr || pack.error.message);
+
+  const fetched = [];
+  const server = createServer((req, res) => {
+    fetched.push(decodeURIComponent(req.url));
+    if (decodeURIComponent(req.url) === '/' + name) {
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify({ name, 'dist-tags': { latest: '99.0.0' }, versions: {
+        [version]: { ...pkg, dist: { tarball: origin + '/fixture.tgz' } },
+        '99.0.0': { ...pkg, version: '99.0.0', dist: { tarball: origin + '/unexpected.tgz' } },
+      } }));
+    } else if (req.url === '/fixture.tgz') {
+      res.setHeader('content-type', 'application/octet-stream');
+      res.end(readFileSync(archive));
+    } else { res.statusCode = 404; res.end(); }
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  ctx.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const child = spawn(process.execPath, [cli, 'init', '--style', 'custom'], {
+    cwd, env: { ...process.env, npm_config_registry: origin, npm_config_cache: join(cwd, 'cache'), npm_config_fetch_retries: '0', NO_PROXY: '127.0.0.1' },
+  });
+  ctx.after(() => child.kill());
+  let log = '';
+  child.stdout.on('data', (chunk) => { log += chunk; });
+  child.stderr.on('data', (chunk) => { log += chunk; });
+  const code = await new Promise((resolve, reject) => {
+    child.once('error', reject);
+    child.once('close', resolve);
+  });
+  assert.equal(code, 0, log);
+  assert.ok(fetched.includes('/fixture.tgz'));
+  assert.equal(JSON.parse(read(join(cwd, 'package.json'))).dependencies[name], version);
+  assert.equal(JSON.parse(read(join(cwd, 'node_modules', name, 'package.json'))).version, version);
+  assert.ok(existsSync(join(cwd, output)));
 });
