@@ -23,7 +23,7 @@ export const componentGuidance = {
   "textarea": ["Use for multiline input and associate guidance or error text with the field.", "Do not strip intentional line breaks on every change."],
   "shadcn/accordion": ["Group related optional sections with short, distinguishable headings.", "Do not put mandatory content behind a closed section."],
   "shadcn/alert": ["State what happened and what the user can do next.", "Do not announce every routine state change as an urgent alert."],
-  "shadcn/alert-dialog": ["Name the consequence in the body and offer a clearly labelled cancel action.", "Do not use vague Yes/No buttons for a destructive decision."],
+  "shadcn/alert-dialog": ["Name the consequence in the body, use clear action labels, and let the least destructive choice receive initial keyboard focus. Return focus to the launcher when the dialog closes.", "Do not use vague Yes/No buttons or perform the destructive action on Cancel, Escape, or merely opening the dialog."],
   "shadcn/aspect-ratio": ["Choose the intended crop and supply a fallback background while media loads.", "Do not distort an image to fill the frame."],
   "shadcn/attachment": ["Show the file name and accessible remove or download actions.", "Do not imply upload succeeded before the app confirms it."],
   "shadcn/avatar": ["Provide initials or another useful fallback for broken or slow images.", "Do not repeat a person's name in image alt text when it is already adjacent and the image is decorative."],
