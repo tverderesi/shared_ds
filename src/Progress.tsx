@@ -6,3 +6,8 @@ export type ProgressProps = ComponentPropsWithRef<'progress'>;
 export function Progress(props: ProgressProps) {
   return <progress {...props} />;
 }
+
+// Optional styled parts; existing flat exports keep their contracts.
+export {
+  Progress as ProgressBar,
+} from './shadcn/progress.js';

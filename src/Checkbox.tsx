@@ -29,3 +29,8 @@ export function Checkbox({ indeterminate = false, ref, ...props }: CheckboxProps
 
   return <input {...props} type="checkbox" ref={assignRef} />;
 }
+
+// Optional styled parts; existing flat exports keep their contracts.
+export {
+  Checkbox as CheckboxControl,
+} from './shadcn/checkbox.js';

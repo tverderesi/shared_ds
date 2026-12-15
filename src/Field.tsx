@@ -42,3 +42,17 @@ export function Field({
     </div>
   );
 }
+
+// Optional styled parts; existing flat exports keep their contracts.
+export {
+  Field as FieldLayout,
+  FieldLabel,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldContent,
+  FieldTitle,
+} from './shadcn/field.js';

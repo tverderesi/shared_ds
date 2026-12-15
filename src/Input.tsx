@@ -6,3 +6,8 @@ export type InputProps = ComponentPropsWithRef<'input'>;
 export function Input(props: InputProps) {
   return <input {...props} />;
 }
+
+// Optional styled parts; existing flat exports keep their contracts.
+export {
+  Input as StyledInput,
+} from './shadcn/input.js';

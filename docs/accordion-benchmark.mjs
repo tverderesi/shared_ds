@@ -22,7 +22,7 @@ export const accordionBenchmark = {
 };
 
 export const accordionBenchmarkExample = [
-  'import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@tverderesi/tessellate/shadcn/accordion";',
+  'import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@tverderesi/tessellate/accordion";',
   '',
   '<Accordion type="single" collapsible defaultValue="' + accordionBenchmark.openInitially + '" className="max-w-lg">',
   ...accordionBenchmark.items.flatMap(({ id, title, description }) => [

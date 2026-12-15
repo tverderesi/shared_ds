@@ -6,3 +6,8 @@ export type TextareaProps = ComponentPropsWithRef<'textarea'>;
 export function Textarea(props: TextareaProps) {
   return <textarea {...props} />;
 }
+
+// Optional styled parts; existing flat exports keep their contracts.
+export {
+  Textarea as StyledTextarea,
+} from './shadcn/textarea.js';

@@ -10,6 +10,48 @@ const readJson = (file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'))
 const { items } = readJson('docs/shadcn-coverage.json');
 const { exports: packageExports } = readJson('package.json');
 const available = items.filter(({ status }) => status === 'available');
+const styledFacadeAliases = {
+  "button": {
+    "Button": "StyledButton"
+  },
+  "checkbox": {
+    "Checkbox": "CheckboxControl"
+  },
+  "command": {
+    "Command": "CommandMenu"
+  },
+  "dropdown-menu": {
+    "DropdownMenu": "DropdownMenuRoot",
+    "DropdownMenuItem": "DropdownMenuOption"
+  },
+  "field": {
+    "Field": "FieldLayout"
+  },
+  "input": {
+    "Input": "StyledInput"
+  },
+  "label": {
+    "Label": "StyledLabel"
+  },
+  "pagination": {
+    "Pagination": "PaginationNav"
+  },
+  "progress": {
+    "Progress": "ProgressBar"
+  },
+  "select": {
+    "Select": "SelectRoot"
+  },
+  "textarea": {
+    "Textarea": "StyledTextarea"
+  },
+  "tooltip": {
+    "Tooltip": "TooltipRoot",
+    "TooltipProvider": "TooltipPrimitiveProvider"
+  },
+  "dialog": {},
+  "tabs": {}
+};
 
 test('coverage tracks the 66 current official catalogue entries and only admits discoverable imports', async () => {
   assert.equal(items.length, 66);
@@ -30,10 +72,11 @@ test('coverage tracks the 66 current official catalogue entries and only admits 
       assert.ok(Object.keys(mod).length);
       assert.equal(typeof item.storybookId, 'string');
       const canonical = './' + item.importPath.slice('@tverderesi/tessellate/'.length);
-      if (item.name === 'dialog' || item.name === 'tabs') {
+      if (Object.hasOwn(styledFacadeAliases, item.name)) {
         const compatibility = await import('@tverderesi/tessellate/shadcn/' + item.name);
         for (const [part, implementation] of Object.entries(compatibility)) {
-          assert.equal(mod[part], implementation, item.name + ': ' + part);
+          const publicName = styledFacadeAliases[item.name][part] ?? part;
+          assert.equal(mod[publicName], implementation, item.name + ': ' + publicName);
         }
       } else {
         assert.deepEqual(packageExports[canonical], packageExports['./shadcn/' + item.name]);
@@ -76,11 +119,9 @@ test('Spinner is documented at the top-level package import', async () => {
   assert.match(renderToStaticMarkup(h(current.Spinner, { 'aria-label': 'Uploading' })), /role="status".*?aria-label="Uploading"/);
 });
 
-const temporarilyCollidingPaths = new Set(["button","checkbox","command","dropdown-menu","field","input","label","pagination","progress","select","textarea","tooltip"]);
-
-test('all catalog components without an existing API collision use a flat import', () => {
+test('all available catalog components use a flat import in their primary examples', () => {
   for (const item of available) {
-    const suffix = temporarilyCollidingPaths.has(item.name) ? 'shadcn/' + item.name : item.name;
-    assert.equal(item.importPath, '@tverderesi/tessellate/' + suffix, item.name);
+    assert.equal(item.importPath, '@tverderesi/tessellate/' + item.name, item.name);
+    assert.doesNotMatch(components['shadcn/' + item.name].example, /@tverderesi\/tessellate\/shadcn\//, item.name);
   }
 });

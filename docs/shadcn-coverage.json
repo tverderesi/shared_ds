@@ -89,7 +89,7 @@
       "status": "available",
       "relatedTessellate": "button",
       "upstream": "https://ui.shadcn.com/docs/components/button",
-      "importPath": "@tverderesi/tessellate/shadcn/button",
+      "importPath": "@tverderesi/tessellate/button",
       "storybookId": "components-button--default"
     },
     {
@@ -139,7 +139,7 @@
       "status": "available",
       "relatedTessellate": "checkbox",
       "upstream": "https://ui.shadcn.com/docs/components/checkbox",
-      "importPath": "@tverderesi/tessellate/shadcn/checkbox",
+      "importPath": "@tverderesi/tessellate/checkbox",
       "storybookId": "components-checkbox--default"
     },
     {
@@ -171,7 +171,7 @@
       "status": "available",
       "relatedTessellate": "command",
       "upstream": "https://ui.shadcn.com/docs/components/command",
-      "importPath": "@tverderesi/tessellate/shadcn/command",
+      "importPath": "@tverderesi/tessellate/command",
       "storybookId": "components-command--default"
     },
     {
@@ -230,7 +230,7 @@
       "status": "available",
       "relatedTessellate": "dropdown-menu",
       "upstream": "https://ui.shadcn.com/docs/components/dropdown-menu",
-      "importPath": "@tverderesi/tessellate/shadcn/dropdown-menu",
+      "importPath": "@tverderesi/tessellate/dropdown-menu",
       "storybookId": "components-dropdown-menu--default"
     },
     {
@@ -248,7 +248,7 @@
       "status": "available",
       "relatedTessellate": "field",
       "upstream": "https://ui.shadcn.com/docs/components/field",
-      "importPath": "@tverderesi/tessellate/shadcn/field",
+      "importPath": "@tverderesi/tessellate/field",
       "storybookId": "components-field--default"
     },
     {
@@ -266,7 +266,7 @@
       "status": "available",
       "relatedTessellate": "input",
       "upstream": "https://ui.shadcn.com/docs/components/input",
-      "importPath": "@tverderesi/tessellate/shadcn/input",
+      "importPath": "@tverderesi/tessellate/input",
       "storybookId": "components-input--default"
     },
     {
@@ -311,7 +311,7 @@
       "status": "available",
       "relatedTessellate": "label",
       "upstream": "https://ui.shadcn.com/docs/components/label",
-      "importPath": "@tverderesi/tessellate/shadcn/label",
+      "importPath": "@tverderesi/tessellate/label",
       "storybookId": "components-label--default"
     },
     {
@@ -372,7 +372,7 @@
       "status": "available",
       "relatedTessellate": "pagination",
       "upstream": "https://ui.shadcn.com/docs/components/pagination",
-      "importPath": "@tverderesi/tessellate/shadcn/pagination",
+      "importPath": "@tverderesi/tessellate/pagination",
       "storybookId": "components-pagination--default"
     },
     {
@@ -390,7 +390,7 @@
       "status": "available",
       "relatedTessellate": "progress",
       "upstream": "https://ui.shadcn.com/docs/components/progress",
-      "importPath": "@tverderesi/tessellate/shadcn/progress",
+      "importPath": "@tverderesi/tessellate/progress",
       "storybookId": "components-progress--default"
     },
     {
@@ -433,7 +433,7 @@
       "status": "available",
       "relatedTessellate": "popup-select",
       "upstream": "https://ui.shadcn.com/docs/components/select",
-      "importPath": "@tverderesi/tessellate/shadcn/select",
+      "importPath": "@tverderesi/tessellate/select",
       "storybookId": "components-select--default"
     },
     {
@@ -521,7 +521,7 @@
       "status": "available",
       "relatedTessellate": "textarea",
       "upstream": "https://ui.shadcn.com/docs/components/textarea",
-      "importPath": "@tverderesi/tessellate/shadcn/textarea",
+      "importPath": "@tverderesi/tessellate/textarea",
       "storybookId": "components-textarea--default"
     },
     {
@@ -555,7 +555,7 @@
       "status": "available",
       "relatedTessellate": "tooltip",
       "upstream": "https://ui.shadcn.com/docs/components/tooltip",
-      "importPath": "@tverderesi/tessellate/shadcn/tooltip",
+      "importPath": "@tverderesi/tessellate/tooltip",
       "storybookId": "components-tooltip--default"
     },
     {
