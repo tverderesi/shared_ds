@@ -5,4 +5,4 @@ import { ShadcnPreview } from './ShadcnPreview';
 const meta = { title: 'shadcn/ui/Item', id: 'shadcn-ui-item', component: Item, decorators: [(Story, { globals }) => <ShadcnPreview recipe={globals.recipe}><Story /></ShadcnPreview>], tags: ['autodocs'] } satisfies Meta<typeof Item>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Default: Story = { render: () => (<Item variant="outline"><ItemContent><ItemTitle>Project brief</ItemTitle><ItemDescription>Reviewed yesterday</ItemDescription></ItemContent></Item>) };
+export const Default: Story = { render: () => (<Item intent="outline"><ItemContent><ItemTitle>Project brief</ItemTitle><ItemDescription>Reviewed yesterday</ItemDescription></ItemContent></Item>) };

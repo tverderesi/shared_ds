@@ -35,7 +35,7 @@ const itemVariants = cva(
   "group/item flex flex-wrap items-center rounded-md border border-transparent text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-accent/50",
   {
     variants: {
-      variant: {
+      intent: {
         default: "bg-transparent",
         outline: "border-border",
         muted: "bg-muted/50",
@@ -46,7 +46,7 @@ const itemVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "default",
+      intent: "default",
       size: "default",
     },
   }
@@ -54,7 +54,7 @@ const itemVariants = cva(
 
 function Item({
   className,
-  variant = "default",
+  intent = "default",
   size = "default",
   asChild = false,
   ...props
@@ -64,9 +64,9 @@ function Item({
   return (
     <Comp
       data-slot="item"
-      data-variant={variant}
+      data-intent={intent}
       data-size={size}
-      className={cn(itemVariants({ variant, size, className }))}
+      className={cn(itemVariants({ intent, size, className }))}
       {...props}
     />
   )
@@ -76,7 +76,7 @@ const itemMediaVariants = cva(
   "flex shrink-0 items-center justify-center gap-2 group-has-[[data-slot=item-description]]/item:translate-y-0.5 group-has-[[data-slot=item-description]]/item:self-start [&_svg]:pointer-events-none",
   {
     variants: {
-      variant: {
+      intent: {
         default: "bg-transparent",
         icon: "size-8 rounded-sm border bg-muted [&_svg:not([class*='size-'])]:size-4",
         image:
@@ -84,21 +84,21 @@ const itemMediaVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "default",
+      intent: "default",
     },
   }
 )
 
 function ItemMedia({
   className,
-  variant = "default",
+  intent = "default",
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof itemMediaVariants>) {
   return (
     <div
       data-slot="item-media"
-      data-variant={variant}
-      className={cn(itemMediaVariants({ variant, className }))}
+      data-intent={intent}
+      className={cn(itemMediaVariants({ intent, className }))}
       {...props}
     />
   )

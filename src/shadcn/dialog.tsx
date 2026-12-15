@@ -112,7 +112,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
+          <Button intent="outline">Close</Button>
         </DialogPrimitive.Close>
       )}
     </div>

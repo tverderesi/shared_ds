@@ -32,27 +32,27 @@ const emptyMediaVariants = cva(
   "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
-      variant: {
+      intent: {
         default: "bg-transparent",
         icon: "flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6",
       },
     },
     defaultVariants: {
-      variant: "default",
+      intent: "default",
     },
   }
 )
 
 function EmptyMedia({
   className,
-  variant = "default",
+  intent = "default",
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof emptyMediaVariants>) {
   return (
     <div
       data-slot="empty-icon"
-      data-variant={variant}
-      className={cn(emptyMediaVariants({ variant, className }))}
+      data-intent={intent}
+      className={cn(emptyMediaVariants({ intent, className }))}
       {...props}
     />
   )

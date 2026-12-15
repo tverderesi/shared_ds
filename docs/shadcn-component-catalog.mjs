@@ -31,7 +31,7 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "variant",
+        "name": "intent",
         "type": "default | destructive",
         "default": null
       }
@@ -96,7 +96,7 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "AttachmentMedia.variant",
+        "name": "AttachmentMedia.intent",
         "type": "icon | image",
         "default": null
       }
@@ -136,7 +136,7 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "variant",
+        "name": "intent",
         "type": "default | secondary | destructive | outline | ghost | link",
         "default": null
       },
@@ -146,7 +146,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Badge } from \"@tverderesi/tessellate/shadcn/badge\";\n\n<Badge variant=\"secondary\">In review</Badge>",
+    "example": "import { Badge } from \"@tverderesi/tessellate/shadcn/badge\";\n\n<Badge intent=\"secondary\">In review</Badge>",
     "accessibility": "Use visible text for status independently of color; interactive badges need a real anchor or button via asChild.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -181,12 +181,12 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "variant",
+        "name": "intent",
         "type": "default | secondary | muted | tinted | outline | ghost | destructive",
         "default": null
       }
     ],
-    "example": "import { BubbleGroup, Bubble, BubbleContent } from \"@tverderesi/tessellate/shadcn/bubble\";\n\n<BubbleGroup><Bubble><BubbleContent>Can we review the draft?</BubbleContent></Bubble><Bubble variant=\"muted\"><BubbleContent>Yes, this afternoon.</BubbleContent></Bubble></BubbleGroup>",
+    "example": "import { BubbleGroup, Bubble, BubbleContent } from \"@tverderesi/tessellate/shadcn/bubble\";\n\n<BubbleGroup><Bubble><BubbleContent>Can we review the draft?</BubbleContent></Bubble><Bubble intent=\"muted\"><BubbleContent>Yes, this afternoon.</BubbleContent></Bubble></BubbleGroup>",
     "accessibility": "Do not rely on the background color to identify the speaker. Group each message with its author in your chat view.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -201,7 +201,7 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "variant",
+        "name": "intent",
         "type": "default | destructive | outline | secondary | ghost | link",
         "default": null
       },
@@ -216,7 +216,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Button } from \"@tverderesi/tessellate/shadcn/button\";\n\n<Button variant=\"outline\">Save draft</Button>",
+    "example": "import { Button } from \"@tverderesi/tessellate/shadcn/button\";\n\n<Button intent=\"outline\">Save draft</Button>",
     "accessibility": "Use a text label or aria-label for icon-only actions; set type explicitly inside forms.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -465,7 +465,7 @@ export const shadcnComponents = {
         "default": null
       },
       {
-        "name": "DropdownMenuItem.variant",
+        "name": "DropdownMenuItem.intent",
         "type": "default | destructive",
         "default": null
       }
@@ -485,7 +485,7 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "EmptyMedia.variant",
+        "name": "EmptyMedia.intent",
         "type": "default | icon",
         "default": null
       }
@@ -625,7 +625,7 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "variant",
+        "name": "intent",
         "type": "default | outline | muted",
         "default": null
       },
@@ -640,7 +640,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Item, ItemContent, ItemTitle, ItemDescription } from \"@tverderesi/tessellate/shadcn/item\";\n\n<Item variant=\"outline\"><ItemContent><ItemTitle>Project brief</ItemTitle><ItemDescription>Reviewed yesterday</ItemDescription></ItemContent></Item>",
+    "example": "import { Item, ItemContent, ItemTitle, ItemDescription } from \"@tverderesi/tessellate/shadcn/item\";\n\n<Item intent=\"outline\"><ItemContent><ItemTitle>Project brief</ItemTitle><ItemDescription>Reviewed yesterday</ItemDescription></ItemContent></Item>",
     "accessibility": "Non-interactive items should not be focusable; asChild needs a valid named control.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1137,7 +1137,7 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "TabsList.variant",
+        "name": "TabsList.intent",
         "type": "default | line",
         "default": null
       },
@@ -1147,7 +1147,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Tabs, TabsList, TabsTrigger, TabsContent } from \"@tverderesi/tessellate/shadcn/tabs\";\n\n<Tabs defaultValue=\"details\"><TabsList aria-label=\"Project sections\" variant=\"line\"><TabsTrigger value=\"details\">Details</TabsTrigger><TabsTrigger value=\"activity\">Activity</TabsTrigger></TabsList><TabsContent value=\"details\">Project notes</TabsContent><TabsContent value=\"activity\">Recent edits</TabsContent></Tabs>",
+    "example": "import { Tabs, TabsList, TabsTrigger, TabsContent } from \"@tverderesi/tessellate/shadcn/tabs\";\n\n<Tabs defaultValue=\"details\"><TabsList aria-label=\"Project sections\" intent=\"line\"><TabsTrigger value=\"details\">Details</TabsTrigger><TabsTrigger value=\"activity\">Activity</TabsTrigger></TabsList><TabsContent value=\"details\">Project notes</TabsContent><TabsContent value=\"activity\">Recent edits</TabsContent></Tabs>",
     "accessibility": "Give the tab list a label and use unique paired trigger/panel values.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1192,7 +1192,7 @@ export const shadcnComponents = {
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
-        "name": "variant",
+        "name": "intent",
         "type": "default | outline",
         "default": null
       },
@@ -1207,7 +1207,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Toggle } from \"@tverderesi/tessellate/shadcn/toggle\";\n\n<Toggle variant=\"outline\" aria-label=\"Bold text\">Bold</Toggle>",
+    "example": "import { Toggle } from \"@tverderesi/tessellate/shadcn/toggle\";\n\n<Toggle intent=\"outline\" aria-label=\"Bold text\">Bold</Toggle>",
     "accessibility": "Keep its accessible name stable and use aria-pressed rather than relabeling the button.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1232,7 +1232,7 @@ export const shadcnComponents = {
         "default": null
       },
       {
-        "name": "variant",
+        "name": "intent",
         "type": "default | outline",
         "default": null
       }

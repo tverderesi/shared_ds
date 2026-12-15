@@ -15,10 +15,10 @@ function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const bubbleVariants = cva(
-  "group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full",
+  "group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[intent=ghost]:max-w-full",
   {
     variants: {
-      variant: {
+      intent: {
         default:
           "*:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80",
         secondary:
@@ -36,13 +36,13 @@ const bubbleVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "default",
+      intent: "default",
     },
   }
 )
 
 function Bubble({
-  variant = "default",
+  intent = "default",
   align = "start",
   className,
   ...props
@@ -53,9 +53,9 @@ function Bubble({
   return (
     <div
       data-slot="bubble"
-      data-variant={variant}
+      data-intent={intent}
       data-align={align}
-      className={cn(bubbleVariants({ variant }), className)}
+      className={cn(bubbleVariants({ intent }), className)}
       {...props}
     />
   )
