@@ -1,8 +1,5 @@
 import { useState } from 'react';
-import type { Meta } from '@storybook/react-vite';
 import { PaneResizeHandle } from '../src/PaneResizeHandle.js';
-
-export default { title: 'Components/Pane Resize Handle' } satisfies Meta;
 
 function AdjustablePane() {
   const [width, setWidth] = useState(200);

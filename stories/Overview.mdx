@@ -36,6 +36,8 @@ import '@tverderesi/tessellate/styles/daisyui.css';
 
 The [source and install instructions](https://github.com/tverderesi/tessellate#build-and-install-locally) cover building the tarball. MCP clients can query the same component documentation from the [read-only endpoint](https://tessellate-ds.vercel.app/mcp).
 
-## shadcn/ui API and variants
+## Component catalog
 
-The **shadcn/ui** stories demonstrate the separate opt-in upstream API (for example, Button variants and sizes), alongside the original Tessellate component stories. See the [coverage checklist](https://github.com/tverderesi/tessellate/blob/main/docs/shadcn-coverage.md) for available imports, theme setup, and what is still planned.
+Each component appears once in Storybook and MCP. When there’s a shadcn/ui implementation, that’s the canonical entry. Alternate patterns and existing package imports can still be used; look inside a component’s Docs for relevant examples. Tessellate-only components, such as Stepper and Keyboard Grid, keep their own entries.
+
+The [coverage checklist](https://github.com/tverderesi/tessellate/blob/main/docs/shadcn-coverage.md) lists available imports and what is still planned.

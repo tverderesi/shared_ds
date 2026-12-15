@@ -5,8 +5,13 @@ import { components } from '../docs/component-catalog.mjs';
 import { componentDocumentation, docsForStory } from '../docs/component-documentation.mjs';
 import { componentGuidance } from '../docs/component-guidance.mjs';
 
-test('every shipped component has a specific do and don’t; no planned entries leak', () => {
+test('every canonical component has a specific do and don’t; no planned entries leak', () => {
   assert.deepEqual(Object.keys(componentGuidance).sort(), Object.keys(components).sort());
+  const canonical = Object.keys(components).filter((name) => name.startsWith('shadcn/') || ['stepper', 'keyboard-grid'].includes(name));
+  assert.deepEqual(Object.keys(componentDocumentation), canonical);
+  assert.equal(componentDocumentation['shadcn/field'].patterns, undefined);
+  assert.deepEqual(componentDocumentation['shadcn/tooltip'].patterns.map(({ name }) => name), ['tooltip', 'tooltip-sdk']);
+  assert.equal(componentDocumentation['shadcn/resizable'].patterns[0].name, 'pane-resize-handle');
   const dos = new Set();
   const donts = new Set();
   for (const [name, doc] of Object.entries(componentDocumentation)) {
@@ -22,7 +27,7 @@ test('every shipped component has a specific do and don’t; no planned entries 
   }
 });
 
-test('all named Storybook component groups have attached docs covering the entire catalog', () => {
+test('each canonical component appears exactly once in the Storybook catalog', () => {
   const stories = new URL('../stories/', import.meta.url);
   const rendered = new Set();
   for (const file of readdirSync(stories).filter((name) => name.endsWith('.stories.tsx'))) {
@@ -33,6 +38,7 @@ test('all named Storybook component groups have attached docs covering the entir
     assert.ok(docs.length, title);
     for (const doc of docs) {
       assert.equal(doc, componentDocumentation[doc.name], title);
+      assert.ok(!rendered.has(doc.name), title);
       rendered.add(doc.name);
     }
   }
