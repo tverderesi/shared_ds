@@ -1,0 +1,136 @@
+/* Storybook-only swatches. Apps retain ownership of production themes. */
+html:root:has([data-app-theme="mgmt"]) {
+  --app-bg: color-mix(in srgb, #dad2bc 14%, white);
+  --app-fg: #252323;
+  --app-surface: color-mix(in srgb, #dad2bc 4%, white);
+  --app-primary: #ff6f5c;
+  --app-on-primary: color-mix(in srgb, #252323 65%, black);
+  --app-secondary: color-mix(in srgb, #70798c 14%, var(--app-surface));
+  --app-border: color-mix(in srgb, #70798c 21%, var(--app-bg));
+  --app-input: color-mix(in srgb, #70798c 79%, #252323);
+  --app-focus: color-mix(in srgb, #70798c 74%, #252323);
+  --app-radius: .5rem;
+}
+
+html:root:has([data-app-theme="forestask"]) {
+  --app-bg: #effbde;
+  --app-fg: #232f12;
+  --app-surface: #fff;
+  --app-primary: #b1ec5c;
+  --app-on-primary: #232f12;
+  --app-secondary: #e0f7be;
+  --app-border: #c1f07d;
+  --app-input: #6a8e37;
+  --app-focus: #475e25;
+  --app-radius: .5rem;
+}
+
+html:root:has([data-app-theme="hiworld"]) {
+  --app-bg: #fff;
+  --app-fg: #1b1c1d;
+  --app-surface: #fff;
+  --app-primary: #1b1c1d;
+  --app-on-primary: #fff;
+  --app-secondary: #f2f2f2;
+  --app-border: #96c8da;
+  --app-input: #767676;
+  --app-focus: #d73c3c;
+  --app-radius: .2857rem;
+}
+
+html:root:has([data-app-theme="drive-catalog"]) {
+  --app-bg: #f5f7fc;
+  --app-fg: #212c48;
+  --app-surface: #fff;
+  --app-primary: #4059bc;
+  --app-on-primary: #fff;
+  --app-secondary: #dce7ff;
+  --app-border: #d8e0ef;
+  --app-input: #bfcbe0;
+  --app-focus: #4059bc;
+  --app-danger: #ad2439;
+  --app-radius: 9px;
+}
+
+/* Above recipe selectors; root tokens reach the canvas portal as well. */
+html:root:has([data-app-theme][data-app-theme]) {
+  --background: var(--app-bg);
+  --foreground: var(--app-fg);
+  --card: var(--app-surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--app-primary);
+  --primary-foreground: var(--app-on-primary);
+  --secondary: var(--app-secondary);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: var(--foreground);
+  --border: var(--app-border);
+  --input: var(--app-input);
+  --ring: var(--app-focus);
+  --destructive: var(--app-danger, #b42318);
+  --radius: var(--app-radius);
+
+  --color-base-100: var(--background);
+  --color-base-200: var(--secondary);
+  --color-base-300: var(--border);
+  --color-base-content: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-content: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-content: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-content: var(--accent-foreground);
+  --color-neutral: var(--foreground);
+  --color-neutral-content: var(--background);
+  --color-error: var(--destructive);
+  --radius-box: var(--radius);
+  --radius-field: var(--radius);
+
+  --ds-button-background: var(--primary);
+  --ds-button-foreground: var(--primary-foreground);
+  --ds-button-border: transparent;
+  --ds-button-hover: color-mix(in srgb, var(--primary) 90%, var(--foreground));
+  --ds-button-hover-foreground: var(--primary-foreground);
+  --ds-button-secondary-background: var(--secondary);
+  --ds-button-secondary-foreground: var(--foreground);
+  --ds-button-secondary-border: var(--input);
+  --ds-button-secondary-hover: color-mix(in srgb, var(--secondary) 90%, var(--foreground));
+  --ds-button-secondary-hover-foreground: var(--foreground);
+  --ds-button-outline-foreground: var(--foreground);
+  --ds-button-outline-border: var(--input);
+  --ds-button-soft-hover: var(--secondary);
+  --ds-button-soft-hover-foreground: var(--foreground);
+  --ds-button-danger: var(--destructive);
+  --ds-button-focus: var(--ring);
+  --ds-button-radius: var(--radius);
+  --ds-tooltip-background: var(--foreground);
+  --ds-tooltip-foreground: var(--background);
+  --ds-tooltip-border: transparent;
+  --ds-tooltip-radius: var(--radius);
+  --ds-menu-background: var(--popover);
+  --ds-menu-foreground: var(--popover-foreground);
+  --ds-menu-border: var(--border);
+  --ds-menu-highlight: var(--secondary);
+  --ds-menu-highlight-foreground: var(--foreground);
+  --ds-menu-radius: var(--radius);
+  --ds-menu-destructive: var(--destructive);
+}
+
+html:root:has([data-app-theme][data-app-theme]) body.sb-show-main {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html:root:has([data-app-theme][data-app-theme]) .ds-canvas-example {
+  --demo-fg: var(--foreground);
+  --demo-hint: var(--muted-foreground);
+  --demo-error: var(--destructive);
+  --demo-surface: var(--card);
+  --demo-border: var(--input);
+  --demo-focus: var(--ring);
+  --demo-radius: var(--radius);
+}
