@@ -10,6 +10,12 @@
    Keep the same semantic elements and UI state across recipes. Adapt styles
    and tokens to the primitive's real states; do not rely on a CSS class to
    supply semantics.
+
+   **3.5 Match each recipe’s visual language.** Check the recipe’s documented
+   styles, intent variants, and interaction states, not just its colors. Use
+   DaisyUI as the style reference for DaisyUI, and app-owned styling for custom.
+   Keep the same accessible behavior underneath.
+
 4. **Verify in the browser.** For shadcn with no app override, compare the same
    example, viewport, font, and interaction state to the official reference.
    Then exercise keyboard, focus, and contrast in DaisyUI and custom. Record
