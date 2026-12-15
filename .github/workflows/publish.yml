@@ -49,6 +49,18 @@ jobs:
               process.exit(1);
             }
           '
+      - name: Validate stable SemVer
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const manifest=JSON.parse(readFileSync("package.json","utf8"));
+            const lock=JSON.parse(readFileSync("package-lock.json","utf8"));
+            if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(manifest.version) ||
+                manifest.version !== lock.version || manifest.version !== lock.packages[""].version) {
+              console.error("Use stable SemVer (MAJOR.MINOR.PATCH) and keep the lockfile version in sync.");
+              process.exit(1);
+            }
+          '
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run build-site
@@ -56,7 +68,7 @@ jobs:
         run: |
           mkdir -p packaged
           npm pack --ignore-scripts --pack-destination packaged
-          npm publish packaged/*.tgz --dry-run --ignore-scripts --access public --registry=https://registry.npmjs.org/
+          npm publish ./packaged/*.tgz --dry-run --ignore-scripts --access public --registry=https://registry.npmjs.org/
       - name: Publish matching stable GitHub release
         if: inputs.release_tag != ''
-        run: npm publish packaged/*.tgz --ignore-scripts --access public --registry=https://registry.npmjs.org/
+        run: npm publish ./packaged/*.tgz --ignore-scripts --access public --registry=https://registry.npmjs.org/
