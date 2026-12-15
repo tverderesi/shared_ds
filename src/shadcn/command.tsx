@@ -14,10 +14,67 @@ import {
   DialogTitle,
 } from "./dialog.js"
 
+export type CommandAction = {
+  id?: string
+  name: string
+  icon?: React.ReactNode
+  shortcut?: React.ReactNode
+  disabled?: boolean
+  keywords?: string[]
+  onSelect?: () => void
+}
+
+export type CommandActionGroup = {
+  id?: string
+  group: string
+  items: readonly CommandAction[]
+}
+
+type CommandRootProps = React.ComponentProps<typeof CommandPrimitive>
+
+export type CommandProps = Omit<CommandRootProps, "children"> & (
+  | {
+      children?: CommandRootProps["children"]
+      items?: never
+      placeholder?: never
+      emptyText?: never
+      inputLabel?: never
+    }
+  | {
+      children?: never
+      items: readonly (CommandAction | CommandActionGroup)[]
+      placeholder?: string
+      emptyText?: React.ReactNode
+      inputLabel?: string
+    }
+)
+
+function renderAction(item: CommandAction) {
+  const id = item.id ?? item.name
+  return (
+    <CommandItem
+      key={id}
+      value={id}
+      keywords={[item.name, ...(item.keywords ?? [])]}
+      disabled={item.disabled}
+      onSelect={item.onSelect}
+    >
+      {item.icon}
+      <span>{item.name}</span>
+      {item.shortcut != null && <CommandShortcut>{item.shortcut}</CommandShortcut>}
+    </CommandItem>
+  )
+}
+
 function Command({
   className,
+  children,
+  items,
+  placeholder = "Type a command or search...",
+  emptyText = "No results found.",
+  inputLabel,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive>) {
+}: CommandProps) {
   return (
     <CommandPrimitive
       data-slot="command"
@@ -26,7 +83,26 @@ function Command({
         className
       )}
       {...props}
-    />
+    >
+      {items === undefined ? children : (
+        <>
+          <CommandInput aria-label={inputLabel} placeholder={placeholder} />
+          <CommandList>
+            <CommandEmpty>{emptyText}</CommandEmpty>
+            {items.map((entry, index) =>
+              "group" in entry ? (
+                <React.Fragment key={"group:" + (entry.id ?? entry.group)}>
+                  {index > 0 && <CommandSeparator />}
+                  <CommandGroup heading={entry.group}>
+                    {entry.items.map(renderAction)}
+                  </CommandGroup>
+                </React.Fragment>
+              ) : renderAction(entry)
+            )}
+          </CommandList>
+        </>
+      )}
+    </CommandPrimitive>
   )
 }
 
