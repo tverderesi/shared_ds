@@ -14,7 +14,9 @@ describe('style-neutral interactive primitives', () => {
     ['tabs', tabs, radixTabs, 'Root List Trigger Content'],
   ]) {
     it(`preserves ${name} context, ref, props and component identity`, () => {
-      assert.deepEqual(Object.keys(publicParts).sort(), required.split(' ').sort());
+      const extra = name === 'dropdown-menu' ? ['DropdownMenu'] : [];
+      assert.deepEqual(Object.keys(publicParts).sort(), [...required.split(' '), ...extra].sort());
+      if (extra.length) assert.equal(typeof publicParts.DropdownMenu, 'function');
       for (const part of required.split(' ')) assert.equal(publicParts[part], upstream[part]);
     });
   }

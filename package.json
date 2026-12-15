@@ -1,6 +1,6 @@
 {
   "name": "@tverderesi/tessellate",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "description": "Composable React components with independent theme recipes.",
   "type": "module",
   "sideEffects": [
@@ -321,7 +321,8 @@
     "./shadcn/tooltip": {
       "types": "./dist/shadcn/tooltip.d.ts",
       "import": "./dist/shadcn/tooltip.js"
-    }
+    },
+    "./styles/dropdown-menu.css": "./styles/dropdown-menu.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

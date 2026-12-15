@@ -1,6 +1,9 @@
 import type { Meta } from '@storybook/react-vite';
 import * as DialogPrimitive from '../src/Dialog.js';
-import * as MenuPrimitive from '../src/DropdownMenu.js';
+import { useState } from 'react';
+import { DropdownMenu as Menu } from '../src/DropdownMenu.js';
+import { Button } from '../src/Button.js';
+import '../styles/dropdown-menu.css';
 import * as TabsPrimitive from '../src/Tabs.js';
 
 export default { title: 'Components/Overlay controls' } satisfies Meta;
@@ -21,19 +24,27 @@ export const Dialog = {
   ),
 };
 
-export const DropdownMenu = {
-  render: () => (
-    <MenuPrimitive.Root>
-      <MenuPrimitive.Trigger>File actions</MenuPrimitive.Trigger>
-      <MenuPrimitive.Portal>
-        <MenuPrimitive.Content sideOffset={4} style={{ padding: '0.5rem', border: '1px solid', background: 'Canvas', color: 'CanvasText' }}>
-          <MenuPrimitive.Item>Rename</MenuPrimitive.Item>
-          <MenuPrimitive.Item>Copy</MenuPrimitive.Item>
-        </MenuPrimitive.Content>
-      </MenuPrimitive.Portal>
-    </MenuPrimitive.Root>
-  ),
-};
+function FileActionsExample() {
+  const [status, setStatus] = useState('No action selected');
+  const [checked, setChecked] = useState(false);
+  return (
+    <>
+      <Menu trigger={<Button>File actions</Button>} contentProps={{ align: 'start' }} items={[
+        { id: 'edit', kind: 'group', label: 'Edit', items: [
+          { id: 'rename', label: 'Rename', onSelect: () => setStatus('Rename selected') },
+          { id: 'locked', label: 'Locked action', disabled: true, onSelect: () => setStatus('Invalid action') },
+          { id: 'copy', label: 'Copy', onSelect: () => setStatus('Copy selected') },
+        ] },
+        { id: 'divider', kind: 'separator' },
+        { id: 'details', kind: 'checkbox', label: 'Show details', checked, onCheckedChange: setChecked },
+        { id: 'archive', label: 'Archive', tone: 'destructive', onSelect: () => setStatus('Archive selected') },
+      ]} />
+      <p role="status">{status}. Details {checked ? 'on' : 'off'}.</p>
+    </>
+  );
+}
+
+export const DropdownMenu = { render: () => <FileActionsExample /> };
 
 export const Tabs = {
   render: () => (
