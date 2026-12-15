@@ -1,4 +1,4 @@
-@layer theme, utilities;
+@layer theme, base, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "../styles/shadcn-upstream.css";
@@ -33,6 +33,11 @@
   max-width: 32rem;
 }
 .tessellate-shadcn-preview * { box-sizing: border-box; }
+@layer base {
+  :where(.tessellate-shadcn-preview) :where(button, input, select, textarea) {
+    font-family: inherit;
+  }
+}
 :root:has(.tessellate-shadcn-preview[data-recipe="daisyui"]) {
   --background: var(--color-base-100, #fff);
   --foreground: var(--color-base-content, #171717);
