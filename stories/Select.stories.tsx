@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <label>
+    <label className="ds-form-example">
       Sort by{' '}
       <Select defaultValue="date">
         <option value="date">Date</option>
