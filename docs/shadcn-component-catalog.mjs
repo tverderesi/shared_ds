@@ -4,7 +4,7 @@ export const shadcnComponents = {
   "shadcn/accordion": {
     "name": "shadcn/accordion",
     "summary": "Keyboard-collapsible sections.",
-    "importPath": "@tverderesi/tessellate/shadcn/accordion",
+    "importPath": "@tverderesi/tessellate/accordion",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -29,7 +29,7 @@ export const shadcnComponents = {
   "shadcn/alert": {
     "name": "shadcn/alert",
     "summary": "Announce an important message with title and details.",
-    "importPath": "@tverderesi/tessellate/shadcn/alert",
+    "importPath": "@tverderesi/tessellate/alert",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -38,7 +38,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Alert, AlertTitle, AlertDescription } from \"@tverderesi/tessellate/shadcn/alert\";\n\n<Alert><AlertTitle>Changes saved</AlertTitle><AlertDescription>Your draft is up to date.</AlertDescription></Alert>",
+    "example": "import { Alert, AlertTitle, AlertDescription } from \"@tverderesi/tessellate/alert\";\n\n<Alert><AlertTitle>Changes saved</AlertTitle><AlertDescription>Your draft is up to date.</AlertDescription></Alert>",
     "accessibility": "Reserve alert announcements for significant content; do not rely on the destructive color alone.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -49,7 +49,7 @@ export const shadcnComponents = {
   "shadcn/alert-dialog": {
     "name": "shadcn/alert-dialog",
     "summary": "Require a response to an important confirmation.",
-    "importPath": "@tverderesi/tessellate/shadcn/alert-dialog",
+    "importPath": "@tverderesi/tessellate/alert-dialog",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -63,7 +63,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from \"@tverderesi/tessellate/shadcn/alert-dialog\";\n\n<AlertDialog><AlertDialogTrigger>Clear sample list</AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Clear this sample?</AlertDialogTitle><AlertDialogDescription>This only changes the demo state.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep list</AlertDialogCancel><AlertDialogAction>Clear</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>",
+    "example": "import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from \"@tverderesi/tessellate/alert-dialog\";\n\n<AlertDialog><AlertDialogTrigger>Clear sample list</AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Clear this sample?</AlertDialogTitle><AlertDialogDescription>This only changes the demo state.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Keep list</AlertDialogCancel><AlertDialogAction>Clear</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>",
     "accessibility": "Use a clear title and description, label actions, and make the cancel option easy to reach.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -74,7 +74,7 @@ export const shadcnComponents = {
   "shadcn/aspect-ratio": {
     "name": "shadcn/aspect-ratio",
     "summary": "Keep media or another element at a fixed aspect ratio.",
-    "importPath": "@tverderesi/tessellate/shadcn/aspect-ratio",
+    "importPath": "@tverderesi/tessellate/aspect-ratio",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -83,7 +83,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { AspectRatio } from \"@tverderesi/tessellate/shadcn/aspect-ratio\";\n\n<AspectRatio ratio={16 / 9}><div style={{background: \"var(--muted)\", height: \"100%\"}}>16:9 media</div></AspectRatio>",
+    "example": "import { AspectRatio } from \"@tverderesi/tessellate/aspect-ratio\";\n\n<AspectRatio ratio={16 / 9}><div style={{background: \"var(--muted)\", height: \"100%\"}}>16:9 media</div></AspectRatio>",
     "accessibility": "Images still need an appropriate alt attribute; this wrapper does not describe them.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -94,7 +94,7 @@ export const shadcnComponents = {
   "shadcn/attachment": {
     "name": "shadcn/attachment",
     "summary": "Present a file with a title, metadata, and actions.",
-    "importPath": "@tverderesi/tessellate/shadcn/attachment",
+    "importPath": "@tverderesi/tessellate/attachment",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -103,7 +103,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Attachment, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction } from \"@tverderesi/tessellate/shadcn/attachment\";\n\n<Attachment><AttachmentMedia><span aria-hidden=\"true\">PDF</span></AttachmentMedia><AttachmentContent><AttachmentTitle>Field notes</AttachmentTitle><AttachmentDescription>PDF \u00b7 250 KB</AttachmentDescription></AttachmentContent><AttachmentActions><AttachmentAction aria-label=\"Remove field notes\">Remove</AttachmentAction></AttachmentActions></Attachment>",
+    "example": "import { Attachment, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction } from \"@tverderesi/tessellate/attachment\";\n\n<Attachment><AttachmentMedia><span aria-hidden=\"true\">PDF</span></AttachmentMedia><AttachmentContent><AttachmentTitle>Field notes</AttachmentTitle><AttachmentDescription>PDF \u00b7 250 KB</AttachmentDescription></AttachmentContent><AttachmentActions><AttachmentAction aria-label=\"Remove field notes\">Remove</AttachmentAction></AttachmentActions></Attachment>",
     "accessibility": "Give file actions distinctive names; decorative file icons should be hidden from assistive technology.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -114,7 +114,7 @@ export const shadcnComponents = {
   "shadcn/avatar": {
     "name": "shadcn/avatar",
     "summary": "Show a person or identity image with initials as fallback.",
-    "importPath": "@tverderesi/tessellate/shadcn/avatar",
+    "importPath": "@tverderesi/tessellate/avatar",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -123,7 +123,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Avatar, AvatarFallback } from \"@tverderesi/tessellate/shadcn/avatar\";\n\n<Avatar><AvatarFallback>AL</AvatarFallback></Avatar>",
+    "example": "import { Avatar, AvatarFallback } from \"@tverderesi/tessellate/avatar\";\n\n<Avatar><AvatarFallback>AL</AvatarFallback></Avatar>",
     "accessibility": "Provide alt for meaningful images, or keep duplicated decorative images silent.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -134,7 +134,7 @@ export const shadcnComponents = {
   "shadcn/badge": {
     "name": "shadcn/badge",
     "summary": "Add a short status or category mark without creating a control.",
-    "importPath": "@tverderesi/tessellate/shadcn/badge",
+    "importPath": "@tverderesi/tessellate/badge",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -148,7 +148,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Badge } from \"@tverderesi/tessellate/shadcn/badge\";\n\n<Badge intent=\"secondary\">In review</Badge>",
+    "example": "import { Badge } from \"@tverderesi/tessellate/badge\";\n\n<Badge intent=\"secondary\">In review</Badge>",
     "accessibility": "Use visible text for status independently of color; interactive badges need a real anchor or button via asChild.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -159,7 +159,7 @@ export const shadcnComponents = {
   "shadcn/breadcrumb": {
     "name": "shadcn/breadcrumb",
     "summary": "Describe a path to the current page.",
-    "importPath": "@tverderesi/tessellate/shadcn/breadcrumb",
+    "importPath": "@tverderesi/tessellate/breadcrumb",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -168,7 +168,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from \"@tverderesi/tessellate/shadcn/breadcrumb\";\n\n<Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href=\"#library\">Library</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>Recent</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>",
+    "example": "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from \"@tverderesi/tessellate/breadcrumb\";\n\n<Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href=\"#library\">Library</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>Recent</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>",
     "accessibility": "Keep one current page and real links for ancestors. Decorative separators should not receive focus.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -179,7 +179,7 @@ export const shadcnComponents = {
   "shadcn/bubble": {
     "name": "shadcn/bubble",
     "summary": "Show related short messages in visual bubbles.",
-    "importPath": "@tverderesi/tessellate/shadcn/bubble",
+    "importPath": "@tverderesi/tessellate/bubble",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -188,7 +188,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { BubbleGroup, Bubble, BubbleContent } from \"@tverderesi/tessellate/shadcn/bubble\";\n\n<BubbleGroup><Bubble><BubbleContent>Can we review the draft?</BubbleContent></Bubble><Bubble intent=\"muted\"><BubbleContent>Yes, this afternoon.</BubbleContent></Bubble></BubbleGroup>",
+    "example": "import { BubbleGroup, Bubble, BubbleContent } from \"@tverderesi/tessellate/bubble\";\n\n<BubbleGroup><Bubble><BubbleContent>Can we review the draft?</BubbleContent></Bubble><Bubble intent=\"muted\"><BubbleContent>Yes, this afternoon.</BubbleContent></Bubble></BubbleGroup>",
     "accessibility": "Do not rely on the background color to identify the speaker. Group each message with its author in your chat view.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -229,7 +229,7 @@ export const shadcnComponents = {
   "shadcn/button-group": {
     "name": "shadcn/button-group",
     "summary": "Visually group related buttons while preserving their native behavior.",
-    "importPath": "@tverderesi/tessellate/shadcn/button-group",
+    "importPath": "@tverderesi/tessellate/button-group",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -238,7 +238,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from \"@tverderesi/tessellate/shadcn/button-group\";\n\n<ButtonGroup aria-label=\"Export formats\"><ButtonGroupText>Export</ButtonGroupText><ButtonGroupSeparator /><button type=\"button\">CSV</button><button type=\"button\">JSON</button></ButtonGroup>",
+    "example": "import { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from \"@tverderesi/tessellate/button-group\";\n\n<ButtonGroup aria-label=\"Export formats\"><ButtonGroupText>Export</ButtonGroupText><ButtonGroupSeparator /><button type=\"button\">CSV</button><button type=\"button\">JSON</button></ButtonGroup>",
     "accessibility": "Provide a group label; this group does not implement toolbar roving focus.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -249,10 +249,10 @@ export const shadcnComponents = {
   "shadcn/card": {
     "name": "shadcn/card",
     "summary": "Organize related content with header, body, optional action and footer.",
-    "importPath": "@tverderesi/tessellate/shadcn/card",
+    "importPath": "@tverderesi/tessellate/card",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [],
-    "example": "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@tverderesi/tessellate/shadcn/card\";\n\n<Card><CardHeader><CardTitle>Project notes</CardTitle><CardDescription>Updated today</CardDescription></CardHeader><CardContent>Three comments</CardContent></Card>",
+    "example": "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@tverderesi/tessellate/card\";\n\n<Card><CardHeader><CardTitle>Project notes</CardTitle><CardDescription>Updated today</CardDescription></CardHeader><CardContent>Three comments</CardContent></Card>",
     "accessibility": "Cards do not create interactions; use a real heading and a named link or button as needed.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -263,7 +263,7 @@ export const shadcnComponents = {
   "shadcn/carousel": {
     "name": "shadcn/carousel",
     "summary": "Browse a collection one slide at a time.",
-    "importPath": "@tverderesi/tessellate/shadcn/carousel",
+    "importPath": "@tverderesi/tessellate/carousel",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -277,7 +277,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from \"@tverderesi/tessellate/shadcn/carousel\";\n\n<Carousel className=\"mx-auto w-60\" aria-label=\"Sample covers\"><CarouselContent>{[\"Gallery\", \"Archive\", \"Workshop\"].map((title) => <CarouselItem key={title}><div className=\"rounded-md border p-6\">{title}</div></CarouselItem>)}</CarouselContent><CarouselPrevious className=\"left-2\" /><CarouselNext className=\"right-2\" /></Carousel>",
+    "example": "import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from \"@tverderesi/tessellate/carousel\";\n\n<Carousel className=\"mx-auto w-60\" aria-label=\"Sample covers\"><CarouselContent>{[\"Gallery\", \"Archive\", \"Workshop\"].map((title) => <CarouselItem key={title}><div className=\"rounded-md border p-6\">{title}</div></CarouselItem>)}</CarouselContent><CarouselPrevious className=\"left-2\" /><CarouselNext className=\"right-2\" /></Carousel>",
     "accessibility": "Name the carousel, keep previous and next reachable, and never depend only on swiping.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -313,7 +313,7 @@ export const shadcnComponents = {
   "shadcn/collapsible": {
     "name": "shadcn/collapsible",
     "summary": "Reveal or hide a disclosure region.",
-    "importPath": "@tverderesi/tessellate/shadcn/collapsible",
+    "importPath": "@tverderesi/tessellate/collapsible",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -327,7 +327,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Collapsible, CollapsibleTrigger, CollapsibleContent } from \"@tverderesi/tessellate/shadcn/collapsible\";\n\n<Collapsible><CollapsibleTrigger>Related items</CollapsibleTrigger><CollapsibleContent>Research notes and meeting agenda.</CollapsibleContent></Collapsible>",
+    "example": "import { Collapsible, CollapsibleTrigger, CollapsibleContent } from \"@tverderesi/tessellate/collapsible\";\n\n<Collapsible><CollapsibleTrigger>Related items</CollapsibleTrigger><CollapsibleContent>Research notes and meeting agenda.</CollapsibleContent></Collapsible>",
     "accessibility": "Name the trigger for the content it controls.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -373,7 +373,7 @@ export const shadcnComponents = {
   "shadcn/context-menu": {
     "name": "shadcn/context-menu",
     "summary": "Open a menu of contextual actions by pointer or keyboard gesture.",
-    "importPath": "@tverderesi/tessellate/shadcn/context-menu",
+    "importPath": "@tverderesi/tessellate/context-menu",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -387,7 +387,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel } from \"@tverderesi/tessellate/shadcn/context-menu\";\n\n<ContextMenu><ContextMenuTrigger asChild><button type=\"button\" className=\"rounded-md border px-4 py-3\">Library context actions</button></ContextMenuTrigger><ContextMenuContent><ContextMenuLabel>Library actions</ContextMenuLabel><ContextMenuItem>Open</ContextMenuItem><ContextMenuItem>Copy title</ContextMenuItem></ContextMenuContent></ContextMenu>",
+    "example": "import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLabel } from \"@tverderesi/tessellate/context-menu\";\n\n<ContextMenu><ContextMenuTrigger asChild><button type=\"button\" className=\"rounded-md border px-4 py-3\">Library context actions</button></ContextMenuTrigger><ContextMenuContent><ContextMenuLabel>Library actions</ContextMenuLabel><ContextMenuItem>Open</ContextMenuItem><ContextMenuItem>Copy title</ContextMenuItem></ContextMenuContent></ContextMenu>",
     "accessibility": "Provide an equivalent discoverable action for touch and keyboard users, and focusable targets.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -423,7 +423,7 @@ export const shadcnComponents = {
   "shadcn/direction": {
     "name": "shadcn/direction",
     "summary": "Provide the reading direction for Radix controls.",
-    "importPath": "@tverderesi/tessellate/shadcn/direction",
+    "importPath": "@tverderesi/tessellate/direction",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -432,7 +432,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { DirectionProvider, useDirection } from \"@tverderesi/tessellate/shadcn/direction\";\n\nfunction DirectionExample() { const dir = useDirection(); return <span dir={dir}>Reading direction: {dir}</span>; }\n<DirectionProvider dir=\"rtl\"><DirectionExample /></DirectionProvider>",
+    "example": "import { DirectionProvider, useDirection } from \"@tverderesi/tessellate/direction\";\n\nfunction DirectionExample() { const dir = useDirection(); return <span dir={dir}>Reading direction: {dir}</span>; }\n<DirectionProvider dir=\"rtl\"><DirectionExample /></DirectionProvider>",
     "accessibility": "Also set the corresponding DOM dir attribute on the relevant content; the provider only governs direction-aware controls.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -443,7 +443,7 @@ export const shadcnComponents = {
   "shadcn/drawer": {
     "name": "shadcn/drawer",
     "summary": "Open a labelled drawer from an edge.",
-    "importPath": "@tverderesi/tessellate/shadcn/drawer",
+    "importPath": "@tverderesi/tessellate/drawer",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -457,7 +457,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose } from \"@tverderesi/tessellate/shadcn/drawer\";\n\n<Drawer><DrawerTrigger>Open preview drawer</DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Preview drawer</DrawerTitle><DrawerDescription>Details for the fictional sample.</DrawerDescription></DrawerHeader><DrawerClose className=\"m-4\">Close preview</DrawerClose></DrawerContent></Drawer>",
+    "example": "import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose } from \"@tverderesi/tessellate/drawer\";\n\n<Drawer><DrawerTrigger>Open preview drawer</DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Preview drawer</DrawerTitle><DrawerDescription>Details for the fictional sample.</DrawerDescription></DrawerHeader><DrawerClose className=\"m-4\">Close preview</DrawerClose></DrawerContent></Drawer>",
     "accessibility": "Always supply a title and close action. Keep every gesture available through another control.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -493,7 +493,7 @@ export const shadcnComponents = {
   "shadcn/empty": {
     "name": "shadcn/empty",
     "summary": "Give empty results a title, explanation and optional next action.",
-    "importPath": "@tverderesi/tessellate/shadcn/empty",
+    "importPath": "@tverderesi/tessellate/empty",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -502,7 +502,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from \"@tverderesi/tessellate/shadcn/empty\";\n\n<Empty><EmptyHeader><EmptyTitle>No drafts</EmptyTitle><EmptyDescription>Create a draft to get started.</EmptyDescription></EmptyHeader></Empty>",
+    "example": "import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from \"@tverderesi/tessellate/empty\";\n\n<Empty><EmptyHeader><EmptyTitle>No drafts</EmptyTitle><EmptyDescription>Create a draft to get started.</EmptyDescription></EmptyHeader></Empty>",
     "accessibility": "Use clear text and a named control for any next action.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -533,7 +533,7 @@ export const shadcnComponents = {
   "shadcn/hover-card": {
     "name": "shadcn/hover-card",
     "summary": "Preview supplementary content on pointer hover.",
-    "importPath": "@tverderesi/tessellate/shadcn/hover-card",
+    "importPath": "@tverderesi/tessellate/hover-card",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -547,7 +547,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { HoverCard, HoverCardTrigger, HoverCardContent } from \"@tverderesi/tessellate/shadcn/hover-card\";\n\n<HoverCard><HoverCardTrigger asChild><a href=\"#person\">About Ada</a></HoverCardTrigger><HoverCardContent>Fictional example profile</HoverCardContent></HoverCard>",
+    "example": "import { HoverCard, HoverCardTrigger, HoverCardContent } from \"@tverderesi/tessellate/hover-card\";\n\n<HoverCard><HoverCardTrigger asChild><a href=\"#person\">About Ada</a></HoverCardTrigger><HoverCardContent>Fictional example profile</HoverCardContent></HoverCard>",
     "accessibility": "Don\u2019t put essential information or actions only in the card; it is supplementary to a usable trigger.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -588,7 +588,7 @@ export const shadcnComponents = {
   "shadcn/input-group": {
     "name": "shadcn/input-group",
     "summary": "Compose a text field with complementary actions or labels.",
-    "importPath": "@tverderesi/tessellate/shadcn/input-group",
+    "importPath": "@tverderesi/tessellate/input-group",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -597,7 +597,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { InputGroup, InputGroupAddon, InputGroupText, InputGroupInput } from \"@tverderesi/tessellate/shadcn/input-group\";\n\n<InputGroup><InputGroupInput name=\"amount\" aria-label=\"Amount in dollars\" inputMode=\"decimal\" /><InputGroupAddon><InputGroupText>USD</InputGroupText></InputGroupAddon></InputGroup>",
+    "example": "import { InputGroup, InputGroupAddon, InputGroupText, InputGroupInput } from \"@tverderesi/tessellate/input-group\";\n\n<InputGroup><InputGroupInput name=\"amount\" aria-label=\"Amount in dollars\" inputMode=\"decimal\" /><InputGroupAddon><InputGroupText>USD</InputGroupText></InputGroupAddon></InputGroup>",
     "accessibility": "Give the control its own accessible label; a decorative addon should not be the only indication of meaning.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -608,7 +608,7 @@ export const shadcnComponents = {
   "shadcn/input-otp": {
     "name": "shadcn/input-otp",
     "summary": "Enter a one-time code as one labelled field.",
-    "importPath": "@tverderesi/tessellate/shadcn/input-otp",
+    "importPath": "@tverderesi/tessellate/input-otp",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -622,7 +622,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { InputOTP, InputOTPGroup, InputOTPSlot } from \"@tverderesi/tessellate/shadcn/input-otp\";\n\n<InputOTP aria-label=\"Verification code\" maxLength={6}><InputOTPGroup>{Array.from({length: 6}, (_, index) => <InputOTPSlot key={index} index={index} />)}</InputOTPGroup></InputOTP>",
+    "example": "import { InputOTP, InputOTPGroup, InputOTPSlot } from \"@tverderesi/tessellate/input-otp\";\n\n<InputOTP aria-label=\"Verification code\" maxLength={6}><InputOTPGroup>{Array.from({length: 6}, (_, index) => <InputOTPSlot key={index} index={index} />)}</InputOTPGroup></InputOTP>",
     "accessibility": "Give the single input a name and allow pasting the whole code. Do not force users to tab through six fields.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -633,7 +633,7 @@ export const shadcnComponents = {
   "shadcn/item": {
     "name": "shadcn/item",
     "summary": "Present a reusable list item or action summary.",
-    "importPath": "@tverderesi/tessellate/shadcn/item",
+    "importPath": "@tverderesi/tessellate/item",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -652,7 +652,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Item, ItemContent, ItemTitle, ItemDescription } from \"@tverderesi/tessellate/shadcn/item\";\n\n<Item intent=\"outline\"><ItemContent><ItemTitle>Project brief</ItemTitle><ItemDescription>Reviewed yesterday</ItemDescription></ItemContent></Item>",
+    "example": "import { Item, ItemContent, ItemTitle, ItemDescription } from \"@tverderesi/tessellate/item\";\n\n<Item intent=\"outline\"><ItemContent><ItemTitle>Project brief</ItemTitle><ItemDescription>Reviewed yesterday</ItemDescription></ItemContent></Item>",
     "accessibility": "Non-interactive items should not be focusable; asChild needs a valid named control.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -663,10 +663,10 @@ export const shadcnComponents = {
   "shadcn/kbd": {
     "name": "shadcn/kbd",
     "summary": "Represent keyboard keys in UI instructions.",
-    "importPath": "@tverderesi/tessellate/shadcn/kbd",
+    "importPath": "@tverderesi/tessellate/kbd",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [],
-    "example": "import { Kbd, KbdGroup } from \"@tverderesi/tessellate/shadcn/kbd\";\n\n<KbdGroup><Kbd>Ctrl</Kbd><Kbd>K</Kbd></KbdGroup>",
+    "example": "import { Kbd, KbdGroup } from \"@tverderesi/tessellate/kbd\";\n\n<KbdGroup><Kbd>Ctrl</Kbd><Kbd>K</Kbd></KbdGroup>",
     "accessibility": "Write shortcuts as text in addition to visually separated keycaps where helpful.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -697,7 +697,7 @@ export const shadcnComponents = {
   "shadcn/marker": {
     "name": "shadcn/marker",
     "summary": "Highlight short inline markers.",
-    "importPath": "@tverderesi/tessellate/shadcn/marker",
+    "importPath": "@tverderesi/tessellate/marker",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -711,7 +711,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Marker, MarkerContent } from \"@tverderesi/tessellate/shadcn/marker\";\n\n<div className=\"flex items-center gap-2\"><Marker><MarkerContent>New</MarkerContent></Marker><Marker><MarkerContent>Review</MarkerContent></Marker></div>",
+    "example": "import { Marker, MarkerContent } from \"@tverderesi/tessellate/marker\";\n\n<div className=\"flex items-center gap-2\"><Marker><MarkerContent>New</MarkerContent></Marker><Marker><MarkerContent>Review</MarkerContent></Marker></div>",
     "accessibility": "Use text or another noncolor cue to make status clear.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -722,7 +722,7 @@ export const shadcnComponents = {
   "shadcn/menubar": {
     "name": "shadcn/menubar",
     "summary": "Present a desktop-style row of application menus.",
-    "importPath": "@tverderesi/tessellate/shadcn/menubar",
+    "importPath": "@tverderesi/tessellate/menubar",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -736,7 +736,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from \"@tverderesi/tessellate/shadcn/menubar\";\n\n<Menubar><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>New file</MenubarItem><MenubarItem>Open file</MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>View</MenubarTrigger><MenubarContent><MenubarItem>List view</MenubarItem></MenubarContent></MenubarMenu></Menubar>",
+    "example": "import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from \"@tverderesi/tessellate/menubar\";\n\n<Menubar><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>New file</MenubarItem><MenubarItem>Open file</MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>View</MenubarTrigger><MenubarContent><MenubarItem>List view</MenubarItem></MenubarContent></MenubarMenu></Menubar>",
     "accessibility": "Use native keyboard menu behavior and give each menu/item a clear name.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -747,7 +747,7 @@ export const shadcnComponents = {
   "shadcn/message": {
     "name": "shadcn/message",
     "summary": "Present messages with author, body, and supporting details.",
-    "importPath": "@tverderesi/tessellate/shadcn/message",
+    "importPath": "@tverderesi/tessellate/message",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -756,7 +756,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { MessageGroup, Message, MessageAvatar, MessageHeader, MessageContent, MessageFooter } from \"@tverderesi/tessellate/shadcn/message\";\n\n<MessageGroup><Message><MessageAvatar aria-hidden=\"true\">AD</MessageAvatar><MessageContent><MessageHeader>Ada</MessageHeader><p>The draft is ready.</p><MessageFooter>10:15</MessageFooter></MessageContent></Message></MessageGroup>",
+    "example": "import { MessageGroup, Message, MessageAvatar, MessageHeader, MessageContent, MessageFooter } from \"@tverderesi/tessellate/message\";\n\n<MessageGroup><Message><MessageAvatar aria-hidden=\"true\">AD</MessageAvatar><MessageContent><MessageHeader>Ada</MessageHeader><p>The draft is ready.</p><MessageFooter>10:15</MessageFooter></MessageContent></Message></MessageGroup>",
     "accessibility": "Render each author in text; app state owns ordering and announcements.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -767,7 +767,7 @@ export const shadcnComponents = {
   "shadcn/native-select": {
     "name": "shadcn/native-select",
     "summary": "Style a browser-native select and its options.",
-    "importPath": "@tverderesi/tessellate/shadcn/native-select",
+    "importPath": "@tverderesi/tessellate/native-select",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -781,7 +781,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { NativeSelect, NativeSelectOption } from \"@tverderesi/tessellate/shadcn/native-select\";\n\n<label>Sort by <NativeSelect defaultValue=\"title\"><NativeSelectOption value=\"title\">Title</NativeSelectOption><NativeSelectOption value=\"date\">Date added</NativeSelectOption></NativeSelect></label>",
+    "example": "import { NativeSelect, NativeSelectOption } from \"@tverderesi/tessellate/native-select\";\n\n<label>Sort by <NativeSelect defaultValue=\"title\"><NativeSelectOption value=\"title\">Title</NativeSelectOption><NativeSelectOption value=\"date\">Date added</NativeSelectOption></NativeSelect></label>",
     "accessibility": "Provide a visible label and unique values.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -792,7 +792,7 @@ export const shadcnComponents = {
   "shadcn/navigation-menu": {
     "name": "shadcn/navigation-menu",
     "summary": "Organize destination links with optional sections.",
-    "importPath": "@tverderesi/tessellate/shadcn/navigation-menu",
+    "importPath": "@tverderesi/tessellate/navigation-menu",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -806,7 +806,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from \"@tverderesi/tessellate/shadcn/navigation-menu\";\n\n<NavigationMenu aria-label=\"Example navigation\"><NavigationMenuList><NavigationMenuItem><NavigationMenuTrigger>Library</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuLink href=\"#recent\">Recent files</NavigationMenuLink></NavigationMenuContent></NavigationMenuItem></NavigationMenuList></NavigationMenu>",
+    "example": "import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from \"@tverderesi/tessellate/navigation-menu\";\n\n<NavigationMenu aria-label=\"Example navigation\"><NavigationMenuList><NavigationMenuItem><NavigationMenuTrigger>Library</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuLink href=\"#recent\">Recent files</NavigationMenuLink></NavigationMenuContent></NavigationMenuItem></NavigationMenuList></NavigationMenu>",
     "accessibility": "Use genuine links for destinations and avoid mixing application action-menu semantics with navigation.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -837,7 +837,7 @@ export const shadcnComponents = {
   "shadcn/popover": {
     "name": "shadcn/popover",
     "summary": "Display a floating interactive surface anchored to a trigger.",
-    "importPath": "@tverderesi/tessellate/shadcn/popover",
+    "importPath": "@tverderesi/tessellate/popover",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -856,7 +856,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription } from \"@tverderesi/tessellate/shadcn/popover\";\n\n<Popover><PopoverTrigger>Filter documents</PopoverTrigger><PopoverContent><PopoverHeader><PopoverTitle>Filter documents</PopoverTitle><PopoverDescription>Choose what to show.</PopoverDescription></PopoverHeader><label>Filter <input /></label></PopoverContent></Popover>",
+    "example": "import { Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription } from \"@tverderesi/tessellate/popover\";\n\n<Popover><PopoverTrigger>Filter documents</PopoverTrigger><PopoverContent><PopoverHeader><PopoverTitle>Filter documents</PopoverTitle><PopoverDescription>Choose what to show.</PopoverDescription></PopoverHeader><label>Filter <input /></label></PopoverContent></Popover>",
     "accessibility": "Name the trigger and contents; use controlled focus where appropriate, and keep Escape dismissal available.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -887,7 +887,7 @@ export const shadcnComponents = {
   "shadcn/radio-group": {
     "name": "shadcn/radio-group",
     "summary": "Select one option in a keyboard-navigable group.",
-    "importPath": "@tverderesi/tessellate/shadcn/radio-group",
+    "importPath": "@tverderesi/tessellate/radio-group",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -906,7 +906,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { RadioGroup, RadioGroupItem } from \"@tverderesi/tessellate/shadcn/radio-group\";\n\n<RadioGroup aria-label=\"Delivery frequency\" defaultValue=\"weekly\"><label><RadioGroupItem value=\"weekly\" /> Weekly</label><label><RadioGroupItem value=\"monthly\" /> Monthly</label></RadioGroup>",
+    "example": "import { RadioGroup, RadioGroupItem } from \"@tverderesi/tessellate/radio-group\";\n\n<RadioGroup aria-label=\"Delivery frequency\" defaultValue=\"weekly\"><label><RadioGroupItem value=\"weekly\" /> Weekly</label><label><RadioGroupItem value=\"monthly\" /> Monthly</label></RadioGroup>",
     "accessibility": "Name the group and give every option a clear label.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -917,7 +917,7 @@ export const shadcnComponents = {
   "shadcn/resizable": {
     "name": "shadcn/resizable",
     "summary": "Allow two adjacent panes to change size.",
-    "importPath": "@tverderesi/tessellate/shadcn/resizable",
+    "importPath": "@tverderesi/tessellate/resizable",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -931,7 +931,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from \"@tverderesi/tessellate/shadcn/resizable\";\n\n<ResizablePanelGroup className=\"min-h-28 rounded-md border\" orientation=\"horizontal\"><ResizablePanel defaultSize=\"45%\" minSize=\"20%\" className=\"p-3\">Sidebar</ResizablePanel><ResizableHandle aria-label=\"Resize sidebar\" withHandle /><ResizablePanel defaultSize=\"55%\" className=\"p-3\">Details</ResizablePanel></ResizablePanelGroup>",
+    "example": "import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from \"@tverderesi/tessellate/resizable\";\n\n<ResizablePanelGroup className=\"min-h-28 rounded-md border\" orientation=\"horizontal\"><ResizablePanel defaultSize=\"45%\" minSize=\"20%\" className=\"p-3\">Sidebar</ResizablePanel><ResizableHandle aria-label=\"Resize sidebar\" withHandle /><ResizablePanel defaultSize=\"55%\" className=\"p-3\">Details</ResizablePanel></ResizablePanelGroup>",
     "accessibility": "Label the keyboard-operable separator and provide practical minimum sizes.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -942,7 +942,7 @@ export const shadcnComponents = {
   "shadcn/scroll-area": {
     "name": "shadcn/scroll-area",
     "summary": "Provide a contained native-scroll viewport with optional custom scrollbars.",
-    "importPath": "@tverderesi/tessellate/shadcn/scroll-area",
+    "importPath": "@tverderesi/tessellate/scroll-area",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -951,7 +951,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { ScrollArea } from \"@tverderesi/tessellate/shadcn/scroll-area\";\n\n<ScrollArea className=\"h-24 w-48 rounded-md border\"><div className=\"p-3\">{Array.from({length: 12}, (_, i) => <p key={i}>Document {i + 1}</p>)}</div></ScrollArea>",
+    "example": "import { ScrollArea } from \"@tverderesi/tessellate/scroll-area\";\n\n<ScrollArea className=\"h-24 w-48 rounded-md border\"><div className=\"p-3\">{Array.from({length: 12}, (_, i) => <p key={i}>Document {i + 1}</p>)}</div></ScrollArea>",
     "accessibility": "Preserve keyboard access to scrollable content and avoid obscuring focus indicators with clipping.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -987,7 +987,7 @@ export const shadcnComponents = {
   "shadcn/separator": {
     "name": "shadcn/separator",
     "summary": "Visually or semantically divide groups.",
-    "importPath": "@tverderesi/tessellate/shadcn/separator",
+    "importPath": "@tverderesi/tessellate/separator",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -1001,7 +1001,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Separator } from \"@tverderesi/tessellate/shadcn/separator\";\n\n<div><p>Draft</p><Separator decorative={false} /><p>Published</p></div>",
+    "example": "import { Separator } from \"@tverderesi/tessellate/separator\";\n\n<div><p>Draft</p><Separator decorative={false} /><p>Published</p></div>",
     "accessibility": "Keep decorative dividers out of the accessibility tree; expose meaningful ones as separators.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1012,7 +1012,7 @@ export const shadcnComponents = {
   "shadcn/sheet": {
     "name": "shadcn/sheet",
     "summary": "Show a labelled modal panel attached to an edge.",
-    "importPath": "@tverderesi/tessellate/shadcn/sheet",
+    "importPath": "@tverderesi/tessellate/sheet",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -1026,7 +1026,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from \"@tverderesi/tessellate/shadcn/sheet\";\n\n<Sheet><SheetTrigger>Open inspector</SheetTrigger><SheetContent side=\"right\"><SheetHeader><SheetTitle>Inspector</SheetTitle><SheetDescription>Details for the selected item.</SheetDescription></SheetHeader><SheetClose>Return to library</SheetClose></SheetContent></Sheet>",
+    "example": "import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from \"@tverderesi/tessellate/sheet\";\n\n<Sheet><SheetTrigger>Open inspector</SheetTrigger><SheetContent side=\"right\"><SheetHeader><SheetTitle>Inspector</SheetTitle><SheetDescription>Details for the selected item.</SheetDescription></SheetHeader><SheetClose>Return to library</SheetClose></SheetContent></Sheet>",
     "accessibility": "Supply a title and clear dismissal action. Do not use this modal for a permanently docked inspector.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1037,10 +1037,10 @@ export const shadcnComponents = {
   "shadcn/skeleton": {
     "name": "shadcn/skeleton",
     "summary": "Render a visual placeholder while content loads.",
-    "importPath": "@tverderesi/tessellate/shadcn/skeleton",
+    "importPath": "@tverderesi/tessellate/skeleton",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [],
-    "example": "import { Skeleton } from \"@tverderesi/tessellate/shadcn/skeleton\";\n\n<div role=\"status\" aria-label=\"Loading library\"><Skeleton className=\"h-6 w-32\" /></div>",
+    "example": "import { Skeleton } from \"@tverderesi/tessellate/skeleton\";\n\n<div role=\"status\" aria-label=\"Loading library\"><Skeleton className=\"h-6 w-32\" /></div>",
     "accessibility": "Skeletons are decorative; announce loading on one surrounding status container when appropriate.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1051,7 +1051,7 @@ export const shadcnComponents = {
   "shadcn/slider": {
     "name": "shadcn/slider",
     "summary": "Adjust one or more values over a bounded range.",
-    "importPath": "@tverderesi/tessellate/shadcn/slider",
+    "importPath": "@tverderesi/tessellate/slider",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -1075,7 +1075,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Slider } from \"@tverderesi/tessellate/shadcn/slider\";\n\n<Slider aria-label=\"Volume\" defaultValue={[40]} min={0} max={100} step={5} />",
+    "example": "import { Slider } from \"@tverderesi/tessellate/slider\";\n\n<Slider aria-label=\"Volume\" defaultValue={[40]} min={0} max={100} step={5} />",
     "accessibility": "Name a single thumb with aria-label or aria-labelledby; pass one thumbLabels entry per thumb for a range.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1106,7 +1106,7 @@ export const shadcnComponents = {
   "shadcn/switch": {
     "name": "shadcn/switch",
     "summary": "Toggle a boolean setting.",
-    "importPath": "@tverderesi/tessellate/shadcn/switch",
+    "importPath": "@tverderesi/tessellate/switch",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -1120,7 +1120,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Switch } from \"@tverderesi/tessellate/shadcn/switch\";\n\n<div className=\"flex items-center gap-2\"><Switch id=\"notifications\" /><label htmlFor=\"notifications\">Notifications</label></div>",
+    "example": "import { Switch } from \"@tverderesi/tessellate/switch\";\n\n<div className=\"flex items-center gap-2\"><Switch id=\"notifications\" /><label htmlFor=\"notifications\">Notifications</label></div>",
     "accessibility": "Provide a stable label that does not change when switched on or off.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1131,10 +1131,10 @@ export const shadcnComponents = {
   "shadcn/table": {
     "name": "shadcn/table",
     "summary": "Render a native data table with a scrolling wrapper.",
-    "importPath": "@tverderesi/tessellate/shadcn/table",
+    "importPath": "@tverderesi/tessellate/table",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [],
-    "example": "import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableCaption } from \"@tverderesi/tessellate/shadcn/table\";\n\n<Table><TableCaption>Documents</TableCaption><TableHeader><TableRow><TableHead scope=\"col\">Title</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Plan</TableCell></TableRow></TableBody></Table>",
+    "example": "import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableCaption } from \"@tverderesi/tessellate/table\";\n\n<Table><TableCaption>Documents</TableCaption><TableHeader><TableRow><TableHead scope=\"col\">Title</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Plan</TableCell></TableRow></TableBody></Table>",
     "accessibility": "Use a meaningful caption and scope on headers. This does not add sorting or grid keyboard behavior.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1200,7 +1200,7 @@ export const shadcnComponents = {
   "shadcn/toggle": {
     "name": "shadcn/toggle",
     "summary": "Toggle a pressed state on a named button.",
-    "importPath": "@tverderesi/tessellate/shadcn/toggle",
+    "importPath": "@tverderesi/tessellate/toggle",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -1219,7 +1219,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Toggle } from \"@tverderesi/tessellate/shadcn/toggle\";\n\n<Toggle intent=\"outline\" aria-label=\"Bold text\">Bold</Toggle>",
+    "example": "import { Toggle } from \"@tverderesi/tessellate/toggle\";\n\n<Toggle intent=\"outline\" aria-label=\"Bold text\">Bold</Toggle>",
     "accessibility": "Keep its accessible name stable and use aria-pressed rather than relabeling the button.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
@@ -1230,7 +1230,7 @@ export const shadcnComponents = {
   "shadcn/toggle-group": {
     "name": "shadcn/toggle-group",
     "summary": "Group related toggle buttons with roving focus.",
-    "importPath": "@tverderesi/tessellate/shadcn/toggle-group",
+    "importPath": "@tverderesi/tessellate/toggle-group",
     "cssPath": "@tverderesi/tessellate/styles/shadcn-upstream.css",
     "props": [
       {
@@ -1249,7 +1249,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { ToggleGroup, ToggleGroupItem } from \"@tverderesi/tessellate/shadcn/toggle-group\";\n\n<ToggleGroup type=\"single\" defaultValue=\"grid\" aria-label=\"View mode\"><ToggleGroupItem value=\"grid\" aria-label=\"Grid view\">Grid</ToggleGroupItem><ToggleGroupItem value=\"list\" aria-label=\"List view\">List</ToggleGroupItem></ToggleGroup>",
+    "example": "import { ToggleGroup, ToggleGroupItem } from \"@tverderesi/tessellate/toggle-group\";\n\n<ToggleGroup type=\"single\" defaultValue=\"grid\" aria-label=\"View mode\"><ToggleGroupItem value=\"grid\" aria-label=\"Grid view\">Grid</ToggleGroupItem><ToggleGroupItem value=\"list\" aria-label=\"List view\">List</ToggleGroupItem></ToggleGroup>",
     "accessibility": "Name the group and each icon-only control; do not confuse pressed states with tabs.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."
