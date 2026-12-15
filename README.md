@@ -5,6 +5,33 @@ package owns accessible behavior, composition, and CSS variable contracts.
 Each consumer owns its theme. No app palette, Tailwind plugin, or DaisyUI
 dependency is bundled.
 
+## What Tessellate should save you from writing
+
+Use Radix, Base UI, or native elements for the interaction they already
+implement. Tessellate should remove recurring app-side composition, not merely
+rename those primitives or reimplement their keyboard and focus behavior.
+Apps supply their content, actions, state, and theme. Existing low-level parts
+remain available for unusual layouts.
+
+An action menu is a trigger and a list, not a tree of plumbing:
+
+```tsx
+import { DropdownMenu } from '@tverderesi/tessellate/dropdown-menu';
+import '@tverderesi/tessellate/styles/dropdown-menu.css';
+
+<DropdownMenu
+  trigger={<button type="button">File actions</button>}
+  items={[
+    { id: 'rename', label: 'Rename', onSelect: rename },
+    { id: 'archive', label: 'Archive', tone: 'destructive', onSelect: archive },
+  ]}
+/>
+```
+
+Groups, separators, and controlled checkboxes use the same list. Focus,
+typeahead, and Escape are Radix behavior. For ordinary form values, use a
+Select instead.
+
 ## Import just what you need
 
 ```tsx

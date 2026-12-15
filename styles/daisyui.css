@@ -22,3 +22,13 @@
   --ds-button-focus: var(--color-primary, Highlight);
   --ds-button-radius: var(--radius-field, .5rem);
 }
+
+:root {
+  --ds-menu-background: var(--color-base-100, Canvas);
+  --ds-menu-foreground: var(--color-base-content, CanvasText);
+  --ds-menu-border: var(--color-base-300, GrayText);
+  --ds-menu-highlight: var(--color-primary, Highlight);
+  --ds-menu-highlight-foreground: var(--color-primary-content, HighlightText);
+  --ds-menu-radius: var(--radius-box, .5rem);
+  --ds-menu-destructive: var(--color-error, #b42318);
+}

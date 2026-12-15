@@ -22,3 +22,13 @@
   --ds-button-focus: var(--ring, Highlight);
   --ds-button-radius: calc(var(--radius, .625rem) - 2px);
 }
+
+:root {
+  --ds-menu-background: var(--popover, Canvas);
+  --ds-menu-foreground: var(--popover-foreground, CanvasText);
+  --ds-menu-border: var(--border, GrayText);
+  --ds-menu-highlight: var(--accent, Highlight);
+  --ds-menu-highlight-foreground: var(--accent-foreground, HighlightText);
+  --ds-menu-radius: var(--radius, .5rem);
+  --ds-menu-destructive: var(--destructive, #b42318);
+}
