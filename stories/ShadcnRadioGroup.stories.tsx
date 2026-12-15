@@ -1,4 +1,4 @@
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioGroup, RadioGroupItem } from '../src/shadcn/radio-group.js';
 import { ShadcnPreview } from './ShadcnPreview';
@@ -16,7 +16,9 @@ export const KeyboardSelection: Story = {
     weekly.focus();
     await userEvent.keyboard('{ArrowDown}');
     const monthly = canvas.getByRole('radio', { name: 'Monthly' });
-    await waitFor(() => expect(monthly).toHaveFocus());
-    await expect(monthly).toBeChecked();
+    await waitFor(async () => {
+      await expect(monthly).toHaveFocus();
+      await expect(monthly).toBeChecked();
+    });
   },
 };

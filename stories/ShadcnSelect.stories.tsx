@@ -15,8 +15,11 @@ export const KeyboardSelection: Story = {
     const control = canvas.getByRole('combobox', { name: 'Sort documents' });
     control.focus();
     await userEvent.keyboard('{ArrowDown}');
-    await body.findByRole('listbox');
-    await userEvent.keyboard('{End}{Enter}');
+    const list = await body.findByRole('listbox');
+    await waitFor(() => expect(within(list).getByRole('option', { name: 'Title' })).toHaveFocus());
+    await userEvent.keyboard('{End}');
+    await waitFor(() => expect(within(list).getByRole('option', { name: 'Date added' })).toHaveFocus());
+    await userEvent.keyboard('{Enter}');
     await expect(control).toHaveTextContent('Date added');
     await waitFor(() => expect(control).toHaveFocus());
   },
