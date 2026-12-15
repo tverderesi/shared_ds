@@ -37,7 +37,6 @@ const preview: Preview = {
   initialGlobals: { recipe: 'shadcn', daisyTheme: 'light', appTheme: 'default' },
   parameters: {
     docs: { page: ComponentDocsPage },
-    options: { storySort: { method: 'alphabetical', order: ['Overview', 'Component reference', 'Components'] } },
   },
   decorators: [
     (Story, { viewMode, title, id }) => {
