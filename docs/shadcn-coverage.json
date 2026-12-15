@@ -8,7 +8,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/accordion",
-      "importPath": "@tverderesi/tessellate/shadcn/accordion",
+      "importPath": "@tverderesi/tessellate/accordion",
       "storybookId": "components-accordion--default"
     },
     {
@@ -17,7 +17,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/alert",
-      "importPath": "@tverderesi/tessellate/shadcn/alert",
+      "importPath": "@tverderesi/tessellate/alert",
       "storybookId": "components-alert--default"
     },
     {
@@ -26,7 +26,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/alert-dialog",
-      "importPath": "@tverderesi/tessellate/shadcn/alert-dialog",
+      "importPath": "@tverderesi/tessellate/alert-dialog",
       "storybookId": "components-alert-dialog--default"
     },
     {
@@ -35,7 +35,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/aspect-ratio",
-      "importPath": "@tverderesi/tessellate/shadcn/aspect-ratio",
+      "importPath": "@tverderesi/tessellate/aspect-ratio",
       "storybookId": "components-aspect-ratio--default"
     },
     {
@@ -44,7 +44,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/attachment",
-      "importPath": "@tverderesi/tessellate/shadcn/attachment",
+      "importPath": "@tverderesi/tessellate/attachment",
       "storybookId": "components-attachment--default"
     },
     {
@@ -53,7 +53,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/avatar",
-      "importPath": "@tverderesi/tessellate/shadcn/avatar",
+      "importPath": "@tverderesi/tessellate/avatar",
       "storybookId": "components-avatar--default"
     },
     {
@@ -62,7 +62,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/badge",
-      "importPath": "@tverderesi/tessellate/shadcn/badge",
+      "importPath": "@tverderesi/tessellate/badge",
       "storybookId": "components-badge--default"
     },
     {
@@ -71,7 +71,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/breadcrumb",
-      "importPath": "@tverderesi/tessellate/shadcn/breadcrumb",
+      "importPath": "@tverderesi/tessellate/breadcrumb",
       "storybookId": "components-breadcrumb--default"
     },
     {
@@ -80,7 +80,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/bubble",
-      "importPath": "@tverderesi/tessellate/shadcn/bubble",
+      "importPath": "@tverderesi/tessellate/bubble",
       "storybookId": "components-bubble--default"
     },
     {
@@ -98,7 +98,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/button-group",
-      "importPath": "@tverderesi/tessellate/shadcn/button-group",
+      "importPath": "@tverderesi/tessellate/button-group",
       "storybookId": "components-button-group--default"
     },
     {
@@ -114,7 +114,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/card",
-      "importPath": "@tverderesi/tessellate/shadcn/card",
+      "importPath": "@tverderesi/tessellate/card",
       "storybookId": "components-card--default"
     },
     {
@@ -123,7 +123,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/carousel",
-      "importPath": "@tverderesi/tessellate/shadcn/carousel",
+      "importPath": "@tverderesi/tessellate/carousel",
       "storybookId": "components-carousel--default"
     },
     {
@@ -155,7 +155,7 @@
       "status": "available",
       "relatedTessellate": "disclosure",
       "upstream": "https://ui.shadcn.com/docs/components/collapsible",
-      "importPath": "@tverderesi/tessellate/shadcn/collapsible",
+      "importPath": "@tverderesi/tessellate/collapsible",
       "storybookId": "components-collapsible--default"
     },
     {
@@ -180,7 +180,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/context-menu",
-      "importPath": "@tverderesi/tessellate/shadcn/context-menu",
+      "importPath": "@tverderesi/tessellate/context-menu",
       "storybookId": "components-context-menu--default"
     },
     {
@@ -212,7 +212,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/direction",
-      "importPath": "@tverderesi/tessellate/shadcn/direction",
+      "importPath": "@tverderesi/tessellate/direction",
       "storybookId": "components-direction--default"
     },
     {
@@ -221,7 +221,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/drawer",
-      "importPath": "@tverderesi/tessellate/shadcn/drawer",
+      "importPath": "@tverderesi/tessellate/drawer",
       "storybookId": "components-drawer--default"
     },
     {
@@ -239,7 +239,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/empty",
-      "importPath": "@tverderesi/tessellate/shadcn/empty",
+      "importPath": "@tverderesi/tessellate/empty",
       "storybookId": "components-empty--default"
     },
     {
@@ -257,7 +257,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/hover-card",
-      "importPath": "@tverderesi/tessellate/shadcn/hover-card",
+      "importPath": "@tverderesi/tessellate/hover-card",
       "storybookId": "components-hover-card--default"
     },
     {
@@ -275,7 +275,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/input-group",
-      "importPath": "@tverderesi/tessellate/shadcn/input-group",
+      "importPath": "@tverderesi/tessellate/input-group",
       "storybookId": "components-input-group--default"
     },
     {
@@ -284,7 +284,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/input-otp",
-      "importPath": "@tverderesi/tessellate/shadcn/input-otp",
+      "importPath": "@tverderesi/tessellate/input-otp",
       "storybookId": "components-input-otp--default"
     },
     {
@@ -293,7 +293,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/item",
-      "importPath": "@tverderesi/tessellate/shadcn/item",
+      "importPath": "@tverderesi/tessellate/item",
       "storybookId": "components-item--default"
     },
     {
@@ -302,7 +302,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/kbd",
-      "importPath": "@tverderesi/tessellate/shadcn/kbd",
+      "importPath": "@tverderesi/tessellate/kbd",
       "storybookId": "components-kbd--default"
     },
     {
@@ -320,7 +320,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/marker",
-      "importPath": "@tverderesi/tessellate/shadcn/marker",
+      "importPath": "@tverderesi/tessellate/marker",
       "storybookId": "components-marker--default"
     },
     {
@@ -329,7 +329,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/menubar",
-      "importPath": "@tverderesi/tessellate/shadcn/menubar",
+      "importPath": "@tverderesi/tessellate/menubar",
       "storybookId": "components-menubar--default"
     },
     {
@@ -338,7 +338,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/message",
-      "importPath": "@tverderesi/tessellate/shadcn/message",
+      "importPath": "@tverderesi/tessellate/message",
       "storybookId": "components-message--default"
     },
     {
@@ -354,7 +354,7 @@
       "status": "available",
       "relatedTessellate": "select",
       "upstream": "https://ui.shadcn.com/docs/components/native-select",
-      "importPath": "@tverderesi/tessellate/shadcn/native-select",
+      "importPath": "@tverderesi/tessellate/native-select",
       "storybookId": "components-native-select--default"
     },
     {
@@ -363,7 +363,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/navigation-menu",
-      "importPath": "@tverderesi/tessellate/shadcn/navigation-menu",
+      "importPath": "@tverderesi/tessellate/navigation-menu",
       "storybookId": "components-navigation-menu--default"
     },
     {
@@ -381,7 +381,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/popover",
-      "importPath": "@tverderesi/tessellate/shadcn/popover",
+      "importPath": "@tverderesi/tessellate/popover",
       "storybookId": "components-popover--default"
     },
     {
@@ -406,7 +406,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/radio-group",
-      "importPath": "@tverderesi/tessellate/shadcn/radio-group",
+      "importPath": "@tverderesi/tessellate/radio-group",
       "storybookId": "components-radio-group--default"
     },
     {
@@ -415,7 +415,7 @@
       "status": "available",
       "relatedTessellate": "pane-resize-handle",
       "upstream": "https://ui.shadcn.com/docs/components/resizable",
-      "importPath": "@tverderesi/tessellate/shadcn/resizable",
+      "importPath": "@tverderesi/tessellate/resizable",
       "storybookId": "components-resizable--default"
     },
     {
@@ -424,7 +424,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/scroll-area",
-      "importPath": "@tverderesi/tessellate/shadcn/scroll-area",
+      "importPath": "@tverderesi/tessellate/scroll-area",
       "storybookId": "components-scroll-area--default"
     },
     {
@@ -442,7 +442,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/separator",
-      "importPath": "@tverderesi/tessellate/shadcn/separator",
+      "importPath": "@tverderesi/tessellate/separator",
       "storybookId": "components-separator--default"
     },
     {
@@ -451,7 +451,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/sheet",
-      "importPath": "@tverderesi/tessellate/shadcn/sheet",
+      "importPath": "@tverderesi/tessellate/sheet",
       "storybookId": "components-sheet--default"
     },
     {
@@ -467,7 +467,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/skeleton",
-      "importPath": "@tverderesi/tessellate/shadcn/skeleton",
+      "importPath": "@tverderesi/tessellate/skeleton",
       "storybookId": "components-skeleton--default"
     },
     {
@@ -476,7 +476,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/slider",
-      "importPath": "@tverderesi/tessellate/shadcn/slider",
+      "importPath": "@tverderesi/tessellate/slider",
       "storybookId": "components-slider--default"
     },
     {
@@ -494,7 +494,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/switch",
-      "importPath": "@tverderesi/tessellate/shadcn/switch",
+      "importPath": "@tverderesi/tessellate/switch",
       "storybookId": "components-switch--default"
     },
     {
@@ -503,7 +503,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/table",
-      "importPath": "@tverderesi/tessellate/shadcn/table",
+      "importPath": "@tverderesi/tessellate/table",
       "storybookId": "components-table--default"
     },
     {
@@ -537,7 +537,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/toggle",
-      "importPath": "@tverderesi/tessellate/shadcn/toggle",
+      "importPath": "@tverderesi/tessellate/toggle",
       "storybookId": "components-toggle--default"
     },
     {
@@ -546,7 +546,7 @@
       "status": "available",
       "relatedTessellate": null,
       "upstream": "https://ui.shadcn.com/docs/components/toggle-group",
-      "importPath": "@tverderesi/tessellate/shadcn/toggle-group",
+      "importPath": "@tverderesi/tessellate/toggle-group",
       "storybookId": "components-toggle-group--default"
     },
     {
