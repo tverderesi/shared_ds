@@ -112,16 +112,33 @@ export const MultipleOpen: Story = {
     <Example key={initialPanels.join(',')} type="multiple" defaultValue={initialPanels} onValueChange={onOpenPanelsChange} />
   ),
   play: async ({ args, canvas, userEvent }) => {
-    const shipping = canvas.getByRole('button', { name: first.title });
-    const returns = canvas.getByRole('button', { name: second.title });
-    await userEvent.click(returns);
-    await expect(canvas.getByRole('region', { name: first.title })).toBeVisible();
-    await expect(canvas.getByRole('region', { name: second.title })).toBeVisible();
-    await expect(args.onOpenPanelsChange).toHaveBeenLastCalledWith([first.id, second.id]);
+    const initial = new Set(args.initialPanels);
+    const target = accordionBenchmark.items.find(({ id }) => !initial.has(id)) ?? first;
+    const trigger = canvas.getByRole('button', { name: target.title });
+    const toggled = new Set(initial);
+    if (initial.has(target.id)) toggled.delete(target.id);
+    else toggled.add(target.id);
+    const changes = mocked(args.onOpenPanelsChange);
+    const countBefore = changes.mock.calls.length;
+    const expectOpen = async (open: ReadonlySet<string>) => {
+      for (const { id, title } of accordionBenchmark.items) {
+        await expect(canvas.getByRole('button', { name: title })).toHaveAttribute('aria-expanded', String(open.has(id)));
+        if (open.has(id)) await expect(canvas.getByRole('region', { name: title })).toBeVisible();
+      }
+    };
+    const expectPayload = async (open: ReadonlySet<string>, count: number) => {
+      await expect(changes).toHaveBeenCalledTimes(count);
+      const payload = changes.mock.calls.at(-1)?.[0];
+      await expect(payload).toHaveLength(open.size);
+      await expect(new Set(payload)).toEqual(open);
+    };
+    await expectOpen(initial);
+    await userEvent.click(trigger);
+    await expectOpen(toggled);
+    await expectPayload(toggled, countBefore + 1);
     await userEvent.keyboard(' ');
-    await expect(returns).toHaveAttribute('aria-expanded', 'false');
-    await expect(shipping).toHaveAttribute('aria-expanded', 'true');
-    await expect(args.onOpenPanelsChange).toHaveBeenLastCalledWith([first.id]);
+    await expectOpen(initial);
+    await expectPayload(initial, countBefore + 2);
   },
 };
 
@@ -134,19 +151,27 @@ export const OneAlwaysOpen: Story = {
     <Example key={initialPanel} type="single" defaultValue={initialPanel} onValueChange={onOpenPanelChange} />
   ),
   play: async ({ args, canvas, userEvent }) => {
-    const shipping = canvas.getByRole('button', { name: first.title });
-    const returns = canvas.getByRole('button', { name: second.title });
-    shipping.focus();
+    const items = accordionBenchmark.items;
+    const initial = items.find(({ id }) => id === args.initialPanel) ?? first;
+    const next = items[(items.indexOf(initial) + 1) % items.length];
+    const initiallyOpen = canvas.getByRole('button', { name: initial.title });
+    const nextTrigger = canvas.getByRole('button', { name: next.title });
     const countBefore = mocked(args.onOpenPanelChange).mock.calls.length;
+    initiallyOpen.focus();
     await userEvent.keyboard('{Enter}');
-    await expect(shipping).toHaveAttribute('aria-expanded', 'true');
-    await expect(shipping).toHaveAttribute('aria-disabled', 'true');
+    await expect(initiallyOpen).toHaveAttribute('aria-expanded', 'true');
+    await expect(initiallyOpen).toHaveAttribute('aria-disabled', 'true');
     await expect(args.onOpenPanelChange).toHaveBeenCalledTimes(countBefore);
-    await userEvent.keyboard('{ArrowDown}{Enter}');
-    await expect(shipping).toHaveAttribute('aria-expanded', 'false');
-    await expect(returns).toHaveAttribute('aria-expanded', 'true');
-    await expect(args.onOpenPanelChange).toHaveBeenLastCalledWith(second.id);
-    await userEvent.keyboard('{Home}{Enter}');
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(nextTrigger).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(initiallyOpen).toHaveAttribute('aria-expanded', 'false');
+    await expect(nextTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(args.onOpenPanelChange).toHaveBeenLastCalledWith(next.id);
+    initiallyOpen.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(initiallyOpen).toHaveAttribute('aria-expanded', 'true');
+    await expect(args.onOpenPanelChange).toHaveBeenCalledTimes(countBefore + 2);
   },
 };
 
@@ -168,16 +193,22 @@ export const DisabledPanel: Story = {
     <Example type="single" collapsible disablePanel={disabledPanel} defaultValue={first.id} onValueChange={onOpenPanelChange} />
   ),
   play: async ({ args, canvas, userEvent }) => {
-    const shipping = canvas.getByRole('button', { name: first.title });
-    const returns = canvas.getByRole('button', { name: second.title });
-    const support = canvas.getByRole('button', { name: third.title });
-    await expect(returns).toBeDisabled();
-    shipping.focus();
+    const disabled = args.disabledPanel === third.id ? third : second;
+    const enabled = disabled === second ? third : second;
+    const start = canvas.getByRole('button', { name: first.title });
+    const unavailable = canvas.getByRole('button', { name: disabled.title });
+    const nextTrigger = canvas.getByRole('button', { name: enabled.title });
+    const countBefore = mocked(args.onOpenPanelChange).mock.calls.length;
+    await expect(unavailable).toBeDisabled();
+    start.focus();
     await userEvent.keyboard('{ArrowDown}');
-    await expect(support).toHaveFocus();
+    await expect(nextTrigger).toHaveFocus();
     await userEvent.keyboard('{Enter}');
-    await expect(returns).toHaveAttribute('aria-expanded', 'false');
-    await expect(args.onOpenPanelChange).toHaveBeenLastCalledWith(third.id);
+    await expect(unavailable).toHaveAttribute('aria-expanded', 'false');
+    await expect(nextTrigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(args.onOpenPanelChange).toHaveBeenLastCalledWith(enabled.id);
     await userEvent.keyboard('{Home}{Enter}');
+    await expect(start).toHaveAttribute('aria-expanded', 'true');
+    await expect(args.onOpenPanelChange).toHaveBeenCalledTimes(countBefore + 2);
   },
 };

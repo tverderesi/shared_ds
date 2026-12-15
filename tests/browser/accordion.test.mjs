@@ -81,6 +81,8 @@ async function withStory(variant, [recipe, daisyTheme, appTheme], verify) {
           const { event } = message ?? {};
           const result = event?.args?.[0];
           if (event?.type === 'storyRenderPhaseChanged' && result?.newPhase === 'playing') {
+            // A Controls-only render can finish just before a requested replay begins.
+            delete window.tessellateStoryStatus[result.storyId];
             window.tessellateStoryPlayed[result.storyId] = true;
           }
           if (['playFunctionThrewException', 'storyThrewException', 'storyErrored',
@@ -99,26 +101,7 @@ async function withStory(variant, [recipe, daisyTheme, appTheme], verify) {
     storyUrl.searchParams.set('path', '/story/' + id);
     storyUrl.searchParams.set('globals', 'recipe:' + recipe + ';daisyTheme:' + daisyTheme + ';appTheme:' + appTheme);
     await page.goto(storyUrl.href, { timeout: 20_000 });
-    const status = await page.waitForFunction(
-      (storyId) => {
-        const status = window.tessellateStoryStatus?.[storyId];
-        if (status || window.tessellateStoryErrors?.length) {
-          return {
-            status,
-            played: Boolean(window.tessellateStoryPlayed[storyId]),
-            errors: window.tessellateStoryErrors,
-          };
-        }
-        return false;
-      },
-      id,
-      { timeout: 20_000 },
-    ).then((result) => result.jsonValue());
-    const failure = 'Storybook play function failed for ' + id + ' (' + recipe + '/' + appTheme + ').';
-    // In the interactive manager a thrown play can still end with a success event.
-    assert.deepEqual(status.errors, [], failure);
-    assert.equal(status.status, 'success', failure);
-    assert.equal(status.played, true, 'The play function did not run for ' + id + '.');
+    await assertPlayPassed(page, id, id + ' (' + recipe + '/' + appTheme + ')');
     const iframe = await page.locator('#storybook-preview-iframe').elementHandle();
     const frame = await iframe?.contentFrame();
     assert.ok(frame, 'Expected the Storybook preview iframe.');
@@ -135,11 +118,34 @@ async function withStory(variant, [recipe, daisyTheme, appTheme], verify) {
       themes.map((theme) => theme.getAttribute('data-app-theme')),
     );
     assert.deepEqual(activeAppTheme, appTheme === 'default' ? [] : [appTheme], 'Wrong app theme.');
-    await verify(frame);
+    await verify(frame, page, id);
     assert.deepEqual(uncaught, [], 'Unexpected browser exceptions');
   } finally {
     await page.close();
   }
+}
+
+async function assertPlayPassed(page, id, label) {
+  const status = await page.waitForFunction(
+    (storyId) => {
+      const status = window.tessellateStoryStatus?.[storyId];
+      if ((status && window.tessellateStoryPlayed[storyId]) || window.tessellateStoryErrors?.length) {
+        return {
+          status,
+          played: Boolean(window.tessellateStoryPlayed[storyId]),
+          errors: window.tessellateStoryErrors,
+        };
+      }
+      return false;
+    },
+    id,
+    { timeout: 20_000 },
+  ).then((result) => result.jsonValue());
+  const failure = 'Storybook play function failed for ' + label + '.';
+  // In the interactive manager a thrown play can still end with a success event.
+  assert.deepEqual(status.errors, [], failure);
+  assert.equal(status.status, 'success', failure);
+  assert.equal(status.played, true, 'The play function did not run for ' + id + '.');
 }
 
 async function checkAccessibility(frame) {
@@ -181,3 +187,48 @@ test('the browser gate rejects an unnamed button in the Accordion', { timeout: 6
     );
   });
 });
+
+const shippingTitle = 'What are your shipping options?';
+const returnsTitle = 'What is your return policy?';
+const contactTitle = 'How can I contact customer support?';
+
+const changedControls = [
+  ['multiple-open', async (page) => {
+    await page.getByRole('checkbox', { name: returnsTitle, exact: true }).check();
+    await page.getByRole('checkbox', { name: shippingTitle, exact: true }).uncheck();
+  }, async (frame) => {
+    await frame.getByRole('region', { name: returnsTitle }).waitFor();
+    await frame.getByRole('region', { name: shippingTitle }).waitFor({ state: 'hidden' });
+  }],
+  ['one-always-open', async (page) => {
+    await page.getByRole('tabpanel').getByRole('combobox').selectOption({ label: returnsTitle });
+  }, async (frame) => {
+    await frame.getByRole('button', { name: returnsTitle, expanded: true, disabled: true }).waitFor();
+  }],
+  ['disabled-panel', async (page) => {
+    await page.getByRole('tabpanel').getByRole('combobox').selectOption({ label: contactTitle });
+  }, async (frame) => {
+    await frame.getByRole('button', { name: contactTitle, disabled: true }).waitFor();
+    assert.ok(await frame.getByRole('button', { name: returnsTitle }).isEnabled());
+  }],
+];
+
+for (const [variant, change, verify] of changedControls) {
+  test('manager Controls and Interactions replay / ' + variant, { timeout: 60_000 }, () =>
+    withStory(variant, presentations[0], async (frame, page, id) => {
+      await page.getByRole('tab', { name: /^Controls/ }).click();
+      await change(page);
+      await verify(frame);
+      await page.getByRole('tab', { name: /^Interactions/ }).click();
+      await page.evaluate((storyId) => {
+        delete window.tessellateStoryStatus[storyId];
+        delete window.tessellateStoryPlayed[storyId];
+        window.tessellateStoryErrors = [];
+      }, id);
+      await page.getByRole('button', { name: 'Rerun', exact: true }).click();
+      await assertPlayPassed(page, id, id + ' after editing Controls');
+      await verify(frame);
+      await checkAccessibility(frame);
+    }),
+  );
+}
