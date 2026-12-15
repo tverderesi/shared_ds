@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tessellate is a shared React component library. Browse the Storybook or connect an MCP client to its read-only component documentation.">
   <title>Tessellate — Shared React components</title>
+  <link rel="canonical" href="https://tessellate-ds.vercel.app/">
   <link rel="icon" href="./tessellate-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./home.css">
 </head>
@@ -12,21 +13,18 @@
   <div class="frame">
     <header>
       <a class="brand" href="./"><img src="./tessellate-mark.svg" width="32" height="32" alt=""> Tessellate</a>
-      <nav aria-label="Main"><a href="./theme/">Theme builder</a><a href="#mcp">MCP docs</a><a href="https://github.com/tverderesi/tessellate">GitHub</a></nav>
+      <a href="https://github.com/tverderesi/tessellate">GitHub</a>
     </header>
     <main>
-      <section class="hero" aria-labelledby="headline">
-        <div>
-          <p class="eyebrow">A shared React design system</p>
-          <h1 id="headline">Shared components.<br> <span>Your app’s look.</span></h1>
-          <p class="lede">Build accessible UI once. Reuse it across your apps without giving up their own themes or layouts.</p>
-          <div class="actions">
-            <a class="primary" href="./storybook/?path=/docs/overview--docs">Open Storybook <span aria-hidden="true">↗</span></a>
-            <a class="secondary" href="./theme/">Create a theme</a>
-            <a class="secondary" href="#mcp">Connect an MCP client</a>
-          </div>
-        </div>
-        <img class="mark" src="./tessellate-mark.svg" width="208" height="208" alt="">
+      <section class="overview" aria-labelledby="overview-title">
+        <h1 id="overview-title">Tessellate</h1>
+        <p class="lede">I got tired of rebuilding the same UI in every app. Tessellate keeps the shared React components and their interactions in one place. Each app still chooses its own theme.</p>
+        <nav class="actions" aria-label="Resources">
+          <a class="primary" href="./storybook/?path=/docs/overview--docs">Storybook <span aria-hidden="true">↗</span></a>
+          <a class="secondary" href="./theme/">Theme builder</a>
+          <a class="secondary" href="https://www.npmjs.com/package/@tverderesi/tessellate">npm</a>
+          <a class="secondary" href="#mcp">MCP docs</a>
+        </nav>
       </section>
       <section id="mcp" aria-labelledby="mcp-title">
         <p class="eyebrow">For tools and assistants</p>
@@ -36,7 +34,7 @@
           <li>Add a remote server named <strong>Tessellate</strong> and select <strong>Streamable HTTP</strong> if your client asks for a transport.</li>
           <li>Paste this server URL. No API key is required.</li>
         </ol>
-        <pre aria-label="Tessellate MCP server URL"><code>https://tessellate-storybook.vercel.app/mcp</code></pre>
+        <pre aria-label="Tessellate MCP server URL"><code>https://tessellate-ds.vercel.app/mcp</code></pre>
         <p>Try asking: “How do I use Tessellate’s Button, and which styles do I need?”</p>
         <dl>
           <div><dt><code>list_components</code></dt><dd>List the components with published documentation.</dd></div>

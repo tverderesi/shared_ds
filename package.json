@@ -405,7 +405,7 @@
     "type": "git",
     "url": "git+https://github.com/tverderesi/tessellate.git"
   },
-  "homepage": "https://tessellate-storybook.vercel.app/",
+  "homepage": "https://tessellate-ds.vercel.app/",
   "peerDependenciesMeta": {
     "@ui-sdk/react": {
       "optional": true

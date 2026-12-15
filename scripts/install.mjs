@@ -298,7 +298,7 @@ async function main() {
   }
   console.log(`${already ? 'Kept' : 'Wrote'} ${outputPath}.`);
   console.log(`Import this CSS once from your app entry point (relative to that file).`);
-  if (term.interactive) term.line(term.muted('Theme playground: https://tessellate-storybook.vercel.app/theme/'));
+  if (term.interactive) term.line(term.muted('Theme playground: https://tessellate-ds.vercel.app/theme/'));
   if (style !== 'custom') console.log(`Your existing ${style === 'daisyui' ? 'DaisyUI' : 'shadcn'} theme supplies the palette; no framework or global theme was changed.`);
 }
 

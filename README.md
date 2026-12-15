@@ -11,8 +11,8 @@ Tessellate is a React component library for developers who want as little UI
 boilerplate as possible. Common flows should take a few props. When those props
 aren't enough, the underlying parts are still available.
 
-[Storybook](https://tessellate-storybook.vercel.app/storybook/) ·
-[Theme builder](https://tessellate-storybook.vercel.app/theme/) ·
+[Storybook](https://tessellate-ds.vercel.app/storybook/) ·
+[Theme builder](https://tessellate-ds.vercel.app/theme/) ·
 [npm](https://www.npmjs.com/package/@tverderesi/tessellate) ·
 [Component coverage](docs/shadcn-coverage.md)
 
@@ -55,12 +55,12 @@ decisions.
 
 ## Explore the system
 
-- [Storybook](https://tessellate-storybook.vercel.app/storybook/) lets you switch
+- [Storybook](https://tessellate-ds.vercel.app/storybook/) lets you switch
   recipes, try variants and states, and inspect usage. DaisyUI's own theme
   selector appears only when the DaisyUI recipe is selected.
-- The [theme builder](https://tessellate-storybook.vercel.app/theme/) previews
+- The [theme builder](https://tessellate-ds.vercel.app/theme/) previews
   colors, typography, and contrast and exports CSS owned by your app.
-- The read-only [MCP endpoint](https://tessellate-storybook.vercel.app/mcp)
+- The read-only [MCP endpoint](https://tessellate-ds.vercel.app/mcp)
   provides `list_components` and `get_component` for compatible clients. It has
   public documentation only, not app data or write tools.
 
