@@ -36,6 +36,7 @@ export const componentGuidance = {
   "shadcn/carousel": ["Label previous and next controls and let users browse at their own pace.", "Do not autoplay critical instructions or make them reachable only by dragging."],
   "shadcn/checkbox": ["Show the mixed state when a parent represents a partially selected set.", "Do not use a mixed state to mean loading or unavailable."],
   "shadcn/collapsible": ["Name the content the trigger expands and keep the target near the trigger.", "Do not use it to divide mutually exclusive views."],
+  "shadcn/combobox": ["Give each option a stable, unique value, use a meaningful text label, and use a controlled value when external state owns the selection.", "Do not use placeholders as names, turn unavailable options into selectable ones, or treat unmatched typed text as a committed value."],
   "shadcn/command": ["Use recognizable labels, group commands by user intent, and add keywords for alternate search terms. In a modal palette, focus search when it opens and return focus on Escape.", "Do not require memorized wording for the only route to an important action. Displayed shortcut text does not register a keyboard shortcut."],
   "shadcn/context-menu": ["Use for contextual shortcuts and offer an equivalent visible action.", "Do not put essential functionality only behind right-click."],
   "shadcn/dialog": ["Use a visible title, a clear close route, and a logical initial focus target.", "Do not stack dialogs for a simple follow-up question."],

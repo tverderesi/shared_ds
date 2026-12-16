@@ -37,3 +37,28 @@ default, and shadcn with the Forestask app theme. It waits for Storybook's
 interaction verdict and checks the rendered Accordion with axe's WCAG 2.0/2.1
 A/AA rules. A negative control confirms the gate rejects an unnamed button.
 This is not full-site, mobile, cross-browser, or screen-reader testing.
+
+## Combobox: Base UI Nova
+
+- Reference: [official Base UI example](https://ui.shadcn.com/docs/components/base/combobox)
+  and [pinned source](https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/apps/v4/registry/bases/base/ui/combobox.tsx).
+  The flat `Combobox` export takes options, emits the selected value, and leaves
+  focus, keyboard navigation, filtering and popup state to Base UI. Controlled
+  value is caller-owned; the raw Base UI parts remain available for custom
+  compositions. The named trigger is a button, and the no-results status stays
+  in the accessibility tree instead of exposing an empty listbox.
+- Closed, unfocused default at 1363px, device scale 1: both fields measured
+  **236.203125 × 32 CSS px**, 10px corners, and the same Geist placeholder, icon,
+  and neutral border tones. Local Chromium replayed the official Docs HTML and
+  CSS (scripts removed) using the bundled Geist Latin bytes. When both crops
+  were aligned at the same integer coordinates without resizing, **3 of
+  7,584 pixels differed**, all on the top-left or top-right corner edges.
+  This is not an open-popup or focus-state pixel comparison.
+- DaisyUI Light, Dark, and Corporate use their own field size, radii, and
+  palette; custom uses the app's tokens. The built Storybook tests cover keyboard
+  open/selection/Escape, focus return, clear/change actions, disabled options,
+  edited Controls with Interactions replay, and axe on both the input and open
+  popup. No all-theme or non-Chromium visual claim.
+- The documented example is shared by the default story, the Docs panel and
+  the MCP response. For app layouts that scope tokens, set `portalContainer`
+  to a themed root.

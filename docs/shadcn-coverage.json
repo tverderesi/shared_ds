@@ -161,9 +161,12 @@
     {
       "name": "combobox",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/combobox"
+      "upstream": "https://ui.shadcn.com/docs/components/combobox",
+      "importPath": "@tverderesi/tessellate/combobox",
+      "storybookId": "components-combobox--default",
+      "upstreamSource": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/apps/v4/registry/bases/base/ui/combobox.tsx"
     },
     {
       "name": "command",

@@ -63,3 +63,15 @@
 :root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="accordion-content"] > div {
   padding-bottom: .625rem;
 }
+
+/* Base UI Nova reference colors, limited to Storybook’s unoverridden shadcn recipe. */
+:root:not(:has([data-app-theme])):has(.tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="combobox-input-group"]) {
+  --ds-combobox-border: lab(90.952% 0 -.0000119209);
+  --ds-combobox-foreground: lab(0% 0 0);
+  --ds-combobox-muted: lab(48.496% 0 0);
+  --ds-combobox-action-foreground: var(--ds-combobox-muted);
+}
+
+:root:not(:has([data-app-theme])):has(.tessellate-shadcn-preview[data-recipe="shadcn"]) [data-slot="combobox-positioner"] {
+  font-family: "Tessellate Geist", system-ui, sans-serif;
+}

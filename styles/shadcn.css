@@ -41,3 +41,19 @@
   --ds-button-soft-hover: var(--accent, ButtonFace);
   --ds-button-soft-hover-foreground: var(--accent-foreground, ButtonText);
 }
+
+/* Base UI Nova Combobox's field geometry. Keep the app's semantic colors. */
+:root {
+  --ds-combobox-width: 14.763rem;
+  --ds-combobox-height: 2rem;
+  --ds-combobox-fixed-height: 2rem;
+  --ds-combobox-control-height: 2rem;
+  --ds-combobox-control-start: .625rem;
+  --ds-combobox-control-end: .375rem;
+  --ds-combobox-field-padding: 0px;
+  --ds-combobox-end-padding: .2rem;
+  --ds-combobox-gap: 0px;
+  --ds-combobox-background: transparent;
+  --ds-combobox-action-radius: calc(var(--radius, .625rem) - 3px);
+  --ds-combobox-action-foreground: var(--muted-foreground, CanvasText);
+}

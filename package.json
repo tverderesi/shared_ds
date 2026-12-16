@@ -106,6 +106,7 @@
       "import": "./dist/Textarea.js"
     },
     "./styles/shadcn-upstream.css": "./styles/shadcn-upstream.css",
+    "./styles/combobox.css": "./styles/combobox.css",
     "./accordion": {
       "types": "./dist/shadcn/accordion.d.ts",
       "import": "./dist/shadcn/accordion.js"
@@ -157,6 +158,10 @@
     "./collapsible": {
       "types": "./dist/shadcn/collapsible.d.ts",
       "import": "./dist/shadcn/collapsible.js"
+    },
+    "./combobox": {
+      "types": "./dist/shadcn/combobox.d.ts",
+      "import": "./dist/shadcn/combobox.js"
     },
     "./context-menu": {
       "types": "./dist/shadcn/context-menu.d.ts",
@@ -321,6 +326,10 @@
     "./shadcn/collapsible": {
       "types": "./dist/shadcn/collapsible.d.ts",
       "import": "./dist/shadcn/collapsible.js"
+    },
+    "./shadcn/combobox": {
+      "types": "./dist/shadcn/combobox.d.ts",
+      "import": "./dist/shadcn/combobox.js"
     },
     "./shadcn/command": {
       "types": "./dist/shadcn/command.d.ts",
@@ -500,6 +509,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@base-ui/react": "1.9.0",
     "@radix-ui/react-accordion": "1.2.12",
     "@radix-ui/react-alert-dialog": "1.2.4",
     "@radix-ui/react-aspect-ratio": "1.1.7",

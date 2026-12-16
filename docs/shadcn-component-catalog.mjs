@@ -1,3 +1,4 @@
+import { comboboxExample } from "./combobox-example.mjs";
 import { accordionBenchmarkExample } from './accordion-benchmark.mjs';
 
 export const shadcnComponents = {
@@ -336,6 +337,78 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/collapsible"
+  },
+  "shadcn/combobox": {
+    "name": "shadcn/combobox",
+    "summary": "Let someone filter and choose one value with one options array.",
+    "importPath": "@tverderesi/tessellate/combobox",
+    "cssPath": "@tverderesi/tessellate/styles/combobox.css",
+    "props": [
+      {
+        "name": "items",
+        "type": "readonly (string | { value: string; label: string; disabled?: boolean })[]",
+        "default": null
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": null
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": null
+      },
+      {
+        "name": "emptyText",
+        "type": "ReactNode",
+        "default": null
+      },
+      {
+        "name": "value / defaultValue",
+        "type": "string | null",
+        "default": null
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string | null) => void",
+        "default": null
+      },
+      {
+        "name": "clearable",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "triggerLabel / clearLabel",
+        "type": "string",
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": null
+      },
+      {
+        "name": "required / disabled",
+        "type": "boolean",
+        "default": null
+      },
+      {
+        "name": "portalContainer",
+        "type": "HTMLElement or ref",
+        "default": null
+      }
+    ],
+    "example": comboboxExample,
+    "accessibility": "Give the input an accessible label distinct from its placeholder. Base UI owns option navigation and announced selection. Localize the clear and trigger labels when needed.",
+    "styles": {
+      "shadcn": "Compact input group and a portaled popover based on the official default example.",
+      "daisyui": "Uses the DaisyUI v5 input size, field and box radii, and menu tokens.",
+      "custom": "Set --ds-combobox-* tokens in the app; supply portalContainer if tokens are scoped."
+    },
+    "styleRule": "Import combobox.css once with the selected recipe. Use ComboboxRoot and the named parts for custom markup, groups or multiple selection.",
+    "upstream": "https://ui.shadcn.com/docs/components/base/combobox"
   },
   "shadcn/command": {
     "name": "shadcn/command",

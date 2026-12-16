@@ -1,0 +1,116 @@
+/* Base UI supplies all interaction states. Import once with the selected recipe. */
+:where([data-slot="combobox-input-group"], [data-slot="combobox-content"]) {
+  box-sizing: border-box;
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+:where([data-slot="combobox-input-group"]) {
+  display: inline-flex;
+  align-items: center;
+  width: var(--ds-combobox-width, 16rem);
+  max-width: 100%;
+  min-height: var(--ds-combobox-height, 2.25rem);
+  height: var(--ds-combobox-fixed-height, auto);
+  gap: var(--ds-combobox-gap, .125rem);
+  border: 1px solid var(--ds-combobox-border, var(--input, GrayText));
+  border-radius: var(--ds-combobox-field-radius, var(--radius, .625rem));
+  padding-inline: var(--ds-combobox-field-padding, .625rem) var(--ds-combobox-end-padding, .25rem);
+  color: var(--ds-combobox-foreground, var(--foreground, CanvasText));
+  background: var(--ds-combobox-background, var(--background, Canvas));
+}
+
+:where([data-slot="combobox-input-group"]:focus-within) {
+  outline: 2px solid var(--ds-combobox-focus, var(--ring, Highlight));
+  outline-offset: 1px;
+}
+
+:where([data-slot="combobox-input"]) {
+  flex: 1;
+  min-width: 0;
+  height: var(--ds-combobox-control-height, 1.75rem);
+  font: inherit;
+  color: inherit;
+  outline: none;
+  border: 0;
+  padding: 0 var(--ds-combobox-control-end, 0px) 0 var(--ds-combobox-control-start, 0px);
+  background: transparent;
+}
+
+:where([data-slot="combobox-input"])::placeholder {
+  color: var(--ds-combobox-muted, var(--muted-foreground, CanvasText));
+  opacity: 1;
+}
+
+:where([data-slot="combobox-trigger"], [data-slot="combobox-clear"]) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-combobox-action-radius, .25rem);
+  background: transparent;
+  color: var(--ds-combobox-action-foreground, inherit);
+}
+
+:where([data-slot="combobox-trigger"], [data-slot="combobox-clear"]):focus-visible {
+  outline: 2px solid var(--ds-combobox-focus, var(--ring, Highlight));
+  outline-offset: -2px;
+}
+
+:where([data-slot="combobox-trigger"], [data-slot="combobox-clear"], [data-slot="combobox-indicator"]) > svg {
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+}
+
+:where([data-slot="combobox-input-group"]:has(input:disabled)) {
+  opacity: .55;
+}
+
+:where([data-slot="combobox-positioner"]) {
+  z-index: var(--ds-combobox-z, 50);
+}
+
+:where([data-slot="combobox-content"]) {
+  width: max-content;
+  min-width: min(var(--available-width, 100vw), calc(var(--anchor-width, 12rem) + 1.75rem));
+  max-width: var(--available-width, 100vw);
+  max-height: var(--available-height, 20rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ds-combobox-popup-border, var(--border, GrayText));
+  border-radius: var(--ds-combobox-popup-radius, var(--radius, .625rem));
+  background: var(--ds-combobox-popup, var(--popover, Canvas));
+  color: var(--ds-combobox-popup-foreground, var(--popover-foreground, CanvasText));
+  box-shadow: var(--ds-combobox-popup-shadow, 0 6px 15px rgb(0 0 0 / .12));
+  padding: .25rem;
+}
+
+:where([data-slot="combobox-item"], [data-slot="combobox-empty"]) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .375rem .5rem;
+  border-radius: var(--ds-combobox-option-radius, .375rem);
+  cursor: default;
+}
+
+:where([data-slot="combobox-item"][data-highlighted]) {
+  background: var(--ds-combobox-highlight, var(--accent, Highlight));
+  color: var(--ds-combobox-highlight-foreground, var(--accent-foreground, HighlightText));
+}
+
+:where([data-slot="combobox-item"][data-disabled]) { opacity: .55; }
+:where([data-slot="combobox-indicator"]) { margin-inline-start: auto; display: flex; }
+:where([data-slot="combobox-empty"]:empty) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
