@@ -17,6 +17,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./styles/typography.css": "./styles/typography.css",
+    "./typography": {
+      "types": "./dist/shadcn/typography.d.ts",
+      "import": "./dist/shadcn/typography.js"
+    },
     "./styles/tooltip.css": "./styles/tooltip.css",
     "./styles/shadcn.css": "./styles/shadcn.css",
     "./styles/daisyui.css": "./styles/daisyui.css",
@@ -490,6 +495,10 @@
     "./shadcn/tooltip": {
       "types": "./dist/shadcn/tooltip.d.ts",
       "import": "./dist/shadcn/tooltip.js"
+    },
+    "./shadcn/typography": {
+      "types": "./dist/shadcn/typography.d.ts",
+      "import": "./dist/shadcn/typography.js"
     },
     "./styles/dropdown-menu.css": "./styles/dropdown-menu.css"
   },

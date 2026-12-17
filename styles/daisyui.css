@@ -124,3 +124,13 @@
   --ds-combobox-highlight: color-mix(in srgb, var(--_ds-daisy-ink) 12%, var(--_ds-daisy-base));
   --ds-combobox-highlight-foreground: var(--_ds-daisy-ink);
 }
+
+/* Typeset follows the theme's base text/surfaces, not its accent-button ink. */
+:root {
+  --ds-typography-ink: var(--_ds-daisy-ink);
+  --ds-typography-muted-ink: color-mix(in srgb, var(--_ds-daisy-ink) 85%, var(--_ds-daisy-base));
+  --ds-typography-rule: var(--_ds-daisy-edge);
+  --ds-typography-focus: var(--_ds-daisy-ink);
+  --ds-typography-code-bg: var(--color-base-200, Canvas);
+  --ds-typography-radius: var(--radius-box, .5rem);
+}

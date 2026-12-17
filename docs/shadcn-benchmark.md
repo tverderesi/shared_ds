@@ -62,3 +62,20 @@ This is not full-site, mobile, cross-browser, or screen-reader testing.
 - The documented example is shared by the default story, the Docs panel and
   the MCP response. For app layouts that scope tokens, set `portalContainer`
   to a themed root.
+
+## Typography: scoped Typeset
+
+- Reference: [shadcn/typeset](https://ui.shadcn.com/docs/typeset), pinned
+  source commit `b19754fa65a9b47d361d1c4c3d4167505fdaf41c`, stylesheet
+  blob `5c44d3352362e846f59e60427563fdc241d2c3d7`. The opt-in stylesheet
+  retains the upstream reading rhythm and scope guards; the React wrapper
+  is the API adapter, not a Markdown renderer or a heading factory.
+- Default and Compact stories share semantic markup. DaisyUI uses its
+  active theme’s base ink, code surface and shape; custom apps own font,
+  measure and token overrides. No existing imports or global prose rules
+  change. A plain document outside the wrapper should remain unstyled by
+  this recipe.
+- The parity test compares the same article, container, font and palette
+  against the pinned stylesheet when `TESSELLATE_TYPESET_REFERENCE` names
+  a local unmodified copy. It does not claim the mutable builder preview,
+  every HTML element, or each custom preset matches.
