@@ -1,3 +1,4 @@
+import { typographyExample } from "./typography-example.mjs";
 import { comboboxExample } from "./combobox-example.mjs";
 import { accordionBenchmarkExample } from './accordion-benchmark.mjs';
 
@@ -1356,5 +1357,25 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/tooltip"
-  }
+  },
+  "shadcn/typography": {
+    "name": "shadcn/typography",
+    "summary": "Give semantic article, docs, or rendered Markdown content a shared reading rhythm without styling the rest of the app.",
+    "importPath": "@tverderesi/tessellate/typography",
+    "cssPath": "@tverderesi/tessellate/styles/typography.css",
+    "props": [
+      { "name": "as", "type": "article | section | div", "default": "article" },
+      { "name": "density", "type": "comfortable | compact", "default": "comfortable" }
+    ],
+    "example": typographyExample,
+    "accessibility": "Keep native headings, lists, table headers and links. Maintain heading order and label any horizontal scroll area.",
+    "styles": {
+      "shadcn": "Pinned Typeset block rhythm and app-owned semantic color tokens.",
+      "daisyui": "Base-content ink, base surfaces and the active theme’s shape.",
+      "custom": "Inherit the app font or set --typeset-* rhythm and --ds-typography-* palette variables on the wrapper."
+    },
+    "styleRule": "Scope this opt-in recipe to prose. Use data-not-typeset on embedded controls; the app owns measure and sanitizes HTML before rendering.",
+    "upstream": "https://ui.shadcn.com/docs/typeset"
+  },
+
 };

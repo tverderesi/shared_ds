@@ -27,3 +27,9 @@ The styled exports shown in the component docs ship Tailwind v4 class names, not
 Supply the semantic variables in your app theme, such as `--primary`, `--primary-foreground`, `--background`, `--foreground`, `--border`, and `--ring`; the bridge never sets their values or imports a preflight. You can use the normal shadcn token definitions, or map your own palette/theme. The previous Tessellate CSS presets and paths are unchanged. A visual proof in Storybook can switch between shadcn, DaisyUI, and an example custom theme without installing another app’s theme.
 
 Existing app-owned layout, data, translations, services, provider wiring, and theme choices do not move into this package. Integration checks render fictional standalone stories; no application is upgraded by this package PR.
+
+Typography is a scoped stylesheet recipe based on the pinned shadcn Typeset
+source, not a Tailwind utility component. Import
+`@tverderesi/tessellate/styles/typography.css` and wrap native prose elements
+with `Typography` from `@tverderesi/tessellate/typography`. No global prose
+rules or additional dependency are installed.

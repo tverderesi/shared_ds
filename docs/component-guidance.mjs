@@ -76,4 +76,9 @@ export const componentGuidance = {
   "shadcn/toggle": ["Label the control and use pressed state for an on/off toolbar action.", "Do not use a toggle for an action with no persistent state."],
   "shadcn/toggle-group": ["Choose single or multiple selection intentionally and label every option.", "Do not use visual coloring as the only indication of which choices are pressed."],
   "shadcn/tooltip": ["Give the trigger a useful accessible name without depending on the tooltip.", "Do not put links or other interactive content inside the tooltip."],
+  'shadcn/typography': [
+    'Use native headings, lists and links, and let their container own the reading measure.',
+    'Do not wrap the entire app or rely on Typography to sanitize untrusted HTML.',
+  ],
+
 };
