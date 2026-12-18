@@ -33,3 +33,11 @@ source, not a Tailwind utility component. Import
 `@tverderesi/tessellate/styles/typography.css` and wrap native prose elements
 with `Typography` from `@tverderesi/tessellate/typography`. No global prose
 rules or additional dependency are installed.
+
+Calendar is a flat import with optional component CSS, not an app theme.
+It uses the same React DayPicker grid and state engine as the
+[Base Nova example](https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/apps/v4/examples/base/calendar-demo.tsx).
+The [DaisyUI Calendar reference](https://daisyui.com/components/calendar/)
+uses the same DayPicker slots; Tessellate maps them to the base palette and
+uses a primary outline for Today where the default primary fill would lower
+text contrast. The app retains selection meaning and unavailable-date rules.

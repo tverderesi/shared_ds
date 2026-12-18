@@ -32,6 +32,7 @@ export const componentGuidance = {
   "shadcn/bubble": ["Keep message text readable and distinguish messages with more than color.", "Do not use alignment alone to identify a sender."],
   "shadcn/button": ["Use the action label and intent that match the actual operation.", "Do not turn a static element into a button with click handling alone."],
   "shadcn/button-group": ["Group tightly related actions and keep their individual accessible names.", "Do not remove the labels or indicators that distinguish icon-only actions."],
+  "shadcn/calendar": ["Control the selected date when it belongs to the app, and pass unavailable dates through disabled matchers.", "Do not emulate unavailable dates with styling or replace DayPicker’s keyboard navigation."],
   "shadcn/card": ["Use clear heading hierarchy and one obvious primary action when appropriate.", "Do not nest interactive controls inside a card-wide link."],
   "shadcn/carousel": ["Label previous and next controls and let users browse at their own pace.", "Do not autoplay critical instructions or make them reachable only by dragging."],
   "shadcn/checkbox": ["Show the mixed state when a parent represents a partially selected set.", "Do not use a mixed state to mean loading or unavailable."],

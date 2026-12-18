@@ -104,9 +104,11 @@
     {
       "name": "calendar",
       "kind": "component",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/calendar"
+      "upstream": "https://ui.shadcn.com/docs/components/base/calendar",
+      "importPath": "@tverderesi/tessellate/calendar",
+      "storybookId": "components-calendar--default"
     },
     {
       "name": "card",
