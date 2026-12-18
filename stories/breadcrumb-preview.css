@@ -1,0 +1,81 @@
+/* Storybook uses Tailwind utilities without Preflight. Restore only the
+   defaults this component relies on, not every list or link in the Docs. */
+@layer base {
+  :where(.tessellate-shadcn-preview [data-slot="breadcrumb-list"]) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.tessellate-shadcn-preview [data-slot="breadcrumb-link"]) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(.tessellate-shadcn-preview [data-slot="breadcrumb-link"]:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+:where(.tessellate-shadcn-preview [data-slot="breadcrumb-separator"] > svg) {
+  display: block;
+}
+
+:where(.tessellate-shadcn-preview [data-slot="breadcrumb-separator"]:dir(rtl) > svg) {
+  scale: -1 1;
+}
+
+/* Nova's inline example has a 6px gap at every width, unlike New York. */
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] [data-slot="breadcrumb-list"] {
+  color: lab(48.496% 0 0);
+  gap: .375rem;
+}
+
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"]
+  :is([data-slot="breadcrumb-page"], [data-slot="breadcrumb-link"]:hover) {
+  color: lab(0% 0 0);
+}
+
+/* Match DaisyUI's compact scrollable trail and subdued CSS chevrons.
+   CSS only replaces the default separator; a supplied separator stays visible. */
+.tessellate-shadcn-preview[data-recipe="daisyui"] [data-slot="breadcrumb"] {
+  overflow-x: auto;
+  margin-inline-start: -.25rem;
+  padding-block: .5rem;
+}
+
+.tessellate-shadcn-preview[data-recipe="daisyui"] [data-slot="breadcrumb-list"] {
+  flex-wrap: nowrap;
+  gap: 0;
+  white-space: nowrap;
+  padding-inline: .25rem;
+}
+
+.tessellate-shadcn-preview[data-recipe="daisyui"] [data-slot="breadcrumb-link"]:hover {
+  text-decoration-line: underline;
+}
+
+.tessellate-shadcn-preview[data-recipe="daisyui"] [data-slot="breadcrumb-separator"] {
+  flex: none;
+  margin-inline: .5rem .75rem;
+}
+
+.tessellate-shadcn-preview[data-recipe="daisyui"] [data-slot="breadcrumb-separator"][data-default-separator] > svg {
+  display: none;
+}
+
+.tessellate-shadcn-preview[data-recipe="daisyui"] [data-slot="breadcrumb-separator"][data-default-separator]::before {
+  content: "";
+  display: block;
+  inline-size: .375rem;
+  block-size: .375rem;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+  opacity: .4;
+  rotate: 45deg;
+}
+
+.tessellate-shadcn-preview[data-recipe="daisyui"] [data-slot="breadcrumb-separator"][data-default-separator]:dir(rtl)::before {
+  rotate: -45deg;
+}

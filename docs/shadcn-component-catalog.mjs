@@ -173,7 +173,7 @@ export const shadcnComponents = {
         "default": null
       }
     ],
-    "example": "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from \"@tverderesi/tessellate/breadcrumb\";\n\n<Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href=\"#library\">Library</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>Recent</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>",
+    "example": "import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from \"@tverderesi/tessellate/breadcrumb\";\n\n<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href=\"/\">Home</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbLink href=\"/components\">Components</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>",
     "accessibility": "Keep one current page and real links for ancestors. Decorative separators should not receive focus.",
     "styles": {
       "shadcn": "Tailwind CSS v4 utility classes and app-owned semantic tokens."

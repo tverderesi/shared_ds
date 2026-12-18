@@ -70,6 +70,7 @@ function BreadcrumbSeparator({
   return (
     <li
       data-slot="breadcrumb-separator"
+      data-default-separator={children == null ? "" : undefined}
       role="presentation"
       aria-hidden="true"
       className={cn("[&>svg]:size-3.5", className)}
