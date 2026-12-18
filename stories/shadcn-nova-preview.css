@@ -75,3 +75,13 @@
 :root:not(:has([data-app-theme])):has(.tessellate-shadcn-preview[data-recipe="shadcn"]) [data-slot="combobox-positioner"] {
   font-family: "Tessellate Geist", system-ui, sans-serif;
 }
+
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] .ds-calendar {
+  --ds-calendar-background: lab(100% 0 0);
+  --ds-calendar-foreground: lab(0% 0 0);
+  --ds-calendar-border: lab(90.952% 0 -.0000119209);
+  --ds-calendar-muted: lab(48.496% 0 0);
+  --ds-calendar-hover: lab(96.52% -.0000298023 .0000119209);
+  --ds-calendar-selected: lab(0% 0 0);
+  --ds-calendar-selected-foreground: lab(98.26% 0 0);
+}

@@ -1,3 +1,4 @@
+import { calendarExample } from "./calendar-example.mjs";
 import { typographyExample } from "./typography-example.mjs";
 import { comboboxExample } from "./combobox-example.mjs";
 import { accordionBenchmarkExample } from './accordion-benchmark.mjs';
@@ -249,6 +250,28 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/button-group"
+  },
+  "shadcn/calendar": {
+    "name": "shadcn/calendar",
+    "summary": "Select a date or range in an inline calendar, with keyboard navigation and unavailable dates handled by React DayPicker.",
+    "importPath": "@tverderesi/tessellate/calendar",
+    "cssPath": "@tverderesi/tessellate/styles/calendar.css",
+    "props": [
+      { "name": "mode", "type": "single | multiple | range" },
+      { "name": "selected / onSelect", "type": "Selection and change handler for the chosen mode" },
+      { "name": "disabled", "type": "Date matcher or matchers" },
+      { "name": "captionLayout", "type": "label | dropdown | dropdown-months | dropdown-years", "default": "label" },
+      { "name": "locale / timeZone", "type": "DayPicker locale / IANA time zone" }
+    ],
+    "example": calendarExample,
+    "accessibility": "Keep the grid and its labeled day buttons. Let DayPicker move focus; use real disabled dates, preserve focus-visible styles, and localize labels alongside the displayed month.",
+    "styles": {
+      "shadcn": "Compact month grid and selected/range states using semantic surface and foreground tokens.",
+      "daisyui": "DayPicker markup with DaisyUI density, base surfaces, inverted selected days, and a primary accent for Today.",
+      "custom": "Set --ds-calendar-* properties on the app wrapper without changing the selection behavior."
+    },
+    "styleRule": "Import calendar.css once. The app supplies date rules, locale and timezone; the component does not store or serialize dates.",
+    "upstream": "https://ui.shadcn.com/docs/components/base/calendar"
   },
   "shadcn/card": {
     "name": "shadcn/card",
