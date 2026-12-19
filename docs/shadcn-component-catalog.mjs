@@ -1,3 +1,4 @@
+import { datePickerExample } from "./date-picker-example.mjs";
 import { calendarExample } from "./calendar-example.mjs";
 import { typographyExample } from "./typography-example.mjs";
 import { comboboxExample } from "./combobox-example.mjs";
@@ -493,6 +494,32 @@ export const shadcnComponents = {
     },
     "styleRule": "Opt-in upstream style. Existing Tessellate CSS and app theme imports do not change.",
     "upstream": "https://ui.shadcn.com/docs/components/context-menu"
+  },
+  "shadcn/date-picker": {
+    name: "shadcn/date-picker",
+    summary: "Pick one calendar day through an outline Button, Popover and Calendar without wiring them individually.",
+    importPath: "@tverderesi/tessellate/date-picker",
+    cssPath: "@tverderesi/tessellate/styles/date-picker.css",
+    props: [
+      { name: "label", type: "string", default: null },
+      { name: "placeholder", type: "string", default: "Pick a date" },
+      { name: "value", type: 'YYYY-MM-DD or ""', default: null },
+      { name: "onValueChange", type: "(next: string) => void", default: null },
+      { name: "name", type: "string", default: null },
+      { name: "clearLabel", type: "string", default: null },
+      { name: "disabled", type: "boolean", default: false },
+      { name: "locale", type: "DayPicker locale", default: null },
+      { name: "calendar", type: "Calendar constraints, initial month, today and week start options", default: null },
+    ],
+    example: datePickerExample,
+    accessibility: "Supply a meaningful label. Use the trigger, then arrow keys and Enter; Escape dismisses without changing the value. If clearing is permitted, supply a label that explains what clears.",
+    styles: {
+      shadcn: "Use the outlined Button and compact Calendar in a start-aligned Popover.",
+      daisyui: "Use the DaisyUI button recipe, base surface and DayPicker selection colors.",
+      custom: "Set --ds-date-picker-* and --ds-calendar-* tokens in scope of the portal as well as the trigger.",
+    },
+    styleRule: "Import button.css, calendar.css and date-picker.css. The app controls the civil value, date rules, reset and persistence. No timestamp or time zone is stored.",
+    upstream: "https://ui.shadcn.com/docs/components/base/date-picker",
   },
   "shadcn/dialog": {
     "name": "shadcn/dialog",

@@ -198,9 +198,11 @@
     {
       "name": "date-picker",
       "kind": "recipe",
-      "status": "planned",
+      "status": "available",
       "relatedTessellate": null,
-      "upstream": "https://ui.shadcn.com/docs/components/date-picker"
+      "upstream": "https://ui.shadcn.com/docs/components/base/date-picker",
+      "importPath": "@tverderesi/tessellate/date-picker",
+      "storybookId": "components-date-picker--default"
     },
     {
       "name": "dialog",

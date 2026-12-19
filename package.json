@@ -66,6 +66,10 @@
       "types": "./dist/Label.d.ts",
       "import": "./dist/Label.js"
     },
+    "./date-picker": {
+      "types": "./dist/shadcn/date-picker.d.ts",
+      "import": "./dist/shadcn/date-picker.js"
+    },
     "./dialog": {
       "types": "./dist/Dialog.d.ts",
       "import": "./dist/Dialog.js"
@@ -111,6 +115,7 @@
       "import": "./dist/Textarea.js"
     },
     "./styles/shadcn-upstream.css": "./styles/shadcn-upstream.css",
+    "./styles/date-picker.css": "./styles/date-picker.css",
     "./styles/calendar.css": "./styles/calendar.css",
     "./calendar": {
       "types": "./dist/shadcn/calendar.d.ts",
@@ -352,6 +357,10 @@
     "./shadcn/context-menu": {
       "types": "./dist/shadcn/context-menu.d.ts",
       "import": "./dist/shadcn/context-menu.js"
+    },
+    "./shadcn/date-picker": {
+      "types": "./dist/shadcn/date-picker.d.ts",
+      "import": "./dist/shadcn/date-picker.js"
     },
     "./shadcn/dialog": {
       "types": "./dist/shadcn/dialog.d.ts",

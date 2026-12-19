@@ -41,3 +41,9 @@ The [DaisyUI Calendar reference](https://daisyui.com/components/calendar/)
 uses the same DayPicker slots; Tessellate maps them to the base palette and
 uses a primary outline for Today where the default primary fill would lower
 text contrast. The app retains selection meaning and unavailable-date rules.
+
+Date Picker composes the public Button, Popover and Calendar building blocks.
+The [pinned Base Nova recipe](https://github.com/shadcn-ui/ui/blob/b19754fa65a9b47d361d1c4c3d4167505fdaf41c/apps/v4/examples/base/date-picker-demo.tsx)
+is the reference for the outline trigger and start-aligned calendar. The optional
+labelled Clear action and form example are Tessellate additions. See the
+[Date Picker contract](./date-picker.md) for date-only form handling.

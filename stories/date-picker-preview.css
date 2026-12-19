@@ -1,0 +1,29 @@
+:root:not(:has([data-app-theme])):has(.tessellate-shadcn-preview[data-recipe="shadcn"]) .ds-date-picker-popover {
+  --ds-calendar-foreground: lab(0% 0 0);
+  --ds-calendar-muted: lab(48.496% 0 0);
+  --ds-calendar-hover: lab(96.52% -.0000298023 .0000119209);
+  --ds-calendar-selected: lab(0% 0 0);
+  --ds-calendar-selected-foreground: lab(98.26% 0 0);
+  --ds-date-picker-background: lab(100% 0 0);
+  --ds-date-picker-border: lab(90.952% 0 -.0000119209);
+}
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"] .ds-date-picker-trigger {
+  --ds-button-size-default: 2rem;
+  --ds-button-inline-padding: .625rem;
+  --ds-button-radius: .625rem;
+  --ds-button-outline-border: lab(90.952% 0 -.0000119209);
+  --ds-date-picker-placeholder: lab(48.496% 0 0);
+  background: lab(100% 0 0) padding-box;
+  padding-block: 0;
+  padding-inline-end: .5rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  box-shadow: none;
+}
+.civil-date-form-action { border: 1px solid currentColor; border-radius: .375rem; padding: .25rem .5rem; }
+
+:root:not(:has([data-app-theme])) .tessellate-shadcn-preview[data-recipe="shadcn"]
+.ds-date-picker-trigger:is(:hover:not(:disabled), [aria-expanded="true"]) {
+  background: lab(96.52% -.0000298023 .0000119209);
+  color: lab(0% 0 0);
+}
