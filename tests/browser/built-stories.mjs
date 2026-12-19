@@ -50,16 +50,27 @@ export function builtStories(componentId, variants) {
     }
   });
 
-  async function withStory(variant, [recipe, daisyTheme, appTheme], verify) {
+  async function withStory(variant, [recipe, daisyTheme, appTheme], verify, { timezoneId, standaloneReady } = {}) {
     const id = componentId + '--' + variant;
     const page = await browser.newPage({
       viewport: { width: 1363, height: 1100 },
       reducedMotion: 'reduce',
       colorScheme: 'light',
+      timezoneId,
     });
     const uncaught = [];
     page.on('pageerror', (error) => uncaught.push(error.message));
     try {
+      if (standaloneReady) {
+        const url = new URL('iframe.html', root);
+        url.searchParams.set('id', id);
+        url.searchParams.set('globals', 'recipe:' + recipe + ';daisyTheme:' + daisyTheme + ';appTheme:' + appTheme);
+        await page.goto(url.href);
+        await page.locator(standaloneReady).waitFor();
+        await verify(page, page, id);
+        assert.deepEqual(uncaught, [], 'Unexpected browser exceptions');
+        return;
+      }
       // The manager and preview iframe communicate through Storybook's channel.
       // Record terminal events from the known, same-origin preview only.
       await page.addInitScript(() => {

@@ -1,0 +1,47 @@
+/* Calendar, Button and Popover own their base styles; these are composition slots. */
+.ds-date-picker { display: inline-grid; gap: .375rem; max-width: 100%; }
+.ds-date-picker-label { font-size: .875rem; font-weight: 500; }
+.ds-date-picker-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ds-date-picker-trigger.ds-button[data-intent="outline"] {
+  width: min(100%, var(--ds-date-picker-width, 212px));
+  justify-content: space-between;
+  text-align: start;
+  font-weight: 400;
+}
+.ds-date-picker-trigger > svg { flex: none; }
+.ds-date-picker-trigger[data-empty="true"] { color: var(--ds-date-picker-placeholder, var(--muted-foreground, #535353)); }
+.ds-date-picker-trigger[data-empty="true"]:hover:not(:disabled) { color: var(--button-hover-fg, CanvasText); }
+
+.ds-date-picker-popover[data-slot="popover-content"] {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--radix-popover-content-available-width);
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  padding: 0;
+  z-index: 50;
+  border: 1px solid var(--ds-date-picker-border, var(--border, #ddd));
+  border-radius: var(--ds-date-picker-radius, .625rem);
+  background: var(--ds-date-picker-background, var(--popover, Canvas));
+  color: var(--ds-date-picker-foreground, var(--popover-foreground, CanvasText));
+  box-shadow: var(--ds-date-picker-shadow, 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%));
+}
+.ds-date-picker-popover > .ds-calendar { background: transparent; border: 0; }
+
+:where([data-theme], :root:has([data-recipe="daisyui"])) .ds-date-picker-trigger[data-empty="true"] {
+  --ds-date-picker-placeholder: var(--color-base-content);
+}
+:where([data-theme], :root:has([data-recipe="daisyui"])) .ds-date-picker-popover[data-slot="popover-content"] {
+  border-color: var(--ds-date-picker-border, var(--color-base-300));
+  border-radius: var(--ds-date-picker-radius, var(--radius-box));
+  background: var(--ds-date-picker-background, var(--color-base-100));
+  color: var(--ds-date-picker-foreground, var(--color-base-content));
+}
+:where(:root:has([data-recipe="daisyui"])) .ds-date-picker-popover .ds-calendar {
+  --ds-calendar-cell-size: 2.25rem;
+  --ds-calendar-foreground: var(--color-base-content);
+  --ds-calendar-muted: var(--color-base-content);
+  --ds-calendar-hover: var(--color-base-200);
+  --ds-calendar-selected: var(--color-base-content);
+  --ds-calendar-selected-foreground: var(--color-base-100);
+}
